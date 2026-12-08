@@ -1,6 +1,19 @@
 % !TeX root = ../report_project_2stage_OTA.tex
 
-\section{Transistor-Level Design}
+\section{Historical A Transistor-Level Design}
+
+This section records the original A transistor-level design.
+Current ratios and nominal $m(W/L)$ ratios assume parallel identical
+units, equal overdrive and comparable operating regions. The latter is
+a first-order device-strength proxy rather than a BSIM current
+prediction. Intrinsic gain uses the simulated small-signal $g_m/g_{ds}$.
+Loaded stage gain follows KCL using the sum of small-signal shunt
+conductances and ignores additional frequency-dependent paths
+\cite{razavi_design_2017}. The capacitance equation uses the Xschem
+symbol display coefficients with dimensions in micrometres. The
+resistor calculation is a uniform-sheet nominal estimate for $m$
+identical parallel units. Actual model predictions include effective
+geometry, ends, temperature and bias \cite{skywater_sky130,openstax2016physics2}.
 
 The ideal two-stage model is replaced by the complete SKY130A
 transistor-level implementation. Device dimensions are first obtained
@@ -16,7 +29,7 @@ sizing used for characterization in Section~6.
     \centering
     \includegraphics[width=\textwidth]
     {figures/transistor/schematics/ota_2stage_transistor.pdf}
-    \caption{Final transistor-level implementation of the
+    \caption{Historical A transistor-level implementation of the
 	two-stage OTA using SKY130A devices.}
     \label{fig:transistor_ota}
 \end{figure}
@@ -67,7 +80,7 @@ in micrometers; $m$ denotes parallel-device multiplicity.
 
 \begin{table}[ht]
     \centering
-    \caption{Selected final transistor sizing. Effective width is
+    \caption{Selected historical A transistor sizing. Effective width is
     $mW$ and is not a replacement for the explicit $(W,L,m)$ used in
     the PDK netlist.}
     \label{tab:final_transistor_sizing}
@@ -318,7 +331,7 @@ $60^\circ$.
 
 \begin{table}[ht]
     \centering
-    \caption{Final nominal AC performance for the selected physical
+    \caption{Historical A nominal AC performance for the selected physical
     compensation network.}
     \label{tab:final_transistor_ac}
     \begin{tabular}{lccc}

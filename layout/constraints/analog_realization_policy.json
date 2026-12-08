@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "logical_devices": {
+    "frozen_by_default": ["model", "external_terminal_order", "bulk_domain", "value_target", "ratio_target"],
+    "resistor_realizations": ["straight", "native_fold", "unit_array", "series_parallel", "approved_segments"],
+    "prefer_qualified_native_pcell": true,
+    "physical_mapping_required": ["logical_path", "realization_kind", "expected_extracted_instances", "ordered_terminal_nets", "requested_geometry", "expected_effective_geometry"],
+    "approval_required_for_functional_resizing_or_segmentation": true
+  },
+  "release_gates": {
+    "require_exact_raw_device_inventory": true,
+    "require_approved_derived_reference_for_expansion": true,
+    "inference_is_advisory": true,
+    "search_methods_are_not_release_dependencies": true
+  }
+}

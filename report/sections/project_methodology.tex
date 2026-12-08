@@ -1,0 +1,55 @@
+\section{End-to-end project methodology}
+\label{sec:full-methodology}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,cell/.style={draw=AccentColor,rounded corners=2pt,
+ text width=4.05cm,minimum height=1.12cm,align=center,font=\small\sffamily}]
+ \node[cell] (a) at (0,0) {Requirements, first-order sizing and ideal model};
+ \node[cell] (b) at (5.0,0) {Transistor sizing and schematic qualification};
+ \node[cell] (c) at (10.0,0) {Designer matching intent and floorplan selection};
+ \node[cell] (d) at (10.0,-2.0) {Placement, routing and independent physical checks};
+ \node[cell] (e) at (5.0,-2.0) {Extraction, parasitic analysis and post-layout characterization};
+ \node[cell] (f) at (0,-2.0) {Bounded physical and electrical optimization};
+ \node[cell] (g) at (0,-4.0) {Deterministic and statistical qualification};
+ \node[cell] (h) at (5.0,-4.0) {Functional evidence and designer acceptance};
+ \node[cell] (i) at (10.0,-4.0) {Freeze implementation and document evidence};
+ \draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+ \draw[->] (d)--(e);\draw[->] (e)--(f);\draw[->] (f)--(g);
+ \draw[->] (g)--(h);\draw[->] (h)--(i);
+ \draw[->,dashed] (b.north) -- ++(0,.35) -| (a.north);
+ \draw[->,dashed] (f.north) -- ++(0,.42) -| (b.south);
+ \draw[->,dashed] (e.south) -- ++(0,-.45) -| (d.south);
+ \draw[->,dashed] (g.east) -- ++(.35,0) |- (f.east);
+\end{tikzpicture}
+\caption{Full-project workflow. Dashed arrows show review feedback for analytical sizing, circuit changes, physical correction and failed qualification. Any change to electrical intent or the selected physical implementation requires designer approval and requalification.}
+\label{fig:full-workflow}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Objectives, evidence and designer decisions from specification through physical verification.}
+\label{tab:workflow-design}
+\begin{tabularx}{\linewidth}{l *{3}{>{\raggedright\arraybackslash}X}}
+\toprule Phase and objective & Input & Output & Designer decision\\\midrule
+Specify application & Supply, load, bias and use case & Gain, stability, bandwidth and current priorities & Set hard requirements and objectives\\
+Size and model the topology & Specifications and characterized devices & First-order $g_m$, bias and poles, ideal model & Select two stages and current allocation\\
+Size and qualify transistors & Ideal model and SKY130A PDK & Characterized schematic A, PVT and mismatch evidence & Approve active dimensions and baseline\\
+Capture matching & Schematic and designer annotations & Checked groups, ratios and persistent intent & Confirm PDIFF, PTAIL and NLOAD groups\\
+Explore floorplans & Matching, PCells, wells, keep-outs and access & Ranked placement estimates and rejected alternatives & Select connected dummies, shared wells and feasible envelope\\
+Route and verify & Chosen placement and layer policy & GDS, both DRC decks, LVS and independent audits & Accept verified geometry or return to placement/routing\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Objectives, evidence and designer decisions from extraction through final documentation.}
+\label{tab:workflow-qualification}
+\begin{tabularx}{\linewidth}{l *{3}{>{\raggedright\arraybackslash}X}}
+\toprule Phase and objective & Input & Output & Designer decision\\\midrule
+Extract and inventory & Verified geometry and pin map & Device, capacitance and RC views, net-resolved inventory & Review missing distributed resistances and diagnostic bounds\\
+Characterize parasitic effects & Matched fixtures and extracted views & Nominal and PVT results, PSRR and sensitive-node comparisons & Decide which degradation warrants investigation\\
+Optimize and verify changes & Ranked sensitivities and PDK realizations & Compensation sweep, revised GDS and fresh extraction & Approve exact C passives and targeted routing changes\\
+Qualify variation & Frozen C, seeds and models & Deterministic limits, statistical tails and replay evidence & Keep full envelope; assess actual failures\\
+Accept the application & Follower replay and counterexample & Conditional waiver and frozen reference & Accept 8\,dB archived minimum and revised nominal UGF objective\\
+Document the outcome & Preserved measurements, checks and decisions & Review PDF, guide and evidence archive & Review before publication\\
+\bottomrule\end{tabularx}
+\end{table}
+\FloatBarrier

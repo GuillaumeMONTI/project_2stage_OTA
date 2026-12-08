@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "groups": {
+    "PDIFF": {"priority": "HIGH MATCHING", "members": ["PDIFF_N", "PDIFF_P"], "ratio": [1, 1], "requirements": ["common centroid", "balanced input and source access"], "proposed_box": [300, -409, 680, -295]},
+    "NLOAD_MIRROR": {"priority": "HIGH MATCHING", "members": ["NLOAD_0", "NLOAD_1"], "ratio": [1, 1], "requirements": ["equivalent local environments", "protect mirror access from Vout"], "proposed_box": [360, -245, 620, -125]},
+    "PTAIL": {"priority": "RATIO MATCHING", "members": ["PTAIL_0", "PTAIL_1", "PTAIL_2"], "ratio": [1, 1, 6], "requirements": ["preserve matched reference pair surroundings"], "proposed_box": [175, -585, 995, -495]},
+    "NLOAD_OUTPUT": {"priority": "FUNCTIONAL", "members": ["NLOAD_2"], "requirements": ["separate from NLOAD precision matching membership"], "proposed_box": [895, -230, 990, -125]}
+  }
+}

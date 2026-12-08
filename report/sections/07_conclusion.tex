@@ -2,43 +2,33 @@
 
 \section{Conclusion}
 
-This project developed a low-power two-stage CMOS OTA using the SKY130A
-open-source PDK. The design progressed from first-order calculations and
-an ideal two-stage model to a transistor-level implementation. This
-approach made it possible to study the gain, pole--zero behavior, and
-Miller compensation independently before introducing device limitations
-and parasitic effects.
+The SKY130A OTA progressed from a historical schematic study to
+a physically verified and electrically characterized implementation.
+The initial design established the sizing, current allocation and
+Miller architecture. Annotation-driven matching, connected dummies,
+continuous independently biased N-wells and confirmed constrained
+routing carried that intent into GDS. The final footprint is 73.77
+by 81.93\,\si{\micro\metre} and draws approximately
+4\,\si{\micro\ampere} nominally.
 
-The final OTA operates from a nominal $1.8~\mathrm{V}$ supply and draws
-approximately $4.0~\mu\mathrm{A}$, including the reference bias branch.
-With the physical compensation network
-$C_{\mathrm{MILLER}}=736.44~\mathrm{fF}$ and
-$R_{\mathrm{MILLER}}=180~\mathrm{k}\Omega$, the nominal open-loop DC gain is
-$89.73~\mathrm{dB}$. At the specified $2~\mathrm{pF}$ nominal load, the
-unity-gain frequency reaches $1.184~\mathrm{MHz}$ with a phase margin of
-$89.04^\circ$. At the maximum $4~\mathrm{pF}$ load, the phase margin
-remains $74.98^\circ$. All 45 simulated PVT conditions satisfy the hard
-gain and stability requirements, with minimum values of $87.63~\mathrm{dB}$
-DC gain, $64.69^\circ$ phase margin, and $13.76~\mathrm{dB}$ gain margin.
+Fresh extraction verified that the 885\,fF and 115\,k$\Omega$
+compensation revision improved stability across the complete 405
+deterministic PVT/load cases. Statistical characterization identified
+the remaining cold, light-load gain-margin tail. The designer
+retained the original gain and PM requirements and accepted the
+fixture-dependent GM and nominal bandwidth waivers documented in
+\cref{sec:accept-final}. Neither the original approximately 1\,MHz
+nominal objective nor an unconditional 10\,dB statistical GM was
+achieved. The historical offset-optimization data and remaining
+offset spread are retained in the schematic study.
 
-Statistical characterization also informed the design choices. Increasing
-the area of the first-stage NMOS mirror loads reduced the nominal
-input-referred offset standard deviation from $6.125~\mathrm{mV}$ to
-$1.109~\mathrm{mV}$. Subsequent iterations showed diminishing returns,
-while reducing the capacitive loading introduced by the second-stage NMOS
-helped recover stability. The final nominal offset spread is
-$3\sigma(V_{OS})=3.33~\mathrm{mV}$; the largest value among the nine
-voltage--temperature conditions is $3.83~\mathrm{mV}$. Thus, the
-approximately $3~\mathrm{mV}$ statistical-offset objective was not fully
-met, despite the substantial improvement. The integrated output noise
-was also reduced to $120.27~\mu\mathrm{V}_{\mathrm{RMS}}$ over
-$1~\mathrm{Hz}$--$1~\mathrm{MHz}$.
-
-The remaining limitations are primarily related to physical
-implementation and verification. The reported results are schematic-level
-simulations using the available SKY130A models; no layout, extracted
-parasitics, or silicon measurements are included. A natural continuation
-would be a matching-aware layout followed by DRC, LVS, parasitic
-extraction, and post-layout characterization. This would allow the
-stability, offset, noise, and usable input/output voltage ranges to be
-reassessed with physical parasitics and layout-dependent effects.
+The physical implementation is frozen. The separately verified
+compact trial demonstrated a 5.34\% area reduction. The designer
+retained Reference C because the saving did not justify reopening
+the full qualification campaign. Application-specific
+feedback validation, extraction coverage, statistical model scope,
+chip density and reliability limitations bound how the result can
+be reused. Future work can extend inferred matching review and
+segmentation optimization, improve extraction and characterize the
+receiving application using its actual bias, feedback and integration
+environment.

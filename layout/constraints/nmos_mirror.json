@@ -1,0 +1,16 @@
+{
+  "cell": "nmos_mirror",
+  "instances_bottom_to_top": ["NLOAD_0", "NLOAD_1"],
+  "placement": {
+    "axis": "y",
+    "orientation": "R0",
+    "alignment": "center",
+    "edge_gap_um": 0.30,
+    "guard_ring": "shared"
+  },
+  "routing": {
+    "layers": {"gate": "metal1", "output": "metal1", "ground": "metal1"},
+    "priority": ["output", "gate", "ground"],
+    "output_access": "outside_ring"
+  }
+}

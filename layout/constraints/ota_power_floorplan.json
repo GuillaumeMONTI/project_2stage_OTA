@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "physical_policy": "layout/constraints/analog_physical_policy.json",
+  "floorplan": {"mode": "free"},
+  "connected_dummy_run": "work/layout/floorplan-exploration/connected-mos-c6i6_tra",
+  "prior_envelope_um": [115.58, 50.42],
+  "supply_nets": ["VDD", "GND"],
+  "supply": {
+    "boundary_clearance_um": 0.25,
+    "core_clearance_um": 0.80,
+    "guard_termination": "closed",
+    "rails": [
+      {"net": "GND", "edge": "south", "offset_um": 0.70, "width_um": 0.80},
+      {"net": "VDD", "edge": "north", "offset_um": 0.70, "width_um": 0.80}
+    ],
+    "straps": [
+      {"net": "GND", "edge": "west", "offset_um": 0.70, "width_um": 0.80},
+      {"net": "VDD", "edge": "east", "offset_um": 0.70, "width_um": 0.80}
+    ]
+  },
+  "pin_access": {
+    "VDD": {"edge": "north"},
+    "GND": {"edge": "south"},
+    "Vin_P": {"edge": "west"},
+    "Vin_N": {"edge": "west"},
+    "ibias_500nA": {"edge": "west"},
+    "Vout": {"edge": "east"}
+  },
+  "lower_metal": {
+    "wire_width_um": 0.44,
+    "supply_branch_width_um": 0.60,
+    "signal_pitch_um": 0.65,
+    "supply_pitch_um": 0.80,
+    "side_clearance_um": 0.50,
+    "spare_tracks": 1,
+    "pdiff_column_tracks": 5,
+    "pdiff_header_tracks_per_side": 3,
+    "pdiff_extra_access_each_side_um": [1.50, 2.45]
+  },
+  "nload_matching": {
+    "active_row_separation_um": 9.00,
+    "native_dummy_pitch_um": [14.50, 6.50],
+    "mirror_allowed_nets": ["GND", "vdiode_n", "out_s1"]
+  },
+  "mim": {
+    "primitive": "work/layout/ota_2stage_transistor/run-mnxpl1j6/unit_CMILLER.mag",
+    "clearance_um": 1.34,
+    "protected_layers": ["LI", "M1", "M2", "M3", "M4", "M5"]
+  }
+}

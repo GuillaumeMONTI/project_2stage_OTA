@@ -1,0 +1,20 @@
+{
+  "cell": "pmos_diffpair",
+  "devices": {"A": "PDIFF_N", "B": "PDIFF_P"},
+  "placement": {
+    "rows": 4,
+    "columns": 6,
+    "pattern": ["ABABAB", "BABABA", "ABABAB", "BABABA"],
+    "orientation": "R0",
+    "transpose": false,
+    "dummy": {"style": "none", "rings": 0}
+  },
+  "routing": {
+    "local_layer": "metal2",
+    "track_layer": "metal3",
+    "header_layer": "metal4",
+    "source_layer": "metal1",
+    "supply_layer": "metal2",
+    "maximum_matched_length_delta_um": 0.0
+  }
+}

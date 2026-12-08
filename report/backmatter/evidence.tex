@@ -1,0 +1,37 @@
+\appendix
+\section{Evidence and reproducibility}
+\label{sec:evidence}
+
+The release bundle and SHA-256 manifest are under
+\texttt{release/reference-c/}. The release guide lists the tested
+review and reproduction steps.
+
+\begin{table}[htbp]\centering\small
+\caption{Public Reference C release evidence, relative to the repository root.}
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X}\toprule
+Evidence & Repository path\\\midrule
+Accepted schematic and model realization & \path{release/reference-c/schematic/}\\
+Accepted GDS, MAG and placement records & \path{release/reference-c/layout/}\\
+Physical checks and dummy-aware LVS & \path{release/reference-c/verification/}\\
+Three extracted views and separate diagnostics & \path{release/reference-c/extraction/}\\
+Nominal, PVT, statistical and diagnostic summaries & \path{release/reference-c/results/}\\
+Standalone acceptance & \path{FINAL_ACCEPTANCE.md}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+The recorded SKY130A Ciel revision is
+\texttt{1689ac3f2dc763876eaf967227c7dfe831b031ae}.
+The qualified toolchain used Magic 8.3.706, KLayout 0.30.14,
+Netgen 1.5.332, Xschem 3.4.8RC and ngspice 47.
+Local tool results, archived run logs and exact extraction settings
+control reproducibility. The verification checks use the installed
+PDK decks and independent project checks with separate scopes.
+
+\paragraph{Local archive and reproduction scope.}
+The public bundle supports rebuilding the report, inspecting the
+accepted geometry, rechecking physical verification, preparing
+nominal benches and analyzing saved numerical results. Local
+\texttt{work/} retains raw traces, full simulation checkpoints,
+PDK qualification inputs and experimental routes. Those files are
+needed to regenerate all figures and replay every experiment.
+The release does not include third-party PDK models or decks.

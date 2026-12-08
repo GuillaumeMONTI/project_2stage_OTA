@@ -1,0 +1,132 @@
+* NGSPICE file created from ota_2stage_transistor.ext - technology: sky130A
+
+.subckt ota_2stage_transistor VDD ibias_500nA Vout Vin_P Vin_N GND
+X0 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=90.248 ps=664.73999 w=7.4 l=0.15
+X1 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X2 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=0.1218 pd=1.42 as=14.4768 ps=116.08 w=0.42 l=2
+X3 GND out_s1 Vout GND sky130_fd_pr__nfet_01v8 ad=1.044 pd=7.78 as=1.044 ps=7.78 w=3.6 l=2
+X4 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X5 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=11.0896 ps=99.68 w=1.76 l=0.15
+X6 VDD ibias_500nA Vout VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0.5104 ps=4.1 w=1.76 l=1
+X7 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0 ps=0 w=1.76 l=0.15
+X8 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=2
+X9 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=12
+X10 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X11 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X12 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X13 VDD ibias_500nA VCM VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0.5104 ps=4.1 w=1.76 l=1
+X14 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X15 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X16 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X17 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X18 VDD ibias_500nA ibias_500nA VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0.5104 ps=4.1 w=1.76 l=1
+X19 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=0 ps=0 w=7.4 l=0.15
+X20 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X21 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X22 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X23 VDD ibias_500nA Vout VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0.5104 ps=4.1 w=1.76 l=1
+X24 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X25 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X26 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X27 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=0 ps=0 w=7.4 l=0.15
+X28 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=0 ps=0 w=7.4 l=0.15
+X29 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X30 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X31 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X32 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X33 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X34 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X35 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0 ps=0 w=1.76 l=0.15
+X36 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=1.044 pd=7.78 as=0 ps=0 w=3.6 l=12
+X37 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X38 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X39 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X40 VDD ibias_500nA Vout VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0.5104 ps=4.1 w=1.76 l=1
+X41 VDD ibias_500nA Vout VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0.5104 ps=4.1 w=1.76 l=1
+X42 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X43 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X44 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X45 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X46 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X47 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=1.044 pd=7.78 as=0 ps=0 w=3.6 l=0.15
+X48 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=12
+X49 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X50 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X51 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X52 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X53 GND vdiode_n out_s1 GND sky130_fd_pr__nfet_01v8 ad=1.044 pd=7.78 as=1.044 ps=7.78 w=3.6 l=12
+X54 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X55 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X56 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X57 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X58 GND vdiode_n vdiode_n GND sky130_fd_pr__nfet_01v8 ad=1.044 pd=7.78 as=1.044 ps=7.78 w=3.6 l=12
+X59 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X60 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X61 Vout net1 GND sky130_fd_pr__res_xhigh_po_0p35 l=20.03
+X62 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=1.044 pd=7.78 as=0 ps=0 w=3.6 l=12
+X63 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X64 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X65 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X66 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X67 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=0 ps=0 w=7.4 l=0.15
+X68 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X69 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X70 VDD ibias_500nA Vout VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0.5104 ps=4.1 w=1.76 l=1
+X71 VDD VDD VDD VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0 ps=0 w=1.76 l=0.15
+X72 out_s1 net1 sky130_fd_pr__cap_mim_m3_1 l=18.15 w=24
+X73 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X74 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X75 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X76 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X77 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X78 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X79 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X80 VCM Vin_N vdiode_n VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X81 VDD ibias_500nA Vout VDD sky130_fd_pr__pfet_01v8 ad=0.5104 pd=4.1 as=0.5104 ps=4.1 w=1.76 l=1
+X82 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=1.044 pd=7.78 as=0 ps=0 w=3.6 l=0.15
+X83 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=0 ps=0 w=7.4 l=0.15
+X84 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=1
+X85 GND GND GND GND sky130_fd_pr__nfet_01v8 ad=0.1218 pd=1.42 as=0 ps=0 w=0.42 l=0.15
+X86 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=0 ps=0 w=7.4 l=0.15
+X87 VCM Vin_P out_s1 VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=2.146 ps=15.38 w=7.4 l=1
+X88 VCM VCM VCM VCM sky130_fd_pr__pfet_01v8 ad=2.146 pd=15.38 as=0 ps=0 w=7.4 l=0.15
+X89 GND out_s1 Vout GND sky130_fd_pr__nfet_01v8 ad=1.044 pd=7.78 as=1.044 ps=7.78 w=3.6 l=2
+C0 VCM vdiode_n 32.4954f
+C1 VCM out_s1 21.7102f
+C2 VCM VDD 1.86239f
+C3 VCM Vin_N 17.8709f
+C4 VCM Vin_P 16.7195f
+C5 VCM ibias_500nA 2.60251f
+C6 VCM Vout 0.38458f
+C7 vdiode_n out_s1 9.07968f
+C8 vdiode_n VDD 0.00162f
+C9 vdiode_n Vin_N 8.91664f
+C10 vdiode_n Vin_P 7.32117f
+C11 vdiode_n ibias_500nA 0.0095f
+C12 vdiode_n Vout 0.10994f
+C13 out_s1 net1 38.8404f
+C14 out_s1 VDD 0.02351f
+C15 out_s1 Vin_N 7.60009f
+C16 out_s1 Vin_P 11.0333f
+C17 out_s1 ibias_500nA 0.00424f
+C18 out_s1 Vout 2.71857f
+C19 net1 VDD 0.44203f
+C20 net1 Vout 0.92078f
+C21 VDD Vin_N 0.00327f
+C22 VDD ibias_500nA 8.04455f
+C23 VDD Vout 5.81571f
+C24 Vin_N Vin_P 13.3133f
+C25 Vin_N ibias_500nA 0.1532f
+C26 Vin_P ibias_500nA 0
+C27 ibias_500nA Vout 1.34208f
+C28 Vout GND 8.45454f
+C29 ibias_500nA GND 3.28693f
+C30 Vin_P GND 1.16799f
+C31 Vin_N GND 1.23763f
+C32 VDD GND 85.58179f
+C33 net1 GND 11.5949f
+C34 out_s1 GND 8.42667f
+C35 vdiode_n GND 10.9626f
+C36 VCM GND 0.13833p
+.ends
+

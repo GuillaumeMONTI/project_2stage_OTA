@@ -1,0 +1,44 @@
+\subsection{Measurement fixtures and reported quantities}
+\label{sec:measurement-fixtures}
+
+The comparison benches share an ordered DUT interface, the specified
+load, a nominal 0.6\,V input bias and a 500\,nA ideal external bias
+sink. The main fixtures and their interpretation are as follows.
+
+\begin{table}[htbp]\centering\small
+\caption{How the archived measurements are made.}
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X}
+\toprule
+Measurement & Excitation and interpretation\\\midrule
+DC operating point & A unity follower establishes the bias. Supply current is drawn from VDD, including the reference branch. The DC-limit comparison holds the negative input at its solved follower bias for the transfer measurement.\\
+Open-loop AC & A large inductor preserves the output-to-negative-input DC feedback while a large capacitor AC-references the negative input. A small-signal positive-input drive gives the ratio of output voltage to differential terminal voltage. The AC range is 1\,Hz to 100\,MHz. UGF is the unity-magnitude crossing. The comparison retains all applicable unity and odd-$180^\circ$ phase crossings and reports the limiting margins.\\
+Transient follower & The 300\,mV step is used for 20--80\% slew. The 10\,mV step is used for small-step settling to 10\,\si{\micro\volt} relative to final output. Slew uses the first directional crossings. Settling uses the last departure from the tolerance band. The archived source-impedance replays also exercise finite feedback and bias impedance.\\
+PSRR and noise & For PSRR, an AC supply perturbation drives the follower with the signal AC amplitude zero. Positive-supply rejection is the inverse output-to-supply magnitude in dB. The noise bench integrates input-referred and output spectral noise over 1\,Hz--1\,MHz. Both depend on the fixture and bias source.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The archived differential-drive GM and the external fixture's injected
+voltage-return estimate answer different stability questions
+(\cref{sec:accept-final}). The complete design-to-evidence chain
+keeps the extraction variants and estimated missing resistance
+models separately identified.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  view/.style={draw=AccentColor,rounded corners=2pt,text width=3.12cm,
+               minimum height=.88cm,align=center,font=\small\sffamily}]
+  \node[view] (a) at (0,0) {C-schematic};
+  \node[view] (b) at (4.2,0) {Extracted devices};
+  \node[view] (c) at (8.4,0) {Devices + coupled C};
+  \node[view] (d) at (12.6,0) {Unmodified Magic RC};
+  \node[view] (e) at (12.6,-1.4) {Separate estimated-R diagnostic};
+  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d);
+  \draw[->,dashed] (d)--(e);
+\end{tikzpicture}
+\caption{Electrical comparisons across matched testbenches. The dashed branch adds independent geometry-based resistance estimates for diagnosis.}
+\label{fig:measurement-views}
+\end{figure}
+\input{sections/measurement_diagrams}
+\FloatBarrier

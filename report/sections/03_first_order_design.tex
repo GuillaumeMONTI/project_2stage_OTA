@@ -5,7 +5,15 @@
 The OTA is first sized analytically to obtain a coherent initial operating
 point before transistor-level optimization. These calculations are intended
 as first-order design guidance rather than exact predictions of the final
-BSIM-based circuit.
+BSIM-based circuit. Mirror arithmetic assumes equal nominal current
+density in replicated units and uses KCL at the input pair. The
+transconductance efficiency is the operating-point ratio $g_m/I_D$.
+Widths obtained from $I_D/(I_D/W)$ use model characterization at the
+chosen bias, length and temperature. Gain and frequency estimates
+follow the dominant-pole two-stage model
+\cite[ch.~10]{razavi_design_2017}\cite{allen2016twostage}.
+The slew estimate follows $i=C\,dv/dt$ in the first-stage
+current-limited regime. Synthetic and simulated data remain separately identified.
 
 \subsection{Bias-Current Selection}
 
@@ -135,7 +143,7 @@ Using the first-order approximation
 \frac{g_{m2}}{C_L}
 \]
 
-and targeting
+and using a conservative design guard of
 
 \[
 \omega_{p2}
@@ -143,7 +151,10 @@ and targeting
 2.2\,\omega_u
 \]
 
-for approximately $60^\circ$ phase margin gives
+gives the sizing estimate below. With only a dominant pole and one
+additional pole, $PM \simeq 90^\circ-\tan^{-1}(\omega_u/\omega_{p2})$.
+A $60^\circ$ target in that model requires $\omega_{p2}/\omega_u\ge\sqrt{3}$.
+The chosen 2.2 ratio leaves room for neglected phase lag.
 
 \[
 g_{m2}
@@ -464,9 +475,8 @@ g_{m1}
 r_{o,\mathrm{PDIFF}}
 \parallel
 r_{o,\mathrm{NLOAD1}}
-\right)
-\approx
-43.5~\mathrm{dB}.
+\right),
+\qquad 20\log_{10}|A_{v1}|\approx 43.5~\mathrm{dB}.
 \]
 
 For the second stage,
@@ -479,20 +489,15 @@ g_{m2}
 r_{o,\mathrm{NLOAD2}}
 \parallel
 r_{o,\mathrm{PTAIL2}}
-\right)
-\approx
-43.7~\mathrm{dB}.
+\right),
+\qquad 20\log_{10}|A_{v2}|\approx 43.7~\mathrm{dB}.
 \]
 
 The expected total low-frequency gain is therefore
 
 \[
 \boxed{
-A_0
-\approx
-A_{v1}+A_{v2}
-\approx
-87~\mathrm{dB}
+20\log_{10}|A_{v1}A_{v2}|\approx 87~\mathrm{dB}
 }.
 \]
 

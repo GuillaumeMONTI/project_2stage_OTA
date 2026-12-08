@@ -1,0 +1,1 @@
+{"out_s1":"High impedance first-stage output","vdiode_n":"Mirror diode node","ibias_500nA":"Bias feed and mirror gate","Vin_P":"Positive differential input","Vin_N":"Negative differential input","VCM":"Input pair source and well","net1":"Series Miller intermediate node","Vout":"Second-stage output","VDD":"Positive supply","GND":"Ground and substrate return"}

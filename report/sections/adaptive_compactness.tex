@@ -1,0 +1,114 @@
+\FloatBarrier
+\subsection{Adaptive Component Geometry and Floorplan Compactness}
+\label{sec:adaptive-compactness}
+
+The designer requested a bounded search in which device aspect ratios,
+segmentation and placement could vary together. Fixed rectangular
+macros conceal empty space within group reservations and prevent
+functional geometry from using adjacent pockets. The search retained
+the matching matrices, connected dummies, well domains, guard rings,
+permitted routing layers and supply access. It tested both single-MIM
+aspect ratios and parallel partitions alongside tighter PTAIL and
+NLOAD group envelopes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+  \foreach \x/\labeltext in {0/Single MIM,7/Unequal parallel MIMs} {
+    \node at (\x+2.55,1.10) {\labeltext};
+    \node[anchor=east] at (\x,0) {\texttt{out\_s1}};
+    \node[anchor=west] at (\x+5.25,0) {Vout};
+    \draw (\x+3.1,0) -- (\x+3.6,0);
+    \draw[fill=white] (\x+3.6,-.14) rectangle (\x+4.4,.14);
+    \draw (\x+4.4,0) -- (\x+5.25,0);
+    \node[above] at (\x+4,.15) {$R_M$};
+    \node[below] at (\x+3.0,-.74) {\texttt{net1}};
+    \draw[densely dotted] (\x+3.0,-.16) -- (\x+3.0,-.68);
+    \fill (\x+3.0,0) circle (1.3pt);
+  }
+  \draw (0,0) -- (1.40,0) (1.58,0) -- (3.1,0);
+  \draw (1.40,-.22) -- ++(0,.44) (1.58,-.22) -- ++(0,.44);
+  \node[above] at (1.49,.24) {$C_M$};
+  \draw (7,0) -- (7.65,0) (9.5,0) -- (10.1,0);
+  \draw (8.4,.42) -- (7.65,.42) -- (7.65,-.42) -- (8.4,-.42);
+  \draw (8.58,.42) -- (9.5,.42) -- (9.5,-.42) -- (8.58,-.42);
+  \draw (8.4,.25) -- (8.4,.59) (8.58,.25) -- (8.58,.59)
+        (8.4,-.59) -- (8.4,-.25) (8.58,-.59) -- (8.58,-.25);
+  \node[above] at (8.49,.60) {$C_a$};
+  \node[below] at (8.49,-.59) {$C_b$};
+\end{tikzpicture}
+\caption{Conceptual Miller branches. Both parallel segments share the two plate nets and the one series resistor.}
+\label{fig:adaptive-miller}
+\end{figure}
+
+Unequal segments are acceptable here because the circuit requires a
+total compensation capacitance and has no capacitor matching ratio.
+In the ideal parallel model, the shared plate voltage makes charge
+add, giving $C_M=C_a+C_b$. Physical equivalence also depends on the
+PDK area and perimeter terms, effective dimensions and grid. Extra
+plates add contact landings, terminal routes and keep-outs. They can
+increase substrate coupling and change plate resistance and the
+loading of \texttt{out\_s1} and \texttt{net1}. In the isolated
+coupons, the unequal pair's bottom-plate substrate capacitance
+summed to 12.95\,fF versus 10.39\,fF for the original MIM.
+These values exclude IP routing and neighboring devices.
+
+\finalfigure{adaptive-floorplans.pdf}{Original and compact group reservations. Both panels use the same physical scale. Dimensions are planning envelopes.}{fig:adaptive-plans}
+
+\begin{table}[htbp]\centering\small
+\caption{Compactness alternatives. The last four rows are projected IP areas from the selected floorplans. Coupon checks do not qualify an assembled IP.}
+\begin{tabularx}{\linewidth}{l r >{\raggedright\arraybackslash}X}
+\toprule
+Alternative & Area (\si{\micro\metre\squared}) & Evidence\\\midrule
+Reference C & 6043.98 & Routed, physically verified and conditionally accepted\\
+Compact single-MIM trial & 5720.94 & Routed and physically verified experiment\\
+Alternate single MIM & 5821.43 & Floorplan estimate and PCell checks\\
+Two unequal MIMs & 5914.26 & Floorplan estimate and PCell checks\\
+Two equal MIMs & 6066.82 & Floorplan estimate and PCell checks\\
+Three MIMs & 6137.38 & Floorplan estimate and PCell checks\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The best experiment retained the exact approved MIM and folded
+resistor. The area gain came from tightening the PTAIL active column
+pitch from 9.00 to 6.00\,\si{\micro\metre} and the NLOAD row
+pitch from 9.00 to 8.00\,\si{\micro\metre}, followed by lower-metal
+rerouting. The PDIFF template moved as a unit and preserved its
+input-route lengths, cuts and mean extracted pin-to-gate resistances.
+The resulting 70.69 by 80.93\,\si{\micro\metre} bounding box is
+5.34\% smaller than Reference C. A south-pocket unequal split
+required longer sensitive-net spans and additional terminal access.
+
+\finalfigure{adaptive-exported-layouts.pdf}{Complete and DIFF-only views rendered from the two exported GDS files. All four panels share a physical scale and use their respective lower-left bounding corners as the origin.}{fig:adaptive-gds}
+
+\begin{table}[htbp]\centering\small
+\caption{Physical verification and preliminary extracted electrical comparison. Both electrical columns use the archived bias fixture.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l l}
+\toprule
+Check or condition & Reference C & Compact experiment\\\midrule
+Magic / KLayout DRC & 0 / 0 & 0 / 0\\
+Netgen LVS & Unique match & Unique match\\
+Independent raw devices / GDS channels & 90 / 88 & 90 / 88\\
+Well, guard and routing-policy audits & Pass & Pass\\
+Nominal 4\,pF gain / UGF & 90.13\,dB / 763.6\,kHz & 89.45\,dB / 764.8\,kHz\\
+Nominal 4\,pF PSRR at 1\,MHz & 44.89\,dB & 45.35\,dB\\
+Cold, light-load GM & 11.455\,dB & 11.435\,dB\\
+Hot, heavy-load PM & $61.678^\circ$ & $61.701^\circ$\\
+Electrical qualification & Full archived campaigns & Four preliminary cases\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The unused-area screen fell from 1040.18 to
+888.40\,\si{\micro\metre\squared}. It flags geometric candidates
+subject to clearance, power, signal-access and matching constraints.
+The residual gaps and inefficient group reservations show that
+optimal compactness and manual-layout-equivalent quality have not
+been achieved. No guaranteed recovery follows from the screen.
+The designer judged the 5.34\% saving insufficient to reopen
+deterministic, statistical and functional qualification. Reference C
+remains the accepted standalone implementation under its documented
+waivers. Adaptive component geometry, segmentation and packing remain
+part of the methodology for future IPs.
+\FloatBarrier

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "historical_intent": "layout/constraints/ota_adjacency_exploration.json",
+  "shortlist": "work/layout/floorplan-exploration/adjacency-5gqf0aiu/results.json",
+  "height_review_target_um": 50,
+  "maximum_search_height_um": 75,
+  "policy": {
+    "name": "connected-perimeter",
+    "placement": "perimeter",
+    "geometry": "edge-mos",
+    "side_replica_roles": {"NLOAD": ["0", "1"]},
+    "approval": "OTA designer approved connected MOS dummies with frozen functional devices"
+  },
+  "body_domains": {"PDIFF": "VCM", "PTAIL": "VDD", "NLOAD": "GND"},
+  "internal_taps": "perimeter only pending applicable tap rules, well resistance, latch-up and symmetry checks"
+}

@@ -1,0 +1,29 @@
+** sch_path: /foss/designs/project_2stage_OTA/work/layout/ota_approved_implementation/compensation-C-local1/reference-C/ota_2stage_transistor.sch
+**.subckt ota_2stage_transistor VDD ibias_500nA Vout Vin_P Vin_N GND
+*.iopin VDD
+*.iopin GND
+*.ipin ibias_500nA
+*.ipin Vin_N
+*.ipin Vin_P
+*.opin Vout
+XNLOAD_0 vdiode_n vdiode_n GND GND sky130_fd_pr__nfet_01v8 L=12 W=3.6 nf=1 ad=1.044 as=1.044 pd=7.78 ps=7.78
++ nrd=0.0805555555555555 nrs=0.0805555555555555 sa=0 sb=0 sd=0 mult=1
+XNLOAD_1 out_s1 vdiode_n GND GND sky130_fd_pr__nfet_01v8 L=12 W=3.6 nf=1 ad=1.044 as=1.044 pd=7.78 ps=7.78 nrd=0.0805555555555555
++ nrs=0.0805555555555555 sa=0 sb=0 sd=0 mult=1
+XNLOAD_2 Vout out_s1 GND GND sky130_fd_pr__nfet_01v8 L=2 W=3.6 nf=1 ad=1.044 as=1.044 pd=7.78 ps=7.78 nrd=0.0805555555555555
++ nrs=0.0805555555555555 sa=0 sb=0 sd=0 mult=2 m=2
+XPDIFF_N vdiode_n Vin_N VCM VCM sky130_fd_pr__pfet_01v8 L=1 W=7.4 nf=1 ad=2.146 as=2.146 pd=15.38 ps=15.38 nrd=0.0391891891891892
++ nrs=0.0391891891891892 sa=0 sb=0 sd=0 mult=12 m=12
+XPDIFF_P out_s1 Vin_P VCM VCM sky130_fd_pr__pfet_01v8 L=1 W=7.4 nf=1 ad=2.146 as=2.146 pd=15.38 ps=15.38 nrd=0.0391891891891892
++ nrs=0.0391891891891892 sa=0 sb=0 sd=0 mult=12 m=12
+XPTAIL_1 VCM ibias_500nA VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=1.76 nf=1 ad=0.5104 as=0.5104 pd=4.1 ps=4.1 nrd=0.164772727272727
++ nrs=0.164772727272727 sa=0 sb=0 sd=0 mult=1
+XPTAIL_2 Vout ibias_500nA VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=1.76 nf=1 ad=0.5104 as=0.5104 pd=4.1 ps=4.1 nrd=0.164772727272727
++ nrs=0.164772727272727 sa=0 sb=0 sd=0 mult=6 m=6
+XPTAIL_0 ibias_500nA ibias_500nA VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=1.76 nf=1 ad=0.5104 as=0.5104 pd=4.1 ps=4.1
++ nrd=0.164772727272727 nrs=0.164772727272727 sa=0 sb=0 sd=0 mult=1
+XCMILLER out_s1 net1 sky130_fd_pr__cap_mim_m3_1 W=24.00 L=18.15 MF=1
+XRMILLER Vout net1 GND sky130_fd_pr__res_xhigh_po_0p35 L=20.03 mult=1
+**.ends
+.GLOBAL VDD
+.end

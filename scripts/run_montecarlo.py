@@ -6,13 +6,16 @@ import math
 import os
 import re
 import subprocess
+import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import mean, stdev
 
 
 ROOT = Path("/foss/designs/project_2stage_OTA")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "layout/scripts"))
+from workflow_progress import observed_futures
 
 BASE_NETLIST = ROOT / "work/tb_ota_2stage_mc.spice"
 
@@ -394,8 +397,10 @@ def main():
                 for vdd, temp_c, sample in jobs
             }
 
-            for future in as_completed(futures):
-                result = future.result()
+            for _, result in observed_futures(
+                futures, OUTDIR, "Monte Carlo", skipped=len(completed),
+                failed=lambda sample: sample["status"] != "PASS",
+            ):
 
                 writer.writerow(result)
                 f.flush()

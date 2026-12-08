@@ -1,0 +1,90 @@
+\section{Final physical verification and parasitic extraction}
+\label{sec:pex-final}
+
+\finalfigure{editorial-schematic.pdf}{Final C schematic exported from the approved Xschem revision. Matching instructions appear separately in \cref{fig:matching-final}. Rectangles retain the original group boundaries.}{fig:schematic-c}
+
+The coupling-aware layout is archived as
+\texttt{compensation-C-local1/route-spacing-repair}. It preserves
+route-16s5hakz as an independently verified comparison baseline.
+An earlier sequential routing candidate used unequal gate escapes and
+via counts. Repeated M2 spines, short M1 gate branches and relocated
+input pins reduced the resistance imbalance without adding wire as a
+balancing device. The final routes are 171.395 and
+176.895\,\si{\micro\metre} with 18 VIA1 cuts each. Mean pin-to-gate
+resistances are 362.45 and 362.81\,$\Omega$. Incident input
+capacitances are 49.555 and 49.095\,fF, and mutual coupling is
+13.313\,fF versus 13.121\,fF in B-RC. Equal common-mode input voltages
+produce no voltage across ideal mutual capacitance. Opposite
+differential excursions produce twice the single-ended amplitude
+across it. Finite source impedance converts that current to input
+voltage error and sets the practical bandwidth impact.
+
+\begin{table}[htbp]\centering
+\caption{Final physical verification on the exported layout.}
+\begin{tabularx}{\linewidth}{l X}\toprule
+Check & Observed result\\\midrule
+Magic DRC & Zero applicable findings\\
+KLayout GDS DRC & Zero applicable findings\\
+Netgen LVS & Unique match to dummy-aware C reference\\
+Independent raw properties & All 90 devices matched. 36 functional MOS units, 52 MOS dummies and two passives.\\
+Independent GDS audit & 88 transistor channels and passing well, guard-ring, matching/access, routing-layer and capacitor keep-out checks.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+The standalone SPICE views share the same ordered pins. Device-only
+preserves physical dimensions, segmentation and junction properties.
+The capacitance view adds substrate and inter-net coupling. The RC
+view also exposes interconnect and substrate resistances on split
+nodes. These simulator-ready views serve roles analogous to
+extracted schematic views and DSPF-driven simulation. Magic's SPICE
+decks and naming metadata have their own semantics. The project keeps
+the raw decks and derives records using matching physical device
+anchors, extraction connectivity and explicit mapping. Name
+prefixes alone cannot establish electrical ownership. Intentional
+devices and implicit PDK junction capacitances are kept out of the
+literal interconnect capacitor inventory.
+
+Final C-RC contains 438 parasitic resistors and 348 parasitic capacitors,
+with 478.379\,fF of literal capacitance. Of that total,
+269.040\,fF is substrate capacitance and 209.339\,fF is explicit
+inter-net coupling counted once. B-RC contains 433 resistors and
+349 capacitors, with 467.925\,fF total. The largest couplings include
+\texttt{out\_s1}--\texttt{net1} (32.420 to 38.840\,fF),
+\texttt{vdiode\_n}--VCM (25.379 to 32.495\,fF) and
+\texttt{out\_s1}--VCM (25.905 to 21.710\,fF).
+GDS anchors trace physical regions where extraction provides
+coordinates. A lumped coupling may combine more than one polygon or
+local environment.
+
+\begin{table}[htbp]\centering
+\caption{Top 10 literal C-RC capacitors. Each row is one extracted element.}
+\begin{tabular}{rllr}\toprule
+Rank & SPICE element & Logical net pair & fF\\\midrule
+\input{generated/final_top_cap}\end{tabular}
+\end{table}
+\begin{table}[htbp]\centering
+\caption{Top 10 literal C-RC resistor branches. These include substrate branches.}
+\begin{tabular}{rllr}\toprule
+Rank & SPICE element & Logical family & $\Omega$\\\midrule
+\input{generated/final_top_res}\end{tabular}
+\end{table}
+
+A branch of 1.18653\,M$\Omega$ in the GND family is part of the
+substrate network. Effective terminal resistance is obtained by
+solving KCL with a unit test current across the chosen terminal pair
+on a connected component, with other terminals carrying zero imposed
+current. Adding arbitrary branches gives a different quantity.
+
+Magic leaves \texttt{net1} and Vout without distributed resistors
+despite earlier threshold and port experiments. The cause remains
+unresolved. Independent mesh diagnostics estimate 15.24\,$\Omega$
+to the MIM plate edge on \texttt{net1} and 33.36--74.39\,$\Omega$
+from Vout to transistor M1 landings. Device-contact and MIM plate
+interior spreading contributions are excluded. Nominal and limiting
+comparisons changed GM by at most 0.003\,dB, PM by
+0.0061\,degrees and UGF by 32.1\,Hz. These separately labeled
+estimates bound the observed effect in those comparisons. They are
+absent from the unmodified C-RC deck.
+
+\input{sections/pex_numeric_tables}
+\clearpage

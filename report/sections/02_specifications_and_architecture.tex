@@ -2,6 +2,12 @@
 
 \section{Specifications and Architecture}
 
+This section retains the original design requirements. Final standalone
+criteria appear in \cref{sec:accept-final}. The branch-current equations
+below follow KCL and ideal mirror unit ratios, with equal input branch
+current at zero differential voltage. Finite output resistance and
+mismatch alter those nominal relations \cite{razavi_design_2017}.
+
 \subsection{Initial Design Specifications}
 
 The OTA is intended for a low-power PMIC or voltage-reference application.
@@ -13,7 +19,7 @@ Table~\ref{tab:initial_specs}.
 
 \begin{table}[ht]
     \centering
-    \caption{Initial OTA design specifications.}
+    \caption{Initial OTA design specifications at project definition.}
     \label{tab:initial_specs}
     \begin{tabular}{ll}
         \hline
@@ -21,7 +27,7 @@ Table~\ref{tab:initial_specs}.
         \hline
         Supply voltage & 1.8 V \\
         DC gain & $\geq 80$ dB \\
-        GBW & $\geq 1$ MHz \\
+        GBW & $\geq 1$ MHz nominal at 2 pF \\
         Phase margin & $\geq 60^\circ$ \\
         Load capacitance & 2 pF nominal, 4 pF maximum \\
         Quiescent current & Minimize within the other constraints \\
@@ -31,6 +37,25 @@ Table~\ref{tab:initial_specs}.
     \end{tabular}
 \end{table}
 
+
+The table records the initial requirements. The historical A
+transistor-level compensation and PVT assessment introduced the
+10\,dB gain-margin criterion, reported there as $GM>10$\,dB.
+The subsequent historical A mismatch optimization evaluated an
+approximately 3\,mV input-referred offset spread objective at
+$3\sigma$. These later criteria are retained in the acceptance
+history in \cref{sec:accept-final}.
+
+Unity-gain frequency (UGF) is the falling crossing of unity open-loop
+gain. Gain--bandwidth product (GBW) is the low-frequency gain times
+the dominant-pole bandwidth for a one-pole model. It approximates
+UGF under that model. Phase margin (PM) is the phase distance to
+$-180^\circ$ at a unity crossing. Gain margin (GM) is the inverse
+loop magnitude at an odd-$180^\circ$ phase crossing, expressed in
+dB as negative open-loop gain. The archived AC bench evaluates the
+limiting applicable crossings. These fixture definitions and the
+separate voltage-return measurement are described in
+\cref{sec:measurement-fixtures}.
 
 \subsection{Selected Topology}
 
@@ -52,9 +77,21 @@ and \texttt{Vout}. It contains the Miller capacitor
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=\textwidth]
-    {figures/transistor/schematics/ota_2stage_topology.pdf}
-    \caption{Selected two-stage OTA topology and device naming convention.}
+    \begin{circuitikz}[font=\small]
+      \node[op amp, noinv input up] (first) at (3,1) {};
+      \node[draw, minimum width=2.1cm, minimum height=1.0cm, align=center]
+        (second) at (8,1) {Inverting output\\stage};
+      \draw (first.+) -- ++(-1.3,0) node[left] {$V_{in,N}$};
+      \draw (first.-) -- ++(-1.3,0) node[left] {$V_{in,P}$};
+      \draw (first.out) -- (second.west) coordinate[pos=.45] (internal);
+      \draw (second.east) -- ++(1.4,0) coordinate (output) node[right] {$V_{out}$};
+      \draw (internal) node[circ]{} node[below] {\texttt{out\_s1}}
+        -- ++(0,1.8) coordinate (topLeft);
+      \draw (output) node[circ]{} -- ++(0,1.8) coordinate (topRight);
+      \draw (topLeft) to[C,l=$C_M$] (7,2.8) to[R,l=$R_M$] (topRight);
+      \node[align=center] at (3,-.25) {PMOS differential pair\\with NMOS mirror load};
+    \end{circuitikz}
+    \caption{Conceptual two-stage OTA. The first stage converts differential input voltage to a single-ended signal. The series Miller network bridges the two stage outputs.}
     \label{fig:ota_topology}
 \end{figure}
 
@@ -92,10 +129,14 @@ throughout the analytical design and simulation results.
 
 \subsection{Bias-Current Architecture}
 
+The main nominal, PVT and statistical benches use an ideal external
+bias sink. Later PSRR and follower diagnostics add finite source
+impedance and, in selected PSRR cases, supply tracking.
+
 The diode-connected device \texttt{PTAIL\_0} defines the reference
 current unit $I$.
 
-In all testbenches, the node \texttt{ibias\_500nA} is supplied by an
+In the baseline characterization, the node \texttt{ibias\_500nA} is supplied by an
 ideal DC current source imposing $I=500~\mathrm{nA}$. This is a
 deliberate boundary of the project: the objective is to characterize
 the OTA core, including its transistor sizing, matching, noise, and
@@ -105,7 +146,7 @@ current-reference circuit would introduce additional process, supply,
 temperature, mismatch, and startup dependencies that would obscure the
 core-level comparison. The OTA's PMOS bias-mirror transistors remain
 fully modeled and vary with the selected SKY130A corner or statistical
-sample, but the current imposed at \texttt{ibias\_500nA} is kept ideal
+sample, but the current imposed at \texttt{ibias\_500nA} is kept ideal in the historical bench
 and fixed. Accordingly, the reported PVT and Monte Carlo results are
 conditional on this prescribed external bias current; they do not
 represent the combined OTA and physical bias-generator performance.

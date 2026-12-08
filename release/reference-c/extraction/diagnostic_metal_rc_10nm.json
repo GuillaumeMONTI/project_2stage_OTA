@@ -1,0 +1,100 @@
+{
+  "step_um": 0.01,
+  "nominal_ohm_per_square_or_cut": {
+    "M1": 0.125,
+    "M2": 0.125,
+    "M3": 0.047,
+    "VIA1": 4.5,
+    "VIA2": 3.41
+  },
+  "qualification": {
+    "strip_expected_ohm": 3.121875,
+    "strip_mesh_ohm": 3.121875000019984,
+    "stack_expected_ohm": 7.7057,
+    "stack_mesh_ohm": 7.7057000001322535
+  },
+  "net1": {
+    "reference_electrode": "RMILLER_M1",
+    "terminal_positions_um": {
+      "RMILLER_M1": [
+        "M1",
+        67.21000000000001,
+        31.015
+      ],
+      "CMILLER_PLATE_EDGE": [
+        "M3",
+        68.98,
+        43.175000000000004
+      ]
+    },
+    "effective_resistance_ohm": {
+      "CMILLER_PLATE_EDGE": 15.241393021674476
+    }
+  },
+  "Vout": {
+    "reference_electrode": "Vout_pin",
+    "terminal_positions_um": {
+      "NLOAD_2_0": [
+        "M1",
+        28.695,
+        18.01
+      ],
+      "NLOAD_2_1": [
+        "M1",
+        43.195,
+        18.01
+      ],
+      "PTAIL_2_0": [
+        "M1",
+        51.405,
+        63.480000000000004
+      ],
+      "PTAIL_2_1": [
+        "M1",
+        51.405,
+        69.88
+      ],
+      "PTAIL_2_2": [
+        "M1",
+        51.405,
+        73.08
+      ],
+      "PTAIL_2_3": [
+        "M1",
+        60.405,
+        63.480000000000004
+      ],
+      "PTAIL_2_4": [
+        "M1",
+        60.405,
+        66.68
+      ],
+      "PTAIL_2_5": [
+        "M1",
+        60.405,
+        73.08
+      ],
+      "RMILLER_M1": [
+        "M1",
+        67.21000000000001,
+        31.845000000000002
+      ],
+      "Vout_pin": [
+        "M2",
+        73.81,
+        31.02
+      ]
+    },
+    "effective_resistance_ohm": {
+      "NLOAD_2_0": 49.072983300668824,
+      "NLOAD_2_1": 33.35959253754922,
+      "PTAIL_2_0": 47.36220699574249,
+      "PTAIL_2_1": 59.98534872003386,
+      "PTAIL_2_2": 61.28538595661834,
+      "PTAIL_2_3": 51.30633241601889,
+      "PTAIL_2_4": 62.07960077163863,
+      "PTAIL_2_5": 74.39279169150257,
+      "RMILLER_M1": 7.658260616585997
+    }
+  }
+}

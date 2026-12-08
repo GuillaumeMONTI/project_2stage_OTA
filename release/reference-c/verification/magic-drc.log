@@ -1,0 +1,31 @@
+
+Magic 8.3 revision 706 - Compiled on Mon Nov 23 04:18:12 PM CET 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "layout.tcl" from command line.
+Cell ota_2stage_transistor read from current working directory
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+Total DRC errors found: 0
+No errors found.
+
+   Generating output for cell ota_2stage_transistor
+Extracting ota_2stage_transistor into ota_2stage_transistor.ext:
+Processing ota_2stage_transistor
+ota_2stage_transistor: 52 warnings
+Total of 52 warnings.
+exttospice finished.
+exttospice finished.

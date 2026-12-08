@@ -1,0 +1,82 @@
+{
+  "cell": "ota_2stage_transistor",
+  "physical_hierarchy": "single_top_cell",
+  "envelope_um": [100, 64],
+  "target_aspect_ratio": 1.5,
+  "array_objective": "minimize_pdiff_area",
+  "groups": {
+    "PDIFF": {
+      "devices": ["PDIFF_N", "PDIFF_P"],
+      "region_um": [2, 3, 28, 45],
+      "well_domain": "VCM",
+      "matrix": {
+        "rows": 4,
+        "columns": 6,
+        "orientation": "R0",
+        "dummy": {"style": "none", "rings": 0},
+        "consider_transpose": true
+      }
+    },
+    "NLOAD": {
+      "devices": ["NLOAD_0", "NLOAD_1", "NLOAD_2"],
+      "region_um": [32, 3, 62, 29],
+      "well_domain": "GND",
+      "matching": [["NLOAD_0", "NLOAD_1"]]
+    },
+    "PTAIL": {
+      "devices": ["PTAIL_0", "PTAIL_1", "PTAIL_2"],
+      "region_um": [34, 33, 62, 60],
+      "well_domain": "VDD",
+      "matching": [["PTAIL_0", "PTAIL_1", "PTAIL_2"]]
+    },
+    "COMPENSATION": {
+      "devices": ["CMILLER", "RMILLER"],
+      "region_um": [66, 3, 98, 60]
+    }
+  },
+  "well_domains": {
+    "VCM": {"type": "nwell", "tap_ring": true},
+    "VDD": {"type": "nwell", "tap_ring": true},
+    "GND": {"type": "substrate", "tap_ring": true}
+  },
+  "routing_intent": {
+    "allowed_layers": ["metal1", "metal2", "metal3", "metal4"],
+    "symmetric_nets": [["Vin_N", "Vin_P"]],
+    "sensitive_nodes": {"out_s1": {"max_added_capacitance_ff": null}}
+  },
+  "implementation": {
+    "packing_candidates": [
+      {"name": "reference", "envelope_um": [100, 64], "x_shifts_um": [0, 0, 0]},
+      {"name": "compact", "envelope_um": [87, 58], "x_shifts_um": [-4, -4, -10]},
+      {"name": "tight", "envelope_um": [84, 57], "x_shifts_um": [-6, -6, -13]}
+    ],
+    "rc_settings": {"threshold_milliohms": 10, "minimum_milliohms": 1, "minimum_delay_ps": 0},
+    "m3_blockages_um": [],
+    "array_routes": {
+      "local_layer": "metal2", "track_layer": "metal3", "header_layer": "metal4",
+      "source_layer": "metal1", "supply_layer": "metal2"
+    },
+    "nload_sites_um": [["NLOAD_0", 46, 7], ["NLOAD_1", 46, 13],
+                       ["NLOAD_2", 46, 19], ["NLOAD_2", 46, 25]],
+    "nload_ring_um": [46, 15.75, 14.2, 24.5],
+    "ptail_matrix": [[2, 0, 2, 2], [2, 2, 1, 2]],
+    "ptail_center_um": [48, 44],
+    "ptail_pitch_um": [3.2, 9.0],
+    "ptail_ring_um": [48, 44, 13.2, 15],
+    "capacitor_center_um": [77, 43],
+    "capacitor_top_escape_offset_um": 3.2,
+    "resistor_center_um": [94, 33.90],
+    "trunks_um": {"Vin_N": 1.4, "Vin_P": 1.4, "vdiode_n": 29.5, "out_s1": 30.5,
+                  "VCM": 31.5, "VDD": 32.6, "GND": 33.7, "Vout": 34.8, "ibias_500nA": 35.8},
+    "wire_sizing": {"minimum_um": 0.44, "rail_minimum_um": 0.60, "sheet_ohms_per_square": 0.047,
+                    "drop_limit_mv": 1, "current_ua": {"VDD": 4, "GND": 4, "Vout": 6, "VCM": 0.5}}
+  },
+  "top_pin_access_um": {
+    "VDD": [48, 64],
+    "ibias_500nA": [0, 55],
+    "Vout": [100, 28],
+    "Vin_P": [0, 17],
+    "Vin_N": [0, 31],
+    "GND": [48, 0]
+  }
+}

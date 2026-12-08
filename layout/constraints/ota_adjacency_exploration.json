@@ -1,0 +1,58 @@
+{
+  "base_constraints": "layout/constraints/ota_height_exploration.json",
+  "heights_um": [35, 40, 50],
+  "top_cut_alignments": [0, 0.5, 1],
+  "input_pitch_um": [3.4, 9.16],
+  "turned_input_reserve_um": [1.8, 1.0],
+  "patterns": [
+    ["ABABABABABAB", "BABABABABABA"],
+    ["ABABABAB", "ABABBABA", "BABABABA"],
+    ["ABABAB", "BABABA", "ABABAB", "BABABA"]
+  ],
+  "policies": [
+    {"name": "row-end-poly", "placement": "row-end", "geometry": "poly", "approval_required": false},
+    {"name": "row-end-minimum", "placement": "row-end", "geometry": "minimum", "approval_required": true},
+    {"name": "row-end-replica", "placement": "row-end", "geometry": "replica", "approval_required": true},
+    {"name": "pdiff-perimeter-poly", "placement": "row-end", "geometry": "poly", "group_placement": {"PDIFF": "perimeter"}, "approval_required": false}
+  ],
+  "miller_alternatives": [
+    {
+      "name": "vertical R beside C, aligned access",
+      "size": [24.9, 37.5],
+      "sites": [[11.4, 26.7, 21.16, 19.4, "C"], [23.65, 18.75, 1.3, 36, "R"]],
+      "access": {"out_s1": [0.8, 29.9], "Vout": [23.65, 1.9]},
+      "local_net_span_um": {"net1": 2.5},
+      "access_penalty": 1
+    },
+    {
+      "name": "horizontal R below C, right-aligned access",
+      "size": [37.5, 24.7],
+      "sites": [[25.35, 13.95, 21.16, 19.4, "C"], [18.75, 2.1, 36, 1.3, "R"]],
+      "access": {"out_s1": [14.77, 17.15], "Vout": [1.9, 2.1]},
+      "local_net_span_um": {"net1": 2.5},
+      "access_penalty": 1
+    }
+  ],
+  "mos_access_offsets_um": {
+    "NLOAD": {
+      "0": {"D": [-6.145, 0], "G": [0, 2.075]},
+      "1": {"D": [-6.145, 0], "G": [0, 2.075]},
+      "2": {"D": [-1.145, 0], "G": [0, 2.075]}
+    },
+    "PTAIL": {"2": {"D": [-0.645, 0]}}
+  },
+  "ranking": {
+    "area": 1, "aspect": 180, "unused": 0.4, "matching": 105, "access": 45,
+    "input_escape": 4, "blocked": 100, "tap_review": 160,
+    "terminals": {
+      "pair_to_mirror_out": 9, "pair_to_mirror_diode": 8, "mirror_to_second_stage": 11,
+      "mirror_to_miller": 10, "second_stage_to_miller": 8, "net1": 16,
+      "out_s1_hpwl": 5, "vdiode_n_hpwl": 2, "vout_hpwl": 3
+    }
+  },
+  "review_families": [
+    ["3x8 R0", "8x3 R90"],
+    ["4x6 R0", "6x4 R90"],
+    ["2x12 R0"]
+  ]
+}

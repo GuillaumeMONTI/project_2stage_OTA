@@ -1,0 +1,128 @@
+# Reference C reproducibility
+
+## Environment
+
+Use **IIC-OSIC-TOOLS 2026.11**, image `docker.io/hpretl/iic-osic-tools:2026.11`,
+with **SKY130A Ciel revision `1689ac3f2dc763876eaf967227c7dfe831b031ae`**.
+Mount the project at `/foss/designs/project_2stage_OTA`, writable for scratch
+runs, and initialize `PDK=sky130A` and `PDKPATH=/foss/pdks/sky130A`.
+The historical scripts and absolute PCell references expect those container
+paths. The author's `iic-run` launcher is a local convenience and is not shipped.
+Use a shell in the mounted container or `docker exec -it -w
+/foss/designs/project_2stage_OTA <container> bash` with the initialized environment.
+Check `readlink -f "$PDKPATH"` against the stated Ciel revision.
+
+Recorded versions: Xschem 3.4.8RC, ngspice 47, Magic 8.3.706,
+KLayout/klayout.db 0.30.14, Netgen 1.5.332 and Python 3.12.3.
+Layout/inventory scripts use klayout.db and Matplotlib. The historical
+numerical tooling also uses NumPy and, in some scripts, pandas.
+The report uses pdfLaTeX, Biber, TikZ/circuitikz, siunitx, the verified
+[TeX Gyre and Pazo font configuration](../report/FONT_POLICY.md) and common
+TeX Live packages. Replotting selected archival figures can require
+CairoSVG and the local raw inputs; the public build uses the included figures.
+
+## Inspect and verify
+
+From the repository root in the configured container:
+
+```bash
+bundle=release/reference-c
+(cd "$bundle" && sha256sum -c SHA256SUMS)
+klayout "$bundle/layout/ota_2stage_transistor.gds"
+python3 "$bundle/reproduce.py" physical
+python3 layout/scripts/parasite_inventory.py "$bundle/extraction" work/public-pex-inventory \
+  --grid-um 0.005 --functions "$bundle/results/parasitics/net_functions.json"
+```
+
+The physical command copies the accepted MAG/GDS to a fresh scratch
+directory. It runs Magic full DRC and unreduced extraction on the MAG,
+KLayout FEOL/BEOL/off-grid/floating-metal checks on the saved GDS,
+Netgen against the dummy-aware reference, and the independent raw-device
+and policy audits. It then generates new PEX views from the MAG with the
+archived [Magic recipe](reference-c/extraction/pex.tcl). Compare the new
+decks with the saved views. The release audit reproduced all three decks byte-for-byte in the installed environment. Other versions may differ.
+The PEX command preserves the known missing distributed resistance on
+`net1` and Vout as an extraction limitation.
+
+The final layout is inspectable and recheckable from the saved geometry.
+Full regeneration of the exact route from schematic alone still needs the
+original PCell qualification outputs, generator staging and candidate
+checkpoints. The public [constraints](../layout/constraints/) and
+[automation scripts](../layout/scripts/) explain the implementation.
+The existing [layout work log](../layout/README.md) contains historical
+generation commands and local checkpoint references rather than a clean-clone
+rebuild guarantee.
+
+## Schematic and electrical workflow
+
+Open the accepted schematic or create a standalone export in scratch:
+
+```bash
+export IP_PATH="$PWD"
+export DESIGN_LIB="$PWD/dfii/project_2stage_OTA"
+export SIM_LIB="$PWD/dfii/project_2stage_OTA_sim"
+mkdir -p work/public-xschem
+xschem -n -q -x -s --rcfile "$PWD/scripts/xschemrc" \
+  -o "$PWD/work/public-xschem" "$PWD/release/reference-c/schematic/ota_2stage_transistor.sch"
+```
+
+The clean-checkout export matched the saved device body and pin set.
+Xschem's commented header orders the pins differently on a fresh
+standalone export. Use the canonical release order
+`VDD ibias_500nA Vout Vin_P Vin_N GND` when wrapping the body as a
+subcircuit. The provided bench generator does this explicitly.
+The saved exports and acceptance netlists are preserved.
+
+Make a nominal AC bench for the schematic or extracted view, then run
+ngspice in the printed directory if you choose to simulate it:
+
+```bash
+python3 release/reference-c/reproduce.py schematic-bench
+python3 release/reference-c/reproduce.py rc-bench
+# Set run_dir to the scratch directory printed by either command.
+(cd "$run_dir" && ngspice -b bench.spice)
+```
+
+The bench uses the archived selected-corner device-model include scheme,
+ordered pins, 500 nA sink, 0.6 V input bias, 1.80 V supply and 2/4 pF
+loads. It produces operating-point, AC and low-frequency traces.
+Bench generation was checked during release preparation. No new simulations
+were run. The public numerical results support condition-level summaries,
+threshold counting, seed-aware comparisons and ranked parasitic analysis.
+Repeat the full deterministic/statistical campaigns only with the complete
+local model-qualification and run bootstrap inputs. Recreating the plot
+traces, slew/noise and functional replay experiments from scratch also needs
+the archived simulator fixtures and checkpoints.
+
+Run the progress monitor from the project root on the host:
+
+```bash
+layout/scripts/eda-monitor --project "$PWD"
+layout/scripts/eda-monitor --project "$PWD" --plain --once
+```
+
+The tool reads status generated by instrumented runs. The scratch
+verification command prints logs and does not create campaign status.
+
+## Report and licensing
+
+On a host with TeX Live and Biber:
+
+```bash
+bash report/build-review.sh
+xdg-open work/report-final-review/report_project_2stage_OTA.pdf
+```
+
+The existing [companion symbol](../dfii/project_2stage_OTA/ota_2stage_transistor.sym) is shared by the historical and Reference C schematics.
+
+The build uses only the report sources, bibliography, tables and pre-rendered
+figures shipped with this repository. Inputs to the original figure-generation
+scripts under `work/` remain local. The distribution PDF is
+[report/report_project_2stage_OTA.pdf](../report/report_project_2stage_OTA.pdf).
+
+The release contains project geometry, netlists referencing installed model
+names, scripts and derived evidence. It does not redistribute the upstream
+PDK, model cards, decks, container or tool binaries. Upstream SKY130 sources
+use Apache 2.0 under their own notices. The project currently has no
+repository-level license grant. The owner should choose and approve one
+before advertising reuse rights. [Upstream SKY130 license](https://github.com/google/skywater-pdk/blob/main/LICENSE)

@@ -1,0 +1,41 @@
+{
+  "findings": [],
+  "rings": [
+    {
+      "group": "NLOAD",
+      "net": "GND",
+      "kind": "P+ substrate",
+      "tied_to_access": true,
+      "continuous_tap": true
+    },
+    {
+      "group": "PDIFF",
+      "net": "VCM",
+      "kind": "N+ well",
+      "tied_to_access": true,
+      "continuous_tap": true
+    },
+    {
+      "group": "PDIFF",
+      "net": "GND",
+      "kind": "P+ substrate",
+      "tied_to_access": true,
+      "continuous_tap": true
+    },
+    {
+      "group": "PTAIL",
+      "net": "VDD",
+      "kind": "N+ well",
+      "tied_to_access": true,
+      "continuous_tap": true
+    },
+    {
+      "group": "PTAIL",
+      "net": "GND",
+      "kind": "P+ substrate",
+      "tied_to_access": true,
+      "continuous_tap": true
+    }
+  ],
+  "scope": "GDS conductor trace at supply rails and terminal drops, capacitor projection, ring taps and ties"
+}
