@@ -2,7 +2,15 @@
 
 A low-power, PMOS-input operational transconductance amplifier designed as a reference block for precision analog circuits, including PMIC and voltage-reference applications. The project follows the design from first-order estimates through extracted circuit characterization and an application-specific acceptance decision.
 
-**[Read the complete technical report, revision 0.6](report/report_project_2stage_OTA.pdf)** · **[GitHub Pages report](https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf)** · **[Reproduce and inspect the released evidence](release/REPRODUCIBILITY.md)**
+## PDF Report
+
+### [Open the interactive PDF report — revision 0.6](https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf)
+
+[View the PDF file on GitHub](report/report_project_2stage_OTA.pdf)
+
+The interactive version is recommended for navigating internal section, figure, table, and reference links using your browser's PDF viewer.
+
+[Reproduce and inspect the released evidence](release/REPRODUCIBILITY.md)
 
 | Reference C schematic | Accepted Reference C layout |
 |---|---|
