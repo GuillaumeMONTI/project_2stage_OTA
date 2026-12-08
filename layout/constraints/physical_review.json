@@ -1,0 +1,6 @@
+{
+  "required_export_views": ["DIFF", "DIFF-POLY", "DIFF-POLY-NWELL", "TAP-NWELL", "LI", "M1", "M2", "M3", "M4", "M5", "complete", "unused-area"],
+  "compactness_screen": {"metal_clearance_um": 0.14, "open_area_square_um": 2.0},
+  "manufacturing_fill": {"default_stage": "chip_after_routing_and_pre_fill_verification", "verify_and_reextract_after_fill": true, "preserve_analog_fill_symmetry": true},
+  "workflow": {"atomic_status": "progress.json", "iteration_history": "convergence.jsonl", "preserve_verified_baseline": true}
+}

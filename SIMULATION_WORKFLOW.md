@@ -1,5 +1,7 @@
 # Simulation and Report Generation Workflow
 
+For the curated final release, see the [Reference C reproducibility guide](release/REPRODUCIBILITY.md). The workflow below includes historical runs and local `work/` paths that are outside the public bundle.
+
 This project uses:
 
 - Xschem for schematic capture and netlist generation

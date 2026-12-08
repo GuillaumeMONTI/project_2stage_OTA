@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "floorplan_constraints": "layout/constraints/ota_power_floorplan.json",
+  "baseline_run": "work/layout/floorplan-exploration/lower-metal-cztzsygy",
+  "frozen_electrical": {"topology": true, "device_models": true, "CMILLER_nominal_ff": 736.44, "RMILLER_nominal_ohm": 180000},
+  "frozen_geometry": {"functional_mos": true, "approved_dummies": true, "RMILLER_width_um": 0.35},
+  "optimizable": {
+    "CMILLER": {"width_samples_um": [12, 14, 15.5, 17, 19, 21, 24, 28, 30], "orientations": ["R0", "R90"], "capacitance_screen_ff": 0.5},
+    "RMILLER": {"orientations": ["R0", "R90", "R180", "R270"], "snake_trials": [[2, 15.75], [3, 10.5], [2, 15.08], [3, 10.015]], "resistance_relative_screen": 0.001}
+  },
+  "supply_screen": {
+    "dc_or_average_A": 0.000004,
+    "peak_budget_A": 0.000006,
+    "rms_A": null,
+    "screen_temperature_C": 85,
+    "model_nominal_temperature_C": 30,
+    "lifetime_years": null,
+    "metal_drop_budget_V": 0.00075,
+    "transition_drop_budget_V": 0.00025,
+    "series_transitions": 2,
+    "metal_series_segments": 2,
+    "nominal_branch_A": {"PTAIL_VDD": 0.000004, "PDIFF_VCM": 0.0000005},
+    "redundant_cuts": 2,
+    "minimum_width_by_layer_um": {"M3": 0.30, "M4": 0.30},
+    "integration_minimum_by_layer_um": {},
+    "em_current_limits_A_per_um": {},
+    "via_limits_A_per_cut": {}
+  }
+}

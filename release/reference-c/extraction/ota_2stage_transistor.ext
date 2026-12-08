@@ -1,0 +1,150 @@
+timestamp 1796415746
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+parameters sky130_fd_pr__nfet_01v8 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__pfet_01v8 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__res_xhigh_po_5p73 l=l+32
+parameters sky130_fd_pr__res_xhigh_po_2p85 l=l+32
+parameters sky130_fd_pr__res_xhigh_po_1p41 l=l+32
+parameters sky130_fd_pr__res_xhigh_po_0p69 l=l+32
+parameters sky130_fd_pr__res_xhigh_po_0p35 l=l+32
+parameters sky130_fd_pr__res_xhigh_po l=l+32 w=w
+parameters sky130_fd_pr__cap_mim_m3_1 w=w l=l
+port "Vout" 3 14734 6176 14790 6232 m2
+port "ibias_500nA" 2 60 13766 116 13822 m2
+port "Vin_P" 4 52 9201 108 9257 m1
+port "Vin_N" 5 52 14697 108 14753 m1
+port "VDD" 1 11150 16316 11210 16376 m3
+port "GND" 6 9246 110 9306 170 m3
+node "net1" 197 11594.9 13227 6168 xpc 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 60480 2008 59236 2246 146296 5274 19449616 18768 353856 7564 0 0 0 0
+node "a_11253_6168#" 115543 0 11253 6168 xres 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 283080 8228 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "Vout" 14287 8454.54 14734 6176 m2 0 0 0 0 0 0 0 0 83520 3112 122496 4920 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 183424 9784 970738 35790 811192 29416 0 0 0 0 0 0 0 0
+node "ibias_500nA" 4518 3286.93 60 13766 m2 0 0 0 0 0 0 0 0 0 0 20416 820 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 829248 11936 0 0 75344 5588 781948 29832 354576 12764 0 0 0 0 0 0 0 0
+node "out_s1" 74489 8426.67 1795 7567 pdif 0 0 0 0 0 0 0 0 41760 1556 1030080 36912 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 692512 5184 0 0 661232 40052 1623144 65640 1595336 57870 10560 416 16818392 17590 0 0 0 0
+node "vdiode_n" 76069 10962.6 1795 9399 pdif 0 0 0 0 0 0 0 0 41760 1556 1030080 36912 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4144512 13184 0 0 797232 48052 1636955 66544 2503192 89776 0 0 0 0 0 0 0 0
+node "Vin_P" 7891 1167.99 52 9201 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3951072 44976 0 0 94656 7200 558480 22630 1581840 56796 0 0 0 0 0 0 0 0
+node "Vin_N" 7894 1237.63 52 14697 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3951072 44976 0 0 94656 7200 564640 22850 1637280 58776 0 0 0 0 0 0 0 0
+node "VDD" 130014 85581.8 11150 16316 m3 0 0 0 0 22341220 19352 0 0 638928 37584 443584 19936 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 537344 15872 0 0 1008848 64240 1158008 45548 862656 30948 890880 29696 989904 33016 0 0 0 0
+node "VCM" 397114 138327 970 6804 nw 0 0 0 0 45621732 27736 0 0 923984 54352 3609920 132948 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1092816 42928 0 0 3208512 196964 4382580 163104 2862912 101872 0 0 0 0 0 0 0 0
+substrate "GND" 605326 0 9246 110 m3 173796092 109368 0 0 0 0 0 0 579072 23216 2751552 161856 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5533408 33352 0 0 3485680 208576 3500095 131564 1526720 55316 890880 29696 989904 33016 0 0 0 0
+cap "VCM" "out_s1" 21710.2
+cap "VCM" "vdiode_n" 32495.4
+cap "VCM" "Vin_P" 16719.5
+cap "VCM" "Vin_N" 17870.9
+cap "VCM" "ibias_500nA" 2602.51
+cap "VCM" "Vout" 384.583
+cap "VCM" "VDD" 1862.39
+cap "out_s1" "vdiode_n" 9079.68
+cap "out_s1" "net1" 38840.4
+cap "out_s1" "Vin_P" 11033.3
+cap "out_s1" "Vin_N" 7600.09
+cap "out_s1" "ibias_500nA" 4.24197
+cap "out_s1" "Vout" 2718.57
+cap "out_s1" "VDD" 23.5111
+cap "vdiode_n" "Vin_P" 7321.17
+cap "vdiode_n" "Vin_N" 8916.64
+cap "vdiode_n" "ibias_500nA" 9.50172
+cap "vdiode_n" "Vout" 109.938
+cap "vdiode_n" "VDD" 1.62048
+cap "net1" "Vout" 920.781
+cap "net1" "VDD" 442.03
+cap "Vin_P" "Vin_N" 13313.3
+cap "Vin_P" "ibias_500nA" 0.403435
+cap "Vin_N" "ibias_500nA" 153.198
+cap "Vin_N" "VDD" 3.27381
+cap "ibias_500nA" "Vout" 1342.08
+cap "ibias_500nA" "VDD" 8044.55
+cap "Vout" "VDD" 5815.71
+device csubckt sky130_fd_pr__cap_mim_m3_1 8614 6820 8615 6821 w=4800 l=3630 "None" "out_s1" 16540 0 "net1" 0 19449616,18768
+device msubckt sky130_fd_pr__nfet_01v8 11753 778 11754 779 l=30 w=84 "GND" "GND" 60 0 "GND" 0 0 "GND" 168 4872,284
+device msubckt sky130_fd_pr__nfet_01v8 7668 778 7669 779 l=2400 w=84 "GND" "GND" 4800 0 "GND" 0 0 "GND" 168 4872,284
+device msubckt sky130_fd_pr__nfet_01v8 4768 778 4769 779 l=2400 w=84 "GND" "GND" 4800 0 "GND" 0 0 "GND" 168 4872,284
+device msubckt sky130_fd_pr__nfet_01v8 3053 778 3054 779 l=30 w=84 "GND" "GND" 60 0 "GND" 0 0 "GND" 168 4872,284
+device msubckt sky130_fd_pr__nfet_01v8 10568 1442 10569 1443 l=2400 w=720 "GND" "GND" 4800 0 "GND" 0 0 "GND" 1440 41760,1556
+device msubckt sky130_fd_pr__nfet_01v8 7668 1442 7669 1443 l=2400 w=720 "GND" "vdiode_n" 4800 0 "out_s1" 720 41760,1556 "GND" 720 41760,1556
+device msubckt sky130_fd_pr__nfet_01v8 4768 1442 4769 1443 l=2400 w=720 "GND" "vdiode_n" 4800 0 "vdiode_n" 720 41760,1556 "GND" 720 41760,1556
+device msubckt sky130_fd_pr__nfet_01v8 1868 1442 1869 1443 l=2400 w=720 "GND" "GND" 4800 0 "GND" 0 0 "GND" 1440 41760,1556
+device msubckt sky130_fd_pr__nfet_01v8 11753 3242 11754 3243 l=30 w=720 "GND" "GND" 60 0 "GND" 0 0 "GND" 1440 41760,1556
+device msubckt sky130_fd_pr__nfet_01v8 8668 3242 8669 3243 l=400 w=720 "GND" "out_s1" 800 0 "Vout" 720 41760,1556 "GND" 720 41760,1556
+device msubckt sky130_fd_pr__nfet_01v8 5768 3242 5769 3243 l=400 w=720 "GND" "out_s1" 800 0 "Vout" 720 41760,1556 "GND" 720 41760,1556
+device msubckt sky130_fd_pr__nfet_01v8 3053 3242 3054 3243 l=30 w=720 "GND" "GND" 60 0 "GND" 0 0 "GND" 1440 41760,1556
+device msubckt sky130_fd_pr__nfet_01v8 11753 4542 11754 4543 l=30 w=84 "GND" "GND" 60 0 "GND" 0 0 "GND" 168 4872,284
+device msubckt sky130_fd_pr__nfet_01v8 8668 4542 8669 4543 l=400 w=84 "GND" "GND" 800 0 "GND" 0 0 "GND" 168 4872,284
+device msubckt sky130_fd_pr__nfet_01v8 5768 4542 5769 4543 l=400 w=84 "GND" "GND" 800 0 "GND" 0 0 "GND" 168 4872,284
+device msubckt sky130_fd_pr__nfet_01v8 3053 4542 3054 4543 l=30 w=84 "GND" "GND" 60 0 "GND" 0 0 "GND" 168 4872,284
+device rsubckt sky130_fd_pr__res_xhigh_po_0p35 11253 6168 11254 6169 l=3974 "GND" "a_11253_6168#" 0 0 "Vout" 70 30240,1004 "net1" 70 30240,1004
+device msubckt sky130_fd_pr__pfet_01v8 13705 12170 13706 12171 l=30 w=84 "VDD" "VDD" 60 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 11905 12170 11906 12171 l=30 w=352 "VDD" "VDD" 60 0 "VDD" 0 0 "VDD" 704 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 10105 12170 10106 12171 l=30 w=352 "VDD" "VDD" 60 0 "VDD" 0 0 "VDD" 704 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 8573 12170 8574 12171 l=30 w=84 "VDD" "VDD" 60 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 13705 12725 13706 12726 l=200 w=84 "VDD" "VDD" 400 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 11905 12725 11906 12726 l=200 w=352 "VDD" "ibias_500nA" 400 0 "Vout" 352 20416,820 "VDD" 352 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 10105 12725 10106 12726 l=200 w=352 "VDD" "ibias_500nA" 400 0 "Vout" 352 20416,820 "VDD" 352 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 8573 12725 8574 12726 l=200 w=84 "VDD" "VDD" 400 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 13705 13365 13706 13366 l=200 w=84 "VDD" "VDD" 400 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 11905 13365 11906 13366 l=200 w=352 "VDD" "ibias_500nA" 400 0 "Vout" 352 20416,820 "VDD" 352 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 10105 13365 10106 13366 l=200 w=352 "VDD" "ibias_500nA" 400 0 "ibias_500nA" 352 20416,820 "VDD" 352 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 8573 13365 8574 13366 l=200 w=84 "VDD" "VDD" 400 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 13705 14005 13706 14006 l=200 w=84 "VDD" "VDD" 400 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 11905 14005 11906 14006 l=200 w=352 "VDD" "ibias_500nA" 400 0 "VCM" 352 20416,820 "VDD" 352 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 10105 14005 10106 14006 l=200 w=352 "VDD" "ibias_500nA" 400 0 "Vout" 352 20416,820 "VDD" 352 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 8573 14005 8574 14006 l=200 w=84 "VDD" "VDD" 400 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 13705 14645 13706 14646 l=200 w=84 "VDD" "VDD" 400 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 11905 14645 11906 14646 l=200 w=352 "VDD" "ibias_500nA" 400 0 "Vout" 352 20416,820 "VDD" 352 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 10105 14645 10106 14646 l=200 w=352 "VDD" "ibias_500nA" 400 0 "Vout" 352 20416,820 "VDD" 352 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 8573 14645 8574 14646 l=200 w=84 "VDD" "VDD" 400 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 13705 15370 13706 15371 l=30 w=84 "VDD" "VDD" 60 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 11905 15370 11906 15371 l=30 w=352 "VDD" "VDD" 60 0 "VDD" 0 0 "VDD" 704 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 10105 15370 10106 15371 l=30 w=352 "VDD" "VDD" 60 0 "VDD" 0 0 "VDD" 704 20416,820
+device msubckt sky130_fd_pr__pfet_01v8 8573 15370 8574 15371 l=30 w=84 "VDD" "VDD" 60 0 "VDD" 0 0 "VDD" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 6018 7131 6019 7132 l=30 w=84 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 5253 7131 5254 7132 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 4573 7131 4574 7132 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 3893 7131 3894 7132 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 3213 7131 3214 7132 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 2533 7131 2534 7132 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 1853 7131 1854 7132 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 1258 7131 1259 7132 l=30 w=84 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 6018 7567 6019 7568 l=30 w=1480 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 2960 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 5253 7567 5254 7568 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 4573 7567 4574 7568 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 3893 7567 3894 7568 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 3213 7567 3214 7568 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 2533 7567 2534 7568 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 1853 7567 1854 7568 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 1258 7567 1259 7568 l=30 w=1480 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 2960 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 6018 9399 6019 9400 l=30 w=1480 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 2960 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 5253 9399 5254 9400 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 4573 9399 4574 9400 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 3893 9399 3894 9400 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 3213 9399 3214 9400 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 2533 9399 2534 9400 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 1853 9399 1854 9400 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 1258 9399 1259 9400 l=30 w=1480 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 2960 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 6018 11231 6019 11232 l=30 w=1480 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 2960 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 5253 11231 5254 11232 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 4573 11231 4574 11232 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 3893 11231 3894 11232 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 3213 11231 3214 11232 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 2533 11231 2534 11232 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 1853 11231 1854 11232 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 1258 11231 1259 11232 l=30 w=1480 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 2960 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 6018 13063 6019 13064 l=30 w=1480 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 2960 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 5253 13063 5254 13064 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 4573 13063 4574 13064 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 3893 13063 3894 13064 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 3213 13063 3214 13064 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 2533 13063 2534 13064 l=200 w=1480 "VCM" "Vin_P" 400 0 "out_s1" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 1853 13063 1854 13064 l=200 w=1480 "VCM" "Vin_N" 400 0 "vdiode_n" 1480 85840,3076 "VCM" 1480 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 1258 13063 1259 13064 l=30 w=1480 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 2960 85840,3076
+device msubckt sky130_fd_pr__pfet_01v8 6018 14895 6019 14896 l=30 w=84 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 5253 14895 5254 14896 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 4573 14895 4574 14896 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 3893 14895 3894 14896 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 3213 14895 3214 14896 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 2533 14895 2534 14896 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 1853 14895 1854 14896 l=200 w=84 "VCM" "VCM" 400 0 "VCM" 0 0 "VCM" 168 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 1258 14895 1259 14896 l=30 w=84 "VCM" "VCM" 60 0 "VCM" 0 0 "VCM" 168 4872,284

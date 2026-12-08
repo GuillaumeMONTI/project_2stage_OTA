@@ -1,0 +1,2551 @@
+{
+  "local_substrate_contacts": 2,
+  "dummy_count": 52,
+  "extracted_dummy_count": 52,
+  "guard_area_um2": 677.23,
+  "access_area_um2": 673.441,
+  "width_um": 74.18,
+  "height_um": 82.43,
+  "area_um2": 6114.657,
+  "aspect_ratio": 1.111,
+  "matching_penalty": 0,
+  "access_penalty": 2,
+  "weighted_sensitive_span_um": 317.591,
+  "hpwl_um": {
+    "Vin_N": 2.45,
+    "Vin_P": 2.45,
+    "ibias_500nA": 55.905,
+    "VDD": 13.505,
+    "GND": 106.565,
+    "VCM": 68.515,
+    "vdiode_n": 79.84,
+    "out_s1": 77.74,
+    "Vout": 91.71,
+    "net1": 11.33
+  },
+  "pins": {
+    "Vin_N": [
+      0,
+      79.47999999999999
+    ],
+    "Vin_P": [
+      0,
+      31.069999999999997
+    ],
+    "ibias_500nA": [
+      0,
+      68.925
+    ],
+    "VDD": [
+      55.904999999999994,
+      82.43
+    ],
+    "GND": [
+      46.3775,
+      0
+    ],
+    "Vout": [
+      74.18,
+      31.014999999999997
+    ]
+  },
+  "blocks": [
+    {
+      "group": "MILLER",
+      "option": {
+        "name": "24x18.15 MIM R0, local south two-leg R90",
+        "size": [
+          32.77,
+          24.14
+        ],
+        "sites": [
+          [
+            16.67,
+            13.405,
+            26.16,
+            18.55,
+            "C"
+          ],
+          [
+            23.0,
+            1.66,
+            12.435,
+            2.12,
+            "R"
+          ]
+        ],
+        "access": {
+          "out_s1": [
+            2.349999999999999,
+            13.405000000000001
+          ],
+          "Vout": [
+            29.49,
+            1.245000000000001
+          ],
+          "GND": [
+            16.384999999999998,
+            12.07
+          ]
+        },
+        "access_penalty": 0,
+        "optimized_passives": {
+          "capacitor_cell": "cap_24",
+          "capacitor_wl_um": [
+            24,
+            18.15
+          ],
+          "capacitor_orientation": "R0",
+          "capacitor_electrical": {
+            "model_ff": 885.0917500000002,
+            "area_ff": 869.0937500000001,
+            "perimeter_ff": 15.998000000000001,
+            "plate_ohm": 0.035531803962460896,
+            "contact_ohm": 0.002460899068713819,
+            "symbol_ff": 887.217,
+            "top_to_substrate_ff": 2.28269,
+            "bottom_to_substrate_ff": 10.3876
+          },
+          "resistor_orientation": "R90",
+          "resistor_electrical": {
+            "nominal_body_ohm": 114457.14285714287,
+            "nominal_end_ohm": 587.8045714285715,
+            "nominal_small_signal_ohm": 115044.94742857144,
+            "model_substrate_ff": 3.371081,
+            "magic_terminal_substrate_ff": [
+              0.385365,
+              0.385365
+            ],
+            "magic_terminal_mutual_ff": 0.29625799999999997
+          },
+          "resistor_cell": "res_2_0",
+          "resistor_folds": 2,
+          "resistor_generator_segment_um": 9.35,
+          "resistor_effective_geometry_um": {
+            "l": 20.03
+          },
+          "cap_shapes": {
+            "M3": [
+              [
+                -13.08,
+                9.135,
+                26.16,
+                0.14000000000000057
+              ],
+              [
+                -13.08,
+                -9.135,
+                25.74,
+                18.27
+              ],
+              [
+                12.98,
+                -9.135,
+                0.09999999999999964,
+                18.27
+              ],
+              [
+                -13.08,
+                -9.275,
+                26.16,
+                0.14000000000000057
+              ]
+            ],
+            "VIA3": [
+              [
+                12.66,
+                -9.135,
+                0.3200000000000003,
+                18.27
+              ]
+            ],
+            "MIM": [
+              [
+                -12.88,
+                8.875,
+                24.0,
+                0.1999999999999993
+              ],
+              [
+                -12.88,
+                -8.875,
+                0.1999999999999993,
+                17.75
+              ],
+              [
+                10.92,
+                -8.875,
+                0.1999999999999993,
+                17.75
+              ],
+              [
+                -12.88,
+                -9.075,
+                24.0,
+                0.1999999999999993
+              ]
+            ],
+            "MIM_CONTACT": [
+              [
+                -12.68,
+                -8.875,
+                23.6,
+                17.75
+              ]
+            ],
+            "M4": [
+              [
+                12.58,
+                9.135,
+                0.4800000000000004,
+                0.08000000000000007
+              ],
+              [
+                -12.685,
+                8.875,
+                23.61,
+                0.005000000000000782
+              ],
+              [
+                -12.685,
+                -8.875,
+                0.005000000000000782,
+                17.75
+              ],
+              [
+                10.92,
+                -8.875,
+                0.005000000000000782,
+                17.75
+              ],
+              [
+                -12.685,
+                -8.88,
+                23.61,
+                0.005000000000000782
+              ],
+              [
+                12.58,
+                -9.135,
+                0.08000000000000007,
+                18.27
+              ],
+              [
+                12.98,
+                -9.135,
+                0.08000000000000007,
+                18.27
+              ],
+              [
+                12.58,
+                -9.215,
+                0.4800000000000004,
+                0.08000000000000007
+              ]
+            ]
+          },
+          "exceptions": [
+            {
+              "id": "CMILLER-top-M4",
+              "terminal": "top",
+              "net": "out_s1",
+              "layers": [
+                "M4"
+              ],
+              "window": [
+                -15.42,
+                -0.35,
+                14.770000000000001,
+                0.7
+              ],
+              "purpose": "capacitor_terminal",
+              "capacitor": "CMILLER",
+              "reason": "Shortest qualified plate escape to a lower-metal landing",
+              "evidence": "cap_24: Magic MIM landing rectangles and scoped transition"
+            },
+            {
+              "id": "CMILLER-top-drop",
+              "terminal": "top",
+              "net": "out_s1",
+              "layers": [
+                "M2",
+                "M3"
+              ],
+              "window": [
+                -15.42,
+                -0.35,
+                0.6999999999999993,
+                0.7
+              ],
+              "purpose": "capacitor_terminal",
+              "capacitor": "CMILLER",
+              "reason": "Shortest qualified plate escape to a lower-metal landing",
+              "evidence": "cap_24: Magic MIM landing rectangles and scoped transition"
+            },
+            {
+              "id": "CMILLER-bottom-M3",
+              "terminal": "bottom",
+              "net": "net1",
+              "layers": [
+                "M3"
+              ],
+              "window": [
+                12.46,
+                -0.35,
+                2.959999999999999,
+                0.7
+              ],
+              "purpose": "capacitor_terminal",
+              "capacitor": "CMILLER",
+              "reason": "Shortest qualified plate escape to a lower-metal landing",
+              "evidence": "cap_24: Magic MIM landing rectangles and scoped transition"
+            },
+            {
+              "id": "CMILLER-bottom-drop",
+              "terminal": "bottom",
+              "net": "net1",
+              "layers": [
+                "M2"
+              ],
+              "window": [
+                14.72,
+                -0.35,
+                0.6999999999999993,
+                0.7
+              ],
+              "purpose": "capacitor_terminal",
+              "capacitor": "CMILLER",
+              "reason": "Shortest qualified plate escape to a lower-metal landing",
+              "evidence": "cap_24: Magic MIM landing rectangles and scoped transition"
+            }
+          ],
+          "res_output_offset_um": [
+            7.8,
+            -0.41500000000000004
+          ]
+        },
+        "local_substrate_contacts": {
+          "net": "GND",
+          "boxes": [
+            [
+              0.7,
+              6.035,
+              0.8,
+              0.8
+            ],
+            [
+              32.07,
+              18.105,
+              0.8,
+              0.8
+            ]
+          ],
+          "access_area_um2": 67.592
+        }
+      },
+      "origin": [
+        39.279999999999994,
+        29.769999999999996
+      ]
+    },
+    {
+      "group": "NLOAD",
+      "option": {
+        "name": "2x2 R0",
+        "size": [
+          59.28,
+          23.72
+        ],
+        "sites": [
+          [
+            7.89,
+            2.45,
+            0.15,
+            0.42,
+            "D"
+          ],
+          [
+            7.89,
+            7.36,
+            12,
+            3.6,
+            "D"
+          ],
+          [
+            7.89,
+            16.36,
+            0.15,
+            3.6,
+            "D"
+          ],
+          [
+            7.89,
+            21.27,
+            0.15,
+            0.42,
+            "D"
+          ],
+          [
+            22.39,
+            2.45,
+            12,
+            0.42,
+            "D"
+          ],
+          [
+            22.39,
+            7.36,
+            12,
+            3.6,
+            "0"
+          ],
+          [
+            22.39,
+            16.36,
+            2,
+            3.6,
+            "2"
+          ],
+          [
+            22.39,
+            21.27,
+            2,
+            0.42,
+            "D"
+          ],
+          [
+            36.89,
+            2.45,
+            12,
+            0.42,
+            "D"
+          ],
+          [
+            36.89,
+            7.36,
+            12,
+            3.6,
+            "1"
+          ],
+          [
+            36.89,
+            16.36,
+            2,
+            3.6,
+            "2"
+          ],
+          [
+            36.89,
+            21.27,
+            2,
+            0.42,
+            "D"
+          ],
+          [
+            51.39,
+            2.45,
+            0.15,
+            0.42,
+            "D"
+          ],
+          [
+            51.39,
+            7.36,
+            12,
+            3.6,
+            "D"
+          ],
+          [
+            51.39,
+            16.36,
+            0.15,
+            3.6,
+            "D"
+          ],
+          [
+            51.39,
+            21.27,
+            0.15,
+            0.42,
+            "D"
+          ]
+        ],
+        "access": {
+          "out_s1": [
+            29.64,
+            11.36
+          ],
+          "Vout": [
+            29.64,
+            22.92
+          ],
+          "vdiode_n": [
+            29.64,
+            1.0
+          ]
+        },
+        "access_penalty": 1,
+        "perimeter_pitch_um": [
+          14.5,
+          6.5
+        ],
+        "structure": {
+          "dummy_placement": "perimeter",
+          "active_matrix": [
+            2,
+            2
+          ],
+          "outer_matrix": [
+            4,
+            4
+          ],
+          "dummy_count": 12,
+          "dummies": [
+            {
+              "id": "D01",
+              "adjacent_role": "0",
+              "center_um": [
+                7.89,
+                2.45
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                1.3
+              ]
+            },
+            {
+              "id": "D02",
+              "adjacent_role": "0",
+              "center_um": [
+                7.89,
+                7.36
+              ],
+              "w_um": 3.6,
+              "l_um": 12,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                12.58,
+                4.48
+              ]
+            },
+            {
+              "id": "D03",
+              "adjacent_role": "2",
+              "center_um": [
+                7.89,
+                16.36
+              ],
+              "w_um": 3.6,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                4.48
+              ]
+            },
+            {
+              "id": "D04",
+              "adjacent_role": "2",
+              "center_um": [
+                7.89,
+                21.27
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                1.3
+              ]
+            },
+            {
+              "id": "D05",
+              "adjacent_role": "0",
+              "center_um": [
+                22.39,
+                2.45
+              ],
+              "w_um": 0.42,
+              "l_um": 12,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                12.58,
+                1.3
+              ]
+            },
+            {
+              "id": "D06",
+              "adjacent_role": "2",
+              "center_um": [
+                22.39,
+                21.27
+              ],
+              "w_um": 0.42,
+              "l_um": 2,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                2.58,
+                1.3
+              ]
+            },
+            {
+              "id": "D07",
+              "adjacent_role": "1",
+              "center_um": [
+                36.89,
+                2.45
+              ],
+              "w_um": 0.42,
+              "l_um": 12,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                12.58,
+                1.3
+              ]
+            },
+            {
+              "id": "D08",
+              "adjacent_role": "2",
+              "center_um": [
+                36.89,
+                21.27
+              ],
+              "w_um": 0.42,
+              "l_um": 2,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                2.58,
+                1.3
+              ]
+            },
+            {
+              "id": "D09",
+              "adjacent_role": "1",
+              "center_um": [
+                51.39,
+                2.45
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                1.3
+              ]
+            },
+            {
+              "id": "D10",
+              "adjacent_role": "1",
+              "center_um": [
+                51.39,
+                7.36
+              ],
+              "w_um": 3.6,
+              "l_um": 12,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                12.58,
+                4.48
+              ]
+            },
+            {
+              "id": "D11",
+              "adjacent_role": "2",
+              "center_um": [
+                51.39,
+                16.36
+              ],
+              "w_um": 3.6,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                4.48
+              ]
+            },
+            {
+              "id": "D12",
+              "adjacent_role": "2",
+              "center_um": [
+                51.39,
+                21.27
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                1.3
+              ]
+            }
+          ],
+          "model": "sky130_fd_pr__nfet_01v8",
+          "dummy_dgsb": [
+            "GND",
+            "GND",
+            "GND",
+            "GND"
+          ],
+          "guard_area_um2": 148.39,
+          "access_area_um2": 129.402,
+          "rings": [
+            {
+              "net": "GND",
+              "kind": "P+ substrate",
+              "radial_budget_um": 0.95,
+              "centerline_offset_um": 0.6,
+              "contacts": "distributed along shared ring",
+              "box": [
+                1.0,
+                1.2,
+                57.28,
+                21.32
+              ]
+            }
+          ],
+          "max_center_to_ring_um": {
+            "GND": 6.16
+          },
+          "shared_nwell": null,
+          "internal_tap_count": 0,
+          "tap_screen": "within planning screen"
+        }
+      },
+      "origin": [
+        7.4499999999999975,
+        1.65
+      ]
+    },
+    {
+      "group": "PDIFF",
+      "option": {
+        "name": "4x6 R0",
+        "size": [
+          33.23,
+          51.01
+        ],
+        "sites": [
+          [
+            4.715,
+            6.095,
+            0.15,
+            0.42,
+            "D"
+          ],
+          [
+            4.715,
+            11.765,
+            0.15,
+            7.4,
+            "D"
+          ],
+          [
+            4.715,
+            20.925,
+            0.15,
+            7.4,
+            "D"
+          ],
+          [
+            4.715,
+            30.085,
+            0.15,
+            7.4,
+            "D"
+          ],
+          [
+            4.715,
+            39.245,
+            0.15,
+            7.4,
+            "D"
+          ],
+          [
+            4.715,
+            44.915,
+            0.15,
+            0.42,
+            "D"
+          ],
+          [
+            8.115,
+            6.095,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            8.115,
+            11.765,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            8.115,
+            20.925,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            8.115,
+            30.085,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            8.115,
+            39.245,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            8.115,
+            44.915,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            11.515,
+            6.095,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            11.515,
+            11.765,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            11.515,
+            20.925,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            11.515,
+            30.085,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            11.515,
+            39.245,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            11.515,
+            44.915,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            14.915,
+            6.095,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            14.915,
+            11.765,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            14.915,
+            20.925,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            14.915,
+            30.085,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            14.915,
+            39.245,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            14.915,
+            44.915,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            18.315,
+            6.095,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            18.315,
+            11.765,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            18.315,
+            20.925,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            18.315,
+            30.085,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            18.315,
+            39.245,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            18.315,
+            44.915,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            21.715,
+            6.095,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            21.715,
+            11.765,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            21.715,
+            20.925,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            21.715,
+            30.085,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            21.715,
+            39.245,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            21.715,
+            44.915,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            25.115,
+            6.095,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            25.115,
+            11.765,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            25.115,
+            20.925,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            25.115,
+            30.085,
+            1.0,
+            7.4,
+            "A"
+          ],
+          [
+            25.115,
+            39.245,
+            1.0,
+            7.4,
+            "B"
+          ],
+          [
+            25.115,
+            44.915,
+            1.0,
+            0.42,
+            "D"
+          ],
+          [
+            28.515,
+            6.095,
+            0.15,
+            0.42,
+            "D"
+          ],
+          [
+            28.515,
+            11.765,
+            0.15,
+            7.4,
+            "D"
+          ],
+          [
+            28.515,
+            20.925,
+            0.15,
+            7.4,
+            "D"
+          ],
+          [
+            28.515,
+            30.085,
+            0.15,
+            7.4,
+            "D"
+          ],
+          [
+            28.515,
+            39.245,
+            0.15,
+            7.4,
+            "D"
+          ],
+          [
+            28.515,
+            44.915,
+            0.15,
+            0.42,
+            "D"
+          ]
+        ],
+        "access": {
+          "out_s1": [
+            32.43,
+            1.3
+          ],
+          "vdiode_n": [
+            32.43,
+            49.71
+          ],
+          "Vin_N": [
+            0.8,
+            49.71
+          ],
+          "Vin_P": [
+            0.8,
+            1.3
+          ]
+        },
+        "matrix": [
+          "ABABAB",
+          "BABABA",
+          "ABABAB",
+          "BABABA"
+        ],
+        "native_shape": [
+          4,
+          6
+        ],
+        "turned": false,
+        "access_penalty": 0,
+        "matching_penalty": 0,
+        "structure": {
+          "dummy_placement": "perimeter",
+          "active_matrix": [
+            4,
+            6
+          ],
+          "outer_matrix": [
+            6,
+            8
+          ],
+          "dummy_count": 24,
+          "dummies": [
+            {
+              "id": "D01",
+              "adjacent_role": "B",
+              "center_um": [
+                4.715,
+                6.095
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                1.39
+              ]
+            },
+            {
+              "id": "D02",
+              "adjacent_role": "B",
+              "center_um": [
+                4.715,
+                11.765
+              ],
+              "w_um": 7.4,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                8.37
+              ]
+            },
+            {
+              "id": "D03",
+              "adjacent_role": "A",
+              "center_um": [
+                4.715,
+                20.925
+              ],
+              "w_um": 7.4,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                8.37
+              ]
+            },
+            {
+              "id": "D04",
+              "adjacent_role": "B",
+              "center_um": [
+                4.715,
+                30.085
+              ],
+              "w_um": 7.4,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                8.37
+              ]
+            },
+            {
+              "id": "D05",
+              "adjacent_role": "A",
+              "center_um": [
+                4.715,
+                39.245
+              ],
+              "w_um": 7.4,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                8.37
+              ]
+            },
+            {
+              "id": "D06",
+              "adjacent_role": "A",
+              "center_um": [
+                4.715,
+                44.915
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                1.39
+              ]
+            },
+            {
+              "id": "D07",
+              "adjacent_role": "B",
+              "center_um": [
+                8.115,
+                6.095
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D08",
+              "adjacent_role": "A",
+              "center_um": [
+                8.115,
+                44.915
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D09",
+              "adjacent_role": "A",
+              "center_um": [
+                11.515,
+                6.095
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D10",
+              "adjacent_role": "B",
+              "center_um": [
+                11.515,
+                44.915
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D11",
+              "adjacent_role": "B",
+              "center_um": [
+                14.915,
+                6.095
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D12",
+              "adjacent_role": "A",
+              "center_um": [
+                14.915,
+                44.915
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D13",
+              "adjacent_role": "A",
+              "center_um": [
+                18.315,
+                6.095
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D14",
+              "adjacent_role": "B",
+              "center_um": [
+                18.315,
+                44.915
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D15",
+              "adjacent_role": "B",
+              "center_um": [
+                21.715,
+                6.095
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D16",
+              "adjacent_role": "A",
+              "center_um": [
+                21.715,
+                44.915
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D17",
+              "adjacent_role": "A",
+              "center_um": [
+                25.115,
+                6.095
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D18",
+              "adjacent_role": "B",
+              "center_um": [
+                25.115,
+                44.915
+              ],
+              "w_um": 0.42,
+              "l_um": 1.0,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.58,
+                1.39
+              ]
+            },
+            {
+              "id": "D19",
+              "adjacent_role": "A",
+              "center_um": [
+                28.515,
+                6.095
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                1.39
+              ]
+            },
+            {
+              "id": "D20",
+              "adjacent_role": "A",
+              "center_um": [
+                28.515,
+                11.765
+              ],
+              "w_um": 7.4,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                8.37
+              ]
+            },
+            {
+              "id": "D21",
+              "adjacent_role": "B",
+              "center_um": [
+                28.515,
+                20.925
+              ],
+              "w_um": 7.4,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                8.37
+              ]
+            },
+            {
+              "id": "D22",
+              "adjacent_role": "A",
+              "center_um": [
+                28.515,
+                30.085
+              ],
+              "w_um": 7.4,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                8.37
+              ]
+            },
+            {
+              "id": "D23",
+              "adjacent_role": "B",
+              "center_um": [
+                28.515,
+                39.245
+              ],
+              "w_um": 7.4,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                8.37
+              ]
+            },
+            {
+              "id": "D24",
+              "adjacent_role": "B",
+              "center_um": [
+                28.515,
+                44.915
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R0",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                0.73,
+                1.39
+              ]
+            }
+          ],
+          "model": "sky130_fd_pr__pfet_01v8",
+          "dummy_dgsb": [
+            "VCM",
+            "VCM",
+            "VCM",
+            "VCM"
+          ],
+          "guard_area_um2": 311.58,
+          "access_area_um2": 397.131,
+          "rings": [
+            {
+              "net": "VCM",
+              "kind": "N+ well",
+              "radial_budget_um": 1.15,
+              "centerline_offset_um": 0.8,
+              "contacts": "distributed along shared ring",
+              "box": [
+                3.55,
+                4.6,
+                26.13,
+                41.81
+              ]
+            },
+            {
+              "net": "GND",
+              "kind": "P+ substrate",
+              "radial_budget_um": 1.1,
+              "centerline_offset_um": 0.75,
+              "contacts": "distributed along shared ring",
+              "box": [
+                2.45,
+                3.5,
+                28.33,
+                44.01
+              ]
+            }
+          ],
+          "max_center_to_ring_um": {
+            "VCM": 11.365,
+            "GND": 12.465
+          },
+          "shared_nwell": {
+            "net": "VCM",
+            "box": [
+              3.2,
+              4.25,
+              26.83,
+              42.51
+            ]
+          },
+          "internal_tap_count": 0,
+          "tap_screen": "within planning screen"
+        }
+      },
+      "origin": [
+        1.65,
+        29.769999999999996
+      ]
+    },
+    {
+      "group": "PTAIL",
+      "option": {
+        "name": "4x2 R90",
+        "size": [
+          33.25,
+          22.53
+        ],
+        "sites": [
+          [
+            3.795,
+            3.265,
+            0.42,
+            0.15,
+            "D"
+          ],
+          [
+            3.795,
+            6.465,
+            0.42,
+            1,
+            "D"
+          ],
+          [
+            3.795,
+            9.665,
+            0.42,
+            1,
+            "D"
+          ],
+          [
+            3.795,
+            12.865,
+            0.42,
+            1,
+            "D"
+          ],
+          [
+            3.795,
+            16.065,
+            0.42,
+            1,
+            "D"
+          ],
+          [
+            3.795,
+            19.265,
+            0.42,
+            0.15,
+            "D"
+          ],
+          [
+            12.125,
+            3.265,
+            1.76,
+            0.15,
+            "D"
+          ],
+          [
+            12.125,
+            6.465,
+            1.76,
+            1,
+            "2"
+          ],
+          [
+            12.125,
+            9.665,
+            1.76,
+            1,
+            "0"
+          ],
+          [
+            12.125,
+            12.865,
+            1.76,
+            1,
+            "2"
+          ],
+          [
+            12.125,
+            16.065,
+            1.76,
+            1,
+            "2"
+          ],
+          [
+            12.125,
+            19.265,
+            1.76,
+            0.15,
+            "D"
+          ],
+          [
+            21.125,
+            3.265,
+            1.76,
+            0.15,
+            "D"
+          ],
+          [
+            21.125,
+            6.465,
+            1.76,
+            1,
+            "2"
+          ],
+          [
+            21.125,
+            9.665,
+            1.76,
+            1,
+            "2"
+          ],
+          [
+            21.125,
+            12.865,
+            1.76,
+            1,
+            "1"
+          ],
+          [
+            21.125,
+            16.065,
+            1.76,
+            1,
+            "2"
+          ],
+          [
+            21.125,
+            19.265,
+            1.76,
+            0.15,
+            "D"
+          ],
+          [
+            29.455,
+            3.265,
+            0.42,
+            0.15,
+            "D"
+          ],
+          [
+            29.455,
+            6.465,
+            0.42,
+            1,
+            "D"
+          ],
+          [
+            29.455,
+            9.665,
+            0.42,
+            1,
+            "D"
+          ],
+          [
+            29.455,
+            12.865,
+            0.42,
+            1,
+            "D"
+          ],
+          [
+            29.455,
+            16.065,
+            0.42,
+            1,
+            "D"
+          ],
+          [
+            29.455,
+            19.265,
+            0.42,
+            0.15,
+            "D"
+          ]
+        ],
+        "access": {
+          "VCM": [
+            32.25,
+            12.865
+          ],
+          "Vout": [
+            16.625,
+            21.53
+          ]
+        },
+        "access_penalty": 1,
+        "structure": {
+          "dummy_placement": "perimeter",
+          "active_matrix": [
+            4,
+            2
+          ],
+          "outer_matrix": [
+            6,
+            4
+          ],
+          "dummy_count": 16,
+          "dummies": [
+            {
+              "id": "D01",
+              "adjacent_role": "2",
+              "center_um": [
+                3.795,
+                3.265
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                0.73
+              ]
+            },
+            {
+              "id": "D02",
+              "adjacent_role": "2",
+              "center_um": [
+                3.795,
+                6.465
+              ],
+              "w_um": 0.42,
+              "l_um": 1,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                1.58
+              ]
+            },
+            {
+              "id": "D03",
+              "adjacent_role": "0",
+              "center_um": [
+                3.795,
+                9.665
+              ],
+              "w_um": 0.42,
+              "l_um": 1,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                1.58
+              ]
+            },
+            {
+              "id": "D04",
+              "adjacent_role": "2",
+              "center_um": [
+                3.795,
+                12.865
+              ],
+              "w_um": 0.42,
+              "l_um": 1,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                1.58
+              ]
+            },
+            {
+              "id": "D05",
+              "adjacent_role": "2",
+              "center_um": [
+                3.795,
+                16.065
+              ],
+              "w_um": 0.42,
+              "l_um": 1,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                1.58
+              ]
+            },
+            {
+              "id": "D06",
+              "adjacent_role": "2",
+              "center_um": [
+                3.795,
+                19.265
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                0.73
+              ]
+            },
+            {
+              "id": "D07",
+              "adjacent_role": "2",
+              "center_um": [
+                12.125,
+                3.265
+              ],
+              "w_um": 1.76,
+              "l_um": 0.15,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                2.73,
+                0.73
+              ]
+            },
+            {
+              "id": "D08",
+              "adjacent_role": "2",
+              "center_um": [
+                12.125,
+                19.265
+              ],
+              "w_um": 1.76,
+              "l_um": 0.15,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                2.73,
+                0.73
+              ]
+            },
+            {
+              "id": "D09",
+              "adjacent_role": "2",
+              "center_um": [
+                21.125,
+                3.265
+              ],
+              "w_um": 1.76,
+              "l_um": 0.15,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                2.73,
+                0.73
+              ]
+            },
+            {
+              "id": "D10",
+              "adjacent_role": "2",
+              "center_um": [
+                21.125,
+                19.265
+              ],
+              "w_um": 1.76,
+              "l_um": 0.15,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                2.73,
+                0.73
+              ]
+            },
+            {
+              "id": "D11",
+              "adjacent_role": "2",
+              "center_um": [
+                29.455,
+                3.265
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                0.73
+              ]
+            },
+            {
+              "id": "D12",
+              "adjacent_role": "2",
+              "center_um": [
+                29.455,
+                6.465
+              ],
+              "w_um": 0.42,
+              "l_um": 1,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                1.58
+              ]
+            },
+            {
+              "id": "D13",
+              "adjacent_role": "2",
+              "center_um": [
+                29.455,
+                9.665
+              ],
+              "w_um": 0.42,
+              "l_um": 1,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                1.58
+              ]
+            },
+            {
+              "id": "D14",
+              "adjacent_role": "1",
+              "center_um": [
+                29.455,
+                12.865
+              ],
+              "w_um": 0.42,
+              "l_um": 1,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                1.58
+              ]
+            },
+            {
+              "id": "D15",
+              "adjacent_role": "2",
+              "center_um": [
+                29.455,
+                16.065
+              ],
+              "w_um": 0.42,
+              "l_um": 1,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                1.58
+              ]
+            },
+            {
+              "id": "D16",
+              "adjacent_role": "2",
+              "center_um": [
+                29.455,
+                19.265
+              ],
+              "w_um": 0.42,
+              "l_um": 0.15,
+              "orientation": "R90",
+              "electrical": true,
+              "contacted_size_xy_um": [
+                1.39,
+                0.73
+              ]
+            }
+          ],
+          "model": "sky130_fd_pr__pfet_01v8",
+          "dummy_dgsb": [
+            "VDD",
+            "VDD",
+            "VDD",
+            "VDD"
+          ],
+          "guard_area_um2": 217.26,
+          "access_area_um2": 79.316,
+          "rings": [
+            {
+              "net": "VDD",
+              "kind": "N+ well",
+              "radial_budget_um": 1.15,
+              "centerline_offset_um": 0.8,
+              "contacts": "distributed along shared ring",
+              "box": [
+                2.3,
+                2.1,
+                28.65,
+                18.33
+              ]
+            },
+            {
+              "net": "GND",
+              "kind": "P+ substrate",
+              "radial_budget_um": 1.1,
+              "centerline_offset_um": 0.75,
+              "contacts": "distributed along shared ring",
+              "box": [
+                1.2,
+                1.0,
+                30.85,
+                20.53
+              ]
+            }
+          ],
+          "max_center_to_ring_um": {
+            "VDD": 7.565,
+            "GND": 8.665
+          },
+          "shared_nwell": {
+            "net": "VDD",
+            "box": [
+              1.95,
+              1.75,
+              29.35,
+              19.03
+            ]
+          },
+          "internal_tap_count": 0,
+          "tap_screen": "within planning screen"
+        }
+      },
+      "origin": [
+        39.279999999999994,
+        57.66
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "layer": "M1",
+      "box": [
+        39.279999999999994,
+        53.91,
+        33.25,
+        3.75
+      ],
+      "nets": [
+        "GND",
+        "Vout",
+        "out_s1"
+      ],
+      "available_um": 2.75,
+      "required_um": 2.75
+    },
+    {
+      "layer": "M2",
+      "box": [
+        34.879999999999995,
+        29.769999999999996,
+        4.4,
+        51.01
+      ],
+      "nets": [
+        "GND",
+        "VCM",
+        "ibias_500nA",
+        "out_s1"
+      ],
+      "available_um": 3.4,
+      "required_um": 3.4
+    },
+    {
+      "layer": "M1",
+      "box": [
+        1.65,
+        25.369999999999997,
+        70.88,
+        4.4
+      ],
+      "nets": [
+        "GND",
+        "Vout",
+        "out_s1",
+        "vdiode_n"
+      ],
+      "available_um": 3.4,
+      "required_um": 3.4
+    }
+  ],
+  "physical_geometry": {
+    "envelope": [
+      0,
+      0,
+      74.18,
+      82.43
+    ],
+    "supply_nets": [
+      "VDD",
+      "GND"
+    ],
+    "shapes": [
+      {
+        "kind": "supply",
+        "id": "GND-M3-south",
+        "net": "GND",
+        "layer": "M3",
+        "box": [
+          0.25,
+          0.55,
+          73.68,
+          0.3
+        ]
+      },
+      {
+        "kind": "supply",
+        "id": "VDD-M3-north",
+        "net": "VDD",
+        "layer": "M3",
+        "box": [
+          0.25,
+          81.58,
+          73.68,
+          0.3
+        ]
+      },
+      {
+        "kind": "supply",
+        "id": "GND-M4-west",
+        "net": "GND",
+        "layer": "M4",
+        "box": [
+          0.55,
+          0.55,
+          0.3,
+          81.63
+        ]
+      },
+      {
+        "kind": "supply",
+        "id": "VDD-M4-east",
+        "net": "VDD",
+        "layer": "M4",
+        "box": [
+          73.33,
+          0.25,
+          0.3,
+          81.63
+        ]
+      },
+      {
+        "id": "VDD-VIA3-array-M3",
+        "net": "VDD",
+        "layer": "M3",
+        "box": [
+          73.06,
+          81.51,
+          0.84,
+          0.44
+        ],
+        "exception": "VDD-VIA3-array",
+        "kind": "landing"
+      },
+      {
+        "id": "VDD-VIA3-array-M4",
+        "net": "VDD",
+        "layer": "M4",
+        "box": [
+          73.06,
+          81.51,
+          0.84,
+          0.44
+        ],
+        "exception": "VDD-VIA3-array",
+        "kind": "landing"
+      },
+      {
+        "id": "GND-VIA3-array-M3",
+        "net": "GND",
+        "layer": "M3",
+        "box": [
+          0.28,
+          0.48,
+          0.84,
+          0.44
+        ],
+        "exception": "GND-VIA3-array",
+        "kind": "landing"
+      },
+      {
+        "id": "GND-VIA3-array-M4",
+        "net": "GND",
+        "layer": "M4",
+        "box": [
+          0.28,
+          0.48,
+          0.84,
+          0.44
+        ],
+        "exception": "GND-VIA3-array",
+        "kind": "landing"
+      }
+    ],
+    "capacitors": [
+      {
+        "id": "CMILLER",
+        "kind": "MIM",
+        "occupied_geometry": {
+          "M3": [
+            [
+              42.87,
+              52.309999999999995,
+              26.16,
+              0.14000000000000057
+            ],
+            [
+              42.87,
+              34.04,
+              25.74,
+              18.27
+            ],
+            [
+              68.92999999999999,
+              34.04,
+              0.09999999999999964,
+              18.27
+            ],
+            [
+              42.87,
+              33.9,
+              26.16,
+              0.14000000000000057
+            ]
+          ],
+          "M4": [
+            [
+              68.53,
+              52.309999999999995,
+              0.4800000000000004,
+              0.08000000000000007
+            ],
+            [
+              43.26499999999999,
+              52.05,
+              23.61,
+              0.005000000000000782
+            ],
+            [
+              43.26499999999999,
+              34.3,
+              0.005000000000000782,
+              17.75
+            ],
+            [
+              66.86999999999999,
+              34.3,
+              0.005000000000000782,
+              17.75
+            ],
+            [
+              43.26499999999999,
+              34.294999999999995,
+              23.61,
+              0.005000000000000782
+            ],
+            [
+              68.53,
+              34.04,
+              0.08000000000000007,
+              18.27
+            ],
+            [
+              68.92999999999999,
+              34.04,
+              0.08000000000000007,
+              18.27
+            ],
+            [
+              68.53,
+              33.959999999999994,
+              0.4800000000000004,
+              0.08000000000000007
+            ]
+          ],
+          "MIM": [
+            [
+              43.06999999999999,
+              52.05,
+              24.0,
+              0.1999999999999993
+            ],
+            [
+              43.06999999999999,
+              34.3,
+              0.1999999999999993,
+              17.75
+            ],
+            [
+              66.86999999999999,
+              34.3,
+              0.1999999999999993,
+              17.75
+            ],
+            [
+              43.06999999999999,
+              34.099999999999994,
+              24.0,
+              0.1999999999999993
+            ]
+          ],
+          "MIM_CONTACT": [
+            [
+              43.269999999999996,
+              34.3,
+              23.6,
+              17.75
+            ]
+          ],
+          "VIA3": [
+            [
+              68.61,
+              34.04,
+              0.3200000000000003,
+              18.27
+            ]
+          ]
+        },
+        "footprint": [
+          42.87,
+          33.9,
+          26.160000000000004,
+          18.549999999999997
+        ],
+        "box": [
+          41.529999999999994,
+          32.559999999999995,
+          28.840000000000003,
+          21.229999999999997
+        ],
+        "protected_layers": [
+          "LI",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5"
+        ],
+        "terminal_nets": {
+          "top": "out_s1",
+          "bottom": "net1"
+        }
+      }
+    ],
+    "exceptions": [
+      {
+        "id": "VDD-VIA3-array",
+        "net": "VDD",
+        "layers": [
+          "M3",
+          "M4"
+        ],
+        "window": [
+          73.06,
+          81.51,
+          0.84,
+          0.44
+        ],
+        "purpose": "supply_transition",
+        "reason": "Local landing for redundant VIA3 cuts",
+        "evidence": "Installed VIA3 cut, clearance and adapter landing rules"
+      },
+      {
+        "id": "GND-VIA3-array",
+        "net": "GND",
+        "layers": [
+          "M3",
+          "M4"
+        ],
+        "window": [
+          0.28,
+          0.48,
+          0.84,
+          0.44
+        ],
+        "purpose": "supply_transition",
+        "reason": "Local landing for redundant VIA3 cuts",
+        "evidence": "Installed VIA3 cut, clearance and adapter landing rules"
+      },
+      {
+        "id": "CMILLER-top-M4",
+        "terminal": "top",
+        "net": "out_s1",
+        "layers": [
+          "M4"
+        ],
+        "window": [
+          40.53,
+          42.825,
+          14.770000000000001,
+          0.7
+        ],
+        "purpose": "capacitor_terminal",
+        "capacitor": "CMILLER",
+        "reason": "Shortest qualified plate escape to a lower-metal landing",
+        "evidence": "cap_24: Magic MIM landing rectangles and scoped transition"
+      },
+      {
+        "id": "CMILLER-top-drop",
+        "terminal": "top",
+        "net": "out_s1",
+        "layers": [
+          "M2",
+          "M3"
+        ],
+        "window": [
+          40.53,
+          42.825,
+          0.6999999999999993,
+          0.7
+        ],
+        "purpose": "capacitor_terminal",
+        "capacitor": "CMILLER",
+        "reason": "Shortest qualified plate escape to a lower-metal landing",
+        "evidence": "cap_24: Magic MIM landing rectangles and scoped transition"
+      },
+      {
+        "id": "CMILLER-bottom-M3",
+        "terminal": "bottom",
+        "net": "net1",
+        "layers": [
+          "M3"
+        ],
+        "window": [
+          68.41,
+          42.825,
+          2.959999999999999,
+          0.7
+        ],
+        "purpose": "capacitor_terminal",
+        "capacitor": "CMILLER",
+        "reason": "Shortest qualified plate escape to a lower-metal landing",
+        "evidence": "cap_24: Magic MIM landing rectangles and scoped transition"
+      },
+      {
+        "id": "CMILLER-bottom-drop",
+        "terminal": "bottom",
+        "net": "net1",
+        "layers": [
+          "M2"
+        ],
+        "window": [
+          70.67,
+          42.825,
+          0.6999999999999993,
+          0.7
+        ],
+        "purpose": "capacitor_terminal",
+        "capacitor": "CMILLER",
+        "reason": "Shortest qualified plate escape to a lower-metal landing",
+        "evidence": "cap_24: Magic MIM landing rectangles and scoped transition"
+      }
+    ],
+    "restricted_regions": [
+      {
+        "id": "NLOAD_0_1-matching-zone",
+        "layers": [
+          "LI",
+          "M1",
+          "M2",
+          "M3",
+          "M4"
+        ],
+        "allowed_nets": [
+          "GND",
+          "vdiode_n",
+          "out_s1"
+        ],
+        "box": [
+          7.4499999999999975,
+          1.65,
+          59.28,
+          11.86
+        ]
+      }
+    ]
+  },
+  "blocked_critical_links": 0,
+  "terminal_estimates_um": {
+    "pair_to_mirror_out": 26.175,
+    "pair_to_mirror_diode": 80.855,
+    "mirror_to_second_stage": 19.43,
+    "mirror_to_miller": 37.6,
+    "second_stage_to_miller": 38.58,
+    "net1": 11.33,
+    "out_s1_hpwl": 48.665,
+    "vdiode_n_hpwl": 91.115,
+    "vout_hpwl": 95.755
+  },
+  "input_escape_um_per_input": 0,
+  "unused_area_um2": 812.279,
+  "pdiff_matrix": "4x6 R0",
+  "edge_for_pdiff": "interior",
+  "tap_review_groups": [],
+  "score": 9224.434
+}

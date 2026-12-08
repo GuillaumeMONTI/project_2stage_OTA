@@ -30,3 +30,9 @@ models/reduced/*
 # Python cache
 __pycache__/
 *.pyc
+
+# Curated project-authored Reference C exports. Other generated runs stay ignored.
+!/release/reference-c/schematic/*.spice
+!/release/reference-c/verification/*.spice
+!/release/reference-c/verification/*.log
+!/release/reference-c/extraction/*.spice

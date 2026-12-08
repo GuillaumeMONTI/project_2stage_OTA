@@ -1,0 +1,95 @@
+{
+  "revision": "Reference C",
+  "ordered_ports": [
+    "VDD",
+    "ibias_500nA",
+    "Vout",
+    "Vin_P",
+    "Vin_N",
+    "GND"
+  ],
+  "schematic_sha256": "bba79bff8a46b5b5310985b766e3172cf77e46e982f3e4065c73c37d71b52369",
+  "spice_sha256": "9455ab83edae0ef8a27f0aedcb7f747dfa85c675c1128a2537822f06888dda54",
+  "characterized_baseline": "work/ota-passive-evaluation/run-rf2hom6x/revised",
+  "CMILLER": {
+    "cell": "cap_24",
+    "kind": "C",
+    "w_um": 24,
+    "l_um": 18.15,
+    "folds": 1,
+    "model": "sky130_fd_pr__cap_mim_m3_1",
+    "bbox_um": [
+      -13.08,
+      -9.275,
+      26.16,
+      18.55
+    ],
+    "magic_errors": 0,
+    "klayout_markers": 0,
+    "extracted_devices": [
+      "device csubckt sky130_fd_pr__cap_mim_m3_1 -2576 -1815 -2575 -1814 w=4800 l=3630 \"None\" \"c1_n2576_n1815#\" 16540 0 \"m3_n2616_n1855#\" 0 19410720,17884"
+    ],
+    "ext_capacitance_records": [
+      "node \"c1_n2576_n1815#\" 0 2282.69 -2576 -1815 mim 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16772544 16548 0 0 0 0",
+      "node \"m3_n2616_n1855#\" 2 10387.6 -2616 -1855 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19410720 17884 353856 7564 0 0 0 0",
+      "cap \"m3_n2616_n1855#\" \"c1_n2576_n1815#\" 38672"
+    ],
+    "effective_spice_geometry_um": {
+      "l": 18.15,
+      "w": 24.0
+    },
+    "electrical": {
+      "model_ff": 885.0917500000002,
+      "area_ff": 869.0937500000001,
+      "perimeter_ff": 15.998000000000001,
+      "plate_ohm": 0.035531803962460896,
+      "contact_ohm": 0.002460899068713819,
+      "symbol_ff": 887.217,
+      "top_to_substrate_ff": 2.28269,
+      "bottom_to_substrate_ff": 10.3876
+    },
+    "eligible": true
+  },
+  "RMILLER": {
+    "cell": "res_2_0",
+    "kind": "R",
+    "w_um": 0.35,
+    "l_um": 9.35,
+    "folds": 2,
+    "model": "sky130_fd_pr__res_xhigh_po_0p35",
+    "bbox_um": [
+      -0.59,
+      -6.015,
+      1.18,
+      12.03
+    ],
+    "magic_errors": 0,
+    "klayout_markers": 0,
+    "extracted_devices": [
+      "device rsubckt sky130_fd_pr__res_xhigh_po_0p35 -118 -771 -117 -770 l=3974 \"VSUBS\" \"a_n118_n771#\" 0 0 \"a_48_n1203#\" 70 30240,1004 \"a_n118_n1203#\" 70 30240,1004"
+    ],
+    "ext_capacitance_records": [
+      "node \"a_48_n1203#\" 188 385.365 48 -1203 xpc 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 60480 2008 21050 942 0 0 0 0 0 0 0 0 0 0",
+      "node \"a_n118_n1203#\" 188 385.365 -118 -1203 xpc 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 60480 2008 21050 942 0 0 0 0 0 0 0 0 0 0",
+      "node \"a_n118_n771#\" 115543 0 -118 -771 xres 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 283080 8228 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+      "cap \"a_n118_n1203#\" \"a_48_n1203#\" 296.258"
+    ],
+    "effective_spice_geometry_um": {
+      "l": 20.03
+    },
+    "electrical": {
+      "nominal_body_ohm": 114457.14285714287,
+      "nominal_end_ohm": 587.8045714285715,
+      "nominal_small_signal_ohm": 115044.94742857144,
+      "model_substrate_ff": 3.371081,
+      "magic_terminal_substrate_ff": [
+        0.385365,
+        0.385365
+      ],
+      "magic_terminal_mutual_ff": 0.29625799999999997
+    },
+    "eligible": true,
+    "length_error_um": 0.008000000000002672
+  },
+  "nominal_UGF_objective_Hz": 1000000.0
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the technical report and identify the release."
+title: "Two-Stage OTA Design in SKY130A"
+type: software
+authors:
+  - family-names: MONTI
+    given-names: Guillaume
+version: "0.6.0"
+repository-code: "https://github.com/GuillaumeMONTI/project_2stage_OTA"
+url: "https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf"
+preferred-citation:
+  type: report
+  title: "Two-Stage OTA Design in SKY130A"
+  authors:
+    - family-names: MONTI
+      given-names: Guillaume
+  year: 2026
+  version: "0.6"
+  url: "https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf"

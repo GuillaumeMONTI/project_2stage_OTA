@@ -1,0 +1,106 @@
+{
+  "report/figures/final/adaptive-exported-layouts.pdf": {
+    "sha256": "429432ccf84063767afc8e739721f02d10738f7e4beab4432ab78110703da1bf",
+    "archived_sources": [
+      {
+        "path": "work/layout/ota_approved_implementation/compensation-C-local1/route-spacing-repair/ota_2stage_transistor.gds",
+        "sha256": "bdb500bbde734550768284a917ce3b077758a9c2f87f1042908f61309ff528fa"
+      },
+      {
+        "path": "work/layout/ota_approved_implementation/adaptive-C-trial/route-strip-repair/ota_2stage_transistor.gds",
+        "sha256": "dfb46d0702ef0fbba7834e21597e29c6c0a0a0d005c830c3b487dae22848834a"
+      }
+    ]
+  },
+  "report/figures/final/adaptive-floorplans.pdf": {
+    "sha256": "15043c7318c21acfac16fc34360380a6a871a50e90538deb9fa3972fb8b1edcb",
+    "archived_sources": [
+      {
+        "path": "work/layout/ota_approved_implementation/compensation-C-local1/local_floorplan.json",
+        "sha256": "abe3f93e8e78cb1b17dec12287d69b3ec72ff0b38255efda54888ea1cedb832b"
+      },
+      {
+        "path": "work/layout/ota_approved_implementation/adaptive-C-trial/floorplan.json",
+        "sha256": "f7e26e862d37b83e51e9fa4e3b60d065da22203f665fb80f7adad9bd162f4d58"
+      }
+    ]
+  },
+  "report/figures/final/editorial-ac.pdf": {
+    "sha256": "a0716975a4d3e13189797ae0c8c7894dbdd1044f12767d08744e791491284738"
+  },
+  "report/figures/final/editorial-envelopes.pdf": {
+    "sha256": "e971be941c287a796d7f7474e30d6bc007e5dab3b12d61d0420bf137235e22ec"
+  },
+  "report/figures/final/editorial-floorplan-cooptimized.pdf": {
+    "sha256": "f1bdae400d86082b2b396139502a73473442813b6e26539dd3a0e1ed0b5699a8"
+  },
+  "report/figures/final/editorial-floorplan-height.pdf": {
+    "sha256": "19e407492a5584b16456bdb67d92c608ba4805d540b12ab4db5ab092c8f066a9"
+  },
+  "report/figures/final/editorial-histograms.pdf": {
+    "sha256": "d8ae41a2c0ecfc7d1bd616a6c14b41183ea242cc172cf24d41a8d6d6f2e04eef"
+  },
+  "report/figures/final/editorial-historical-offset.pdf": {
+    "sha256": "22fbc7b5906dbda0c72b0b9f8d9a0dad7cffe91815fe807738305d2cb3eabd55",
+    "archived_sources": [
+      {
+        "path": "work/montecarlo/iterations/final_CC736_RZ180/mc_results.csv",
+        "sha256": "e7cddb7282d6945be5d2a805b7385e4b16776748bfc58da36bf32bd5a7fb2874"
+      }
+    ]
+  },
+  "report/figures/final/editorial-matching.pdf": {
+    "sha256": "bf8d935435cf5df245173170793048a7e33c53e2ebb220b447b95276e4e73ee8"
+  },
+  "report/figures/final/editorial-replays-normalized.pdf": {
+    "sha256": "b7f9e47d749c6cc7c18ae7d562f2fa31163893f67dca53e43faef20b5875dec4",
+    "archived_sources": [
+      {
+        "path": "work/post-layout/reference-C-acceptance/cases/812018_2p_100_0.001_10ns/result.json",
+        "sha256": "fd774958de9d32b16495489f53afa813a94bbfe0ab6cbeb3465268f1b2d9290c"
+      },
+      {
+        "path": "work/post-layout/reference-C-acceptance/cases/812018_2p_100_0.001_10ns/attempt-_drwwm_e/small.dat",
+        "sha256": "5ddab013f3dd137e26118d0dc7808a936f3c15d6d4b72f101501ce222c3ae0f4"
+      },
+      {
+        "path": "work/post-layout/reference-C-acceptance/cases/812018_2p_100_0.001_10ns_beta3.9837/result.json",
+        "sha256": "d82f7ae7bcb7b0ebd59c9158539dde4dc0205e0113d856dd86a4993a1df843fa"
+      },
+      {
+        "path": "work/post-layout/reference-C-acceptance/cases/812018_2p_100_0.001_10ns_beta3.9837/attempt-4jiyes9n/small.dat",
+        "sha256": "ed4bda70883c6a4f3ace615bd06042cb0c01ab52e18b4cc6f9cfd6fc4b68308f"
+      }
+    ]
+  },
+  "report/figures/final/editorial-resistance.pdf": {
+    "sha256": "9615d0128c02fe931158b880afd1ab355e8024eb46a276a4416513298564a8f9"
+  },
+  "report/figures/final/editorial-schematic.pdf": {
+    "sha256": "71670d460a80957f6465f84edc1132093745364f304562ba77ee7d363b969f60"
+  },
+  "report/figures/final/input-routes.png": {
+    "sha256": "eb306aee0aa27b148a26dfe55ced7d8d8682e31714e4b8d8a27849f62edc091a",
+    "archived_source": "work/layout/ota_approved_implementation/compensation-C-local1/route-spacing-repair/input-routing-annotated.png"
+  },
+  "report/figures/final/metal1.png": {
+    "sha256": "907d619381fd2924aa4b2fa0cbe6e5e94164a484a58afc444a927490c5a658b1",
+    "archived_source": "work/layout/ota_approved_implementation/compensation-C-local1/route-spacing-repair/compactness/M1.png"
+  },
+  "report/figures/final/metal2.png": {
+    "sha256": "eacb804d3f9b0967eac73c5a83baa2ba7d5708dc4e143c001504cc801e1a9016",
+    "archived_source": "work/layout/ota_approved_implementation/compensation-C-local1/route-spacing-repair/compactness/M2.png"
+  },
+  "report/figures/final/psrr-comparison.png": {
+    "sha256": "9c3a0c72a8b715e139c0f7f93fc51ad3a32588a621d8401a6eea2b5206b54449",
+    "archived_source": "work/post-layout/compensation-C/analysis/psrr_comparison.png"
+  },
+  "report/figures/final/supply-metals.png": {
+    "sha256": "67f9370ed0c56b9a895758c9f4a74c92eed9a919a46b84bbd282ce1ce7b5e49b",
+    "archived_source": "work/layout/ota_approved_implementation/compensation-C-local1/route-spacing-repair/M3-M4.png"
+  },
+  "report/figures/final/unused-area.png": {
+    "sha256": "cf948f38817bcc93505559f9c628f23bcb084bfe04f7a0dc84fc09c8a38e51ab",
+    "archived_source": "work/layout/ota_approved_implementation/compensation-C-local1/route-spacing-repair/compactness/unused-area.png"
+  }
+}

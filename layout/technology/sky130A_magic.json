@@ -1,0 +1,54 @@
+{
+  "pdk": "sky130A",
+  "model": "sky130_fd_pr__nfet_01v8",
+  "grid_um": 0.005,
+  "device_access_contact": "viali",
+  "device_options": {"polycov": 4, "viagate": 4, "viagb": 0, "viagt": 0, "viagl": 0, "viagr": 55},
+  "placement": {"minimum_edge_gap_um": 0.23, "ring_clearance_um": 0.30, "ring_half_tap_um": 0.085},
+  "mcon_enclosure_along_array_um": 0.06,
+  "ring_tie_array_length_um": 0.80,
+  "routing_layers": {
+    "metal1": {"signal_width_um": 0.24, "rail_width_um": 0.30, "minimum_space_um": 0.14, "gds_label": [68, 5], "gds_pin": [68, 16]},
+    "metal2": {"signal_width_um": 0.28, "rail_width_um": 0.40, "minimum_space_um": 0.14, "gds_label": [69, 5], "gds_pin": [69, 16]}
+  },
+  "cut_layers": {"LICON": [66, 44], "MCON": [67, 44], "VIA1": [68, 44]},
+  "landing_layer": "metal1",
+  "route_via": "m2contact",
+  "via_paint_width_um": 0.28,
+  "landing_width_um": 0.4,
+  "nwell_domain_space_um": 1.27,
+  "metal_transitions": {
+    "VIA1": {"layers": ["metal1", "metal2"], "contact": "m2contact", "pad_um": 0.40, "paint_um": 0.28},
+    "VIA2": {"layers": ["metal2", "metal3"], "contact": "m3contact", "pad_um": 0.42, "paint_um": 0.28},
+    "VIA3": {"layers": ["metal3", "metal4"], "contact": "via3", "pad_um": 0.44, "paint_um": 0.32}
+  },
+  "pmos_array": {
+    "model": "sky130_fd_pr__pfet_01v8",
+    "device_options": {"guard": 0, "polycov": 50, "viagate": 50, "topc": 1, "botc": 1, "doports": 0},
+    "column_min_um": 3.40,
+    "row_clearance_um": 0.76,
+    "well_ring_clearance_um": 0.80,
+    "well_enclosure_um": 0.30,
+    "substrate_ring_gap_um": 1.10,
+    "tap_half_um": 0.085,
+    "tie_length_um": 0.90,
+    "gate_tracks_um": [-0.38, 0.38],
+    "drain_tracks_um": [-1.74, -1.06],
+    "local_width_um": 0.42,
+    "track_width_um": 0.32,
+    "header_width_um": 0.34,
+    "source_width_um": 0.30,
+    "supply_width_um": 0.60,
+    "header_offset_um": 0.48,
+    "header_gap_um": 0.90
+  },
+  "dummy_mos_01v8_minimum": {"l_um": 0.15, "w_um": 0.42},
+  "device_contact_column_width_um": 0.23,
+  "klayout_drc": "libs.tech/klayout/drc/sky130A_mr.drc",
+  "gds_layer_properties": "libs.tech/klayout/tech/sky130A.lyp",
+  "preview_layers": [
+    [65, 20, "Active"], [65, 44, "Substrate tap"], [66, 20, "Poly"],
+    [67, 20, "Local interconnect"], [66, 44, "LICON"], [68, 20, "Metal 1"],
+    [67, 44, "MCON"], [69, 20, "Metal 2"], [68, 44, "VIA1"]
+  ]
+}

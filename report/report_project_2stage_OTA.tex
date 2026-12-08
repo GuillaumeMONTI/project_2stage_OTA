@@ -1,4 +1,5 @@
 \documentclass[11pt,a4paper]{article}
+\pdfminorversion=7
 
 
 % ============================================================
@@ -37,6 +38,14 @@
 % DOCUMENT
 % ============================================================
 
+\newcommand{\finalfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{figures/final/#1}
+    \caption{#2}\label{#3}
+  \end{figure}
+}
+
 \begin{document}
 
 \pagecolor{PageBackground}
@@ -69,6 +78,7 @@
 \pagenumbering{arabic}
 \pagestyle{portfolio}
 
+\input{frontmatter/final_performance}
 \input{sections/01_project_overview}
 
 \clearpage
@@ -86,7 +96,12 @@
 \clearpage
 \input{sections/06_characterization}
 
-\clearpage
+\FloatBarrier
+\input{sections/08_physical_design}
+\input{sections/09_verification_extraction}
+\input{sections/10_electrical_qualification}
+\input{sections/11_statistics_acceptance}
+\input{sections/project_methodology}
 \input{sections/07_conclusion}
 
 % ============================================================
@@ -94,7 +109,8 @@
 % ============================================================
 
 % Optional:
-% \input{backmatter/appendices}
+\clearpage
+\input{backmatter/evidence}
 
 \input{backmatter/references}
 

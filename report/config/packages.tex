@@ -72,8 +72,11 @@
 % ============================================================
 
 \usepackage{mathpazo}
-\usepackage[scaled=0.92]{helvet}
-\usepackage{courier}
+\usepackage{tgpagella}
+% Keep Pazo math metrics and replace its legacy Palladio base glyphs.
+\pdfmapfile{=config/pagella-math.map}
+\usepackage[scale=0.92]{tgheros}
+\usepackage{tgcursor}
 \usepackage{microtype}
 \usepackage{titlesec}
 \usepackage{tocloft}
@@ -91,6 +94,8 @@
 % ============================================================
 
 \usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{circuitikz}
 
 % ============================================================
 % CODE LISTINGS

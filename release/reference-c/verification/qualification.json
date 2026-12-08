@@ -1,0 +1,6 @@
+{
+  "magic_drc": 0,
+  "klayout_drc": 0,
+  "netgen": "Circuits match uniquely.",
+  "status": "physical verification and extraction complete"
+}

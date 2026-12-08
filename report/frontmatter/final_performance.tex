@@ -1,0 +1,47 @@
+\section*{Final performance at a glance}
+\addcontentsline{toc}{section}{Final performance at a glance}
+
+The accepted standalone implementation is \textbf{Reference C}.
+It uses
+885.092\,fF and 115.045\,k$\Omega$ nominal modeled compensation, draws
+4.000\,\si{\micro\ampere} nominally and occupies
+73.77 by 81.93\,\si{\micro\metre} (6043.98\,\si{\micro\metre\squared}). Magic and KLayout each report zero
+findings, Netgen LVS matches uniquely and the independent audit matches
+90 raw devices and 88 GDS transistor channels.
+
+\begin{table}[htbp]\centering\small
+\caption{Accepted Reference C, unmodified Magic RC. Nominal values are at TT, 27\,\si{\degreeCelsius} and 1.80\,V.}
+\begin{tabularx}{\linewidth}{l l l >{\raggedright\arraybackslash}X}
+\toprule
+Metric & Nominal 2 / 4\,pF & PVT minimum & Acceptance or statistical result\\\midrule
+Gain & 90.13 / 90.13\,dB & 87.944\,dB & 80\,dB minimum retained. Sampled minimum 88.945\,dB.\\
+UGF & 803 / 764\,kHz & 621\,kHz & Original about 1\,MHz objective unmet. About 750\,kHz nominal accepted without a statistical minimum.\\
+PM & $82.17^\circ$ / $71.23^\circ$ & $61.678^\circ$ & $60^\circ$ minimum retained. Sampled minimum $67.451^\circ$.\\
+GM & 15.10 / 20.19\,dB & 11.455\,dB & 133 samples below the original 10\,dB target. Sampled minimum 8.850\,dB. Archived 8\,dB waiver is application dependent.\\
+PSRR, 1\,MHz & 45.82 / 44.89\,dB & -- & Archived supply-injection and bias fixture.\\
+PSRR, 1\,kHz & 98.83 / 98.83\,dB & -- & Same nominal supply-injection fixture.\\
+Follower BW & 961 / 1134\,kHz & -- & Closed-loop small-signal bandwidth.\\
+Follower DC output & \multicolumn{2}{l}{0.600073 V at both loads} & 0.600 V input bias.\\
+Slew, rise / fall & \multicolumn{2}{l}{0.365/0.440 at 2\,pF, 0.389/0.428 at 4\,pF} & V/\si{\micro\second}, 300\,mV follower step.\\
+Settling, rise / fall & \multicolumn{2}{l}{1.139/1.120 at 2\,pF, 0.989/1.000 at 4\,pF} & \si{\micro\second}, 10\,mV step to 10\,\si{\micro\volt}.\\
+Noise, input / output & \multicolumn{2}{l}{139.79/121.38 at 2\,pF, 139.75/128.54 at 4\,pF} & \si{\micro\volt} RMS, integrated 1\,Hz--1\,MHz.\\
+Offset, 4\,pF MC & \multicolumn{2}{l}{$-0.067$\,mV mean, 3.403\,mV at $3\sigma$} & Worst condition 3.766\,mV at $3\sigma$. Original about 3\,mV objective unmet.\\
+Current and power & \multicolumn{2}{l}{4.000\,\si{\micro\ampere}, 7.200\,\si{\micro\watt}} & Nominal VDD power is $V_{DD}I_Q$, excluding the external bias generator.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The evidence includes 405 deterministic cases, a full statistical set
+at both load endpoints, and 61 primary follower replays with no
+observed sustained oscillation. The external feedback counterexample
+limits transfer of the waiver to other feedback and bias circuits
+(\cref{sec:accept-final}). The separately verified compact experiment
+saves 5.34\% area and has four preliminary electrical cases
+(\cref{sec:adaptive-compactness}). It remains experimental.
+
+Noise, slew, settling and high-frequency PSRR were also
+checked at selected critical corners. The table reports their nominal
+values. Distributed resistance on \texttt{net1} and Vout remains incomplete.
+The statistics use fixed interconnect parasitics. Density, fill and
+reliability require receiving-chip qualification.
+\clearpage

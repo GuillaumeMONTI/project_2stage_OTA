@@ -1,93 +1,48 @@
-# Two-Stage CMOS OTA Design in SKY130A
+# Two-stage CMOS OTA in SKY130A
 
-Open-source design and characterization of a low-power, two-stage CMOS operational transconductance amplifier (OTA) using **Xschem, ngspice, Python, SKY130A, and IIC-OSIC-TOOLS**.
+A low-power, PMOS-input operational transconductance amplifier designed as a reference block for precision analog circuits, including PMIC and voltage-reference applications. The project follows the design from first-order estimates through extracted circuit characterization and an application-specific acceptance decision.
 
-The objective is to document a reproducible, specification-driven analog IC design process: starting from first-order calculations and an ideal two-stage model, then introducing transistor-level limitations, physical PDK devices, compensation, and statistical variations. The selected OTA is intended as a learning and reference design for low-power analog blocks, including PMIC and voltage-reference applications.
+**[Read the complete technical report, revision 0.6](report/report_project_2stage_OTA.pdf)** · **[GitHub Pages report](https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf)** · **[Reproduce and inspect the released evidence](release/REPRODUCIBILITY.md)**
 
----
+| Reference C schematic | Accepted Reference C layout |
+|---|---|
+| ![Reference C Xschem export](release/reference-c/figures/schematic.png) | ![Accepted Reference C GDS layout, rendered by layer](release/reference-c/figures/complete.png) |
 
-## PDF Report
+**Accepted standalone implementation:** `compensation-C-local1/route-spacing-repair`. The 73.77 × 81.93 µm layout occupies 6043.98 µm² and uses an 885.092 fF Miller capacitor in series with a 115.045 kΩ folded resistor (nominal model values).
 
-### [Open the interactive PDF report](https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf)
+## Results
 
-[View the PDF file on GitHub](https://github.com/GuillaumeMONTI/project_2stage_OTA/blob/main/report/report_project_2stage_OTA.pdf)
+The nominal results below use the unmodified distributed Magic RC deck at TT, 27 °C and 1.80 V. The deterministic limits cover 45 process, supply and temperature combinations at nine loads from 2 to 4 pF.
 
-The interactive version is recommended because internal section, figure, table, and reference links remain clickable.
+| Metric | Nominal, 2 pF / 4 pF | Deterministic minimum |
+|---|---:|---:|
+| DC open-loop gain | 90.13 / 90.13 dB | 87.944 dB |
+| Unity-gain frequency | 803 / 764 kHz | 621 kHz |
+| Phase margin | 82.17° / 71.23° | 61.678° |
+| Gain margin | 15.10 / 20.19 dB | 11.455 dB |
+| PSRR at 1 MHz | 45.82 / 44.89 dB | — |
+| Quiescent current and nominal supply power | 4.00 µA and 7.20 µW | — |
 
-The report contains:
+Magic and KLayout each reported zero findings in the configured checks. Netgen LVS matched uniquely. Independent audits matched 90 extracted devices and 88 GDS transistor channels, including the connected matching dummies. [Physical evidence](release/reference-c/verification/)
 
-- design specifications, architecture, and bias-current selection,
-- first-order analog design and transistor sizing using previously characterized SKY130A MOS data,
-- ideal two-stage gain, pole–zero, and Miller compensation analysis,
-- transistor-level implementation with physical SKY130A MIM-capacitor and poly-resistor models,
-- open-loop AC performance, slew rate, headroom estimates, and supply rejection,
-- integrated noise and individual device-noise contributions,
-- **45 PVT conditions** covering five process corners, three supply voltages, and three temperatures,
-- **2,700 Monte Carlo simulations** combining statistical process and local mismatch models,
-- iterative reduction of input-referred offset, including matching, area, and stability trade-offs.
+Each final Monte Carlo view has 2,700 combined process-and-mismatch realizations, each observed at both endpoint loads. C-RC sampled minima were 88.945 dB gain, 67.451° phase margin and 8.850 dB gain margin. The original 10 dB gain-margin target had 133 statistical misses. The original approximately 1 MHz nominal UGF objective and 3 mV offset-spread objective at 3σ were also unmet. The designer accepted an application-dependent 8 dB archived gain-margin minimum and approximately 750 kHz **nominal** UGF. The 61 primary follower replays support that limited acceptance. The external feedback stress showed substantial overshoot under different loop conditions. [Acceptance decision](FINAL_ACCEPTANCE.md) · [Statistical results](release/reference-c/results/)
 
----
+## From design intent to verified layout
 
-## Main Results
+1. **Specify and size.** Choose the topology and bias allocation, estimate gain and pole positions, and evaluate the ideal model. Size transistors with characterized SKY130A data and qualify the schematic.
+2. **Capture physical intent.** Record designer-defined matching groups, allowed orientations and routing layers, dummy strategy, bulk domains, keep-outs and port access.
+3. **Explore and implement.** Co-optimize passive electrical values, PCell geometry and placement. Place common-centroid PDIFF units, symmetric mirror groups and contacted dummies. Preserve independent VCM and VDD N-wells, substrate contacts and scoped capacitor keep-outs.
+4. **Verify and extract.** Run physical DRC, LVS and independent unit/policy checks. Compare device-only, capacitance-only and distributed-RC views at identical electrical conditions.
+5. **Iterate and qualify.** Use parasitic and compensation diagnostics to guide bounded revisions. Qualify the selected candidate across the full deterministic matrix and statistical populations. Review failures, follower behavior and application assumptions before freezing the implementation.
 
-The selected schematic-level design operates at **1.8 V** with approximately **4.0 µA** total quiescent current, including the reference bias branch.
+The designer defined the specifications, matching intent and acceptance criteria, selected the physical and electrical trade-offs and authorized the final baseline. AI-assisted implementation translated those decisions into scripts and constraints, orchestrated verification and simulation, and organized evidence for review. The adaptive compactness trial was separately verified and saved 5.34% area. It remains experimental because its electrical qualification was preliminary. [Decision log](ENGINEERING_DECISION_LOG.md) · [Layout methodology](LAYOUT_DESIGN_GUIDELINES.md)
 
-| Parameter | Simulated result |
-| --- | ---: |
-| DC open-loop gain | 89.73 dB |
-| Unity-gain frequency, 2 pF load | 1.184 MHz |
-| Phase margin, 2 pF load | 89.04° |
-| Unity-gain frequency, 4 pF load | 1.068 MHz |
-| Phase margin, 4 pF load | 74.98° |
-| Minimum phase margin across 45 PVT conditions | 64.69° |
-| PSRR+ at 1 kHz, nominal | 99.86 dB |
-| Integrated output noise, 1 Hz–1 MHz | 120.27 µV RMS |
-| Input-referred offset standard deviation, nominal | 1.109 mV |
+## Tools and reproducibility
 
-Increasing the first-stage NMOS mirror area reduced the nominal offset standard deviation from **6.125 mV to 1.109 mV**. The final nominal 3σ offset spread is **3.33 mV**, slightly above the approximately 3 mV optimization objective; that limitation is discussed in the report.
+The project uses SKY130A with Xschem, ngspice, Magic, KLayout, Netgen and Python under IIC-OSIC-TOOLS. The [reproducibility guide](release/REPRODUCIBILITY.md) pins the tool and PDK versions, provides the commands, and distinguishes what the public files support from what needs the local engineering archive. The [release artifact index](release/reference-c/README.md) lists the schematic, layout, extraction views, verification evidence and numerical results.
 
-These results are from **schematic-level simulation**. Physical layout, extracted parasitics, and post-layout verification are the next steps, not completed results.
+Results are simulations and configured physical checks. Magic does not resolve distributed resistance on `net1` and Vout in these decks. The independent geometry-based estimates are separate. Monte Carlo assumes fixed extracted parasitics. Density, fill and reliability depend on receiving-chip integration. The project has no silicon validation, foundry-qualified sign-off or guarantee of statistical yield or optimal compactness.
 
----
+## Licensing and citation
 
-## Design Methodology
-
-1. Define targets and select a two-stage PMOS-input OTA topology.
-2. Derive first-order device currents, transconductances, gain, and Miller compensation.
-3. Validate the idealized architecture before introducing transistor parasitics.
-4. Size SKY130A MOS devices using the earlier [MOS characterization project](https://github.com/GuillaumeMONTI/project_carac_sky130A).
-5. Optimize the transistor-level circuit, matching, and physical compensation network.
-6. Evaluate AC, transient, noise, PSRR, PVT, and Monte Carlo performance.
-7. Proceed to layout, DRC/LVS, extraction, and post-layout characterization.
-
----
-
-## Tools and Environment
-
-- **IIC-OSIC-TOOLS** with the **SKY130A** open PDK
-- **Xschem** for transistor-level schematics and testbenches
-- **ngspice** for circuit simulation
-- **Python** for automated analysis, plots, PVT, and Monte Carlo
-- **LaTeX** for the technical report
-- **Magic, Netgen, and/or KLayout** for the planned physical-design verification stage
-
----
-
-## Repository Structure
-
-- `dfii/project_2stage_OTA/` — OTA schematic and symbol
-- `dfii/project_2stage_OTA_sim/` — simulation testbenches
-- `scripts/` — AC, PVT, Monte Carlo, noise, and figure-generation utilities
-- `report/` — LaTeX source, generated tables, final figures, and compiled PDF
-- `work/` — local netlists and simulation outputs (not intended for version control)
-- `models/` — local PDK/model-related setup when applicable
-- `.setup` — IIC project environment setup
-- [`SIMULATION_WORKFLOW.md`](SIMULATION_WORKFLOW.md) — reproducible netlisting, simulation, plotting, and report flow
-
----
-
-## Project Status
-
-**Schematic-level design and characterization: completed.**
-
-**Layout and post-layout verification: next stage.** The same repository will be extended with matching-aware layout, DRC, LVS, parasitic extraction, and post-layout comparison. No completion date is assumed.
+See the [file-scope licensing map](LICENSE.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [citation metadata](CITATION.cff).

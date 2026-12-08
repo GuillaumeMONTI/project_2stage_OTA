@@ -1,0 +1,4 @@
+# Preserve byte-for-byte copies of the original project extraction decks.
+/release/reference-c/extraction/*.spice -text whitespace=-blank-at-eof
+/release/reference-c/schematic/*.sch -text whitespace=-blank-at-eol
+/release/reference-c/verification/*.log -text whitespace=-blank-at-eol

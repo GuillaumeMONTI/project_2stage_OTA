@@ -1,0 +1,497 @@
+{
+  "version": 1,
+  "ports": [
+    "VDD",
+    "ibias_500nA",
+    "Vout",
+    "Vin_P",
+    "Vin_N",
+    "GND"
+  ],
+  "groups": {
+    "PDIFF": {
+      "priority": "HIGH MATCHING",
+      "members": [
+        "PDIFF_N",
+        "PDIFF_P"
+      ],
+      "ratio": [
+        1,
+        1
+      ],
+      "requirements": [
+        "common centroid",
+        "balanced input and source access"
+      ],
+      "proposed_box": [
+        300,
+        -409,
+        680,
+        -295
+      ],
+      "rectangle": [
+        300.0,
+        -409.0,
+        680.0,
+        -295.0
+      ],
+      "instances": {
+        "PDIFF_N": {
+          "model": "sky130_fd_pr__pfet_01v8",
+          "nets": [
+            "vdiode_n",
+            "Vin_N",
+            "VCM",
+            "VCM"
+          ],
+          "parameters": {
+            "l": "1",
+            "w": "7.4",
+            "nf": "1",
+            "ad": "2.146",
+            "as": "2.146",
+            "pd": "15.38",
+            "ps": "15.38",
+            "nrd": "0.0391891891891892",
+            "nrs": "0.0391891891891892",
+            "sa": "0",
+            "sb": "0",
+            "sd": "0",
+            "mult": "12",
+            "m": "12"
+          },
+          "symbol": "sky130_fd_pr/pfet_01v8.sym",
+          "anchor": [
+            380.0,
+            -350.0
+          ],
+          "schematic_parameters": {
+            "W": "7.4",
+            "L": "1",
+            "nf": "1",
+            "mult": "12"
+          }
+        },
+        "PDIFF_P": {
+          "model": "sky130_fd_pr__pfet_01v8",
+          "nets": [
+            "out_s1",
+            "Vin_P",
+            "VCM",
+            "VCM"
+          ],
+          "parameters": {
+            "l": "1",
+            "w": "7.4",
+            "nf": "1",
+            "ad": "2.146",
+            "as": "2.146",
+            "pd": "15.38",
+            "ps": "15.38",
+            "nrd": "0.0391891891891892",
+            "nrs": "0.0391891891891892",
+            "sa": "0",
+            "sb": "0",
+            "sd": "0",
+            "mult": "12",
+            "m": "12"
+          },
+          "symbol": "sky130_fd_pr/pfet_01v8.sym",
+          "anchor": [
+            600.0,
+            -350.0
+          ],
+          "schematic_parameters": {
+            "W": "7.4",
+            "L": "1",
+            "nf": "1",
+            "mult": "12"
+          }
+        }
+      }
+    },
+    "NLOAD_MIRROR": {
+      "priority": "HIGH MATCHING",
+      "members": [
+        "NLOAD_0",
+        "NLOAD_1"
+      ],
+      "ratio": [
+        1,
+        1
+      ],
+      "requirements": [
+        "equivalent local environments",
+        "protect mirror access from Vout"
+      ],
+      "proposed_box": [
+        360,
+        -245,
+        620,
+        -125
+      ],
+      "rectangle": [
+        360.0,
+        -245.0,
+        620.0,
+        -125.0
+      ],
+      "instances": {
+        "NLOAD_0": {
+          "model": "sky130_fd_pr__nfet_01v8",
+          "nets": [
+            "vdiode_n",
+            "vdiode_n",
+            "GND",
+            "GND"
+          ],
+          "parameters": {
+            "l": "12",
+            "w": "3.6",
+            "nf": "1",
+            "ad": "1.044",
+            "as": "1.044",
+            "pd": "7.78",
+            "ps": "7.78",
+            "nrd": "0.0805555555555555",
+            "nrs": "0.0805555555555555",
+            "sa": "0",
+            "sb": "0",
+            "sd": "0",
+            "mult": "1"
+          },
+          "symbol": "sky130_fd_pr/nfet_01v8.sym",
+          "anchor": [
+            420.0,
+            -170.0
+          ],
+          "schematic_parameters": {
+            "W": "3.6",
+            "L": "12",
+            "nf": "1",
+            "mult": "1"
+          }
+        },
+        "NLOAD_1": {
+          "model": "sky130_fd_pr__nfet_01v8",
+          "nets": [
+            "out_s1",
+            "vdiode_n",
+            "GND",
+            "GND"
+          ],
+          "parameters": {
+            "l": "12",
+            "w": "3.6",
+            "nf": "1",
+            "ad": "1.044",
+            "as": "1.044",
+            "pd": "7.78",
+            "ps": "7.78",
+            "nrd": "0.0805555555555555",
+            "nrs": "0.0805555555555555",
+            "sa": "0",
+            "sb": "0",
+            "sd": "0",
+            "mult": "1"
+          },
+          "symbol": "sky130_fd_pr/nfet_01v8.sym",
+          "anchor": [
+            560.0,
+            -170.0
+          ],
+          "schematic_parameters": {
+            "W": "3.6",
+            "L": "12",
+            "nf": "1",
+            "mult": "1"
+          }
+        }
+      }
+    },
+    "PTAIL": {
+      "priority": "RATIO MATCHING",
+      "members": [
+        "PTAIL_0",
+        "PTAIL_1",
+        "PTAIL_2"
+      ],
+      "ratio": [
+        1,
+        1,
+        6
+      ],
+      "requirements": [
+        "preserve matched reference pair surroundings"
+      ],
+      "proposed_box": [
+        175,
+        -585,
+        995,
+        -495
+      ],
+      "rectangle": [
+        175.0,
+        -585.0,
+        995.0,
+        -495.0
+      ],
+      "instances": {
+        "PTAIL_0": {
+          "model": "sky130_fd_pr__pfet_01v8",
+          "nets": [
+            "ibias_500nA",
+            "ibias_500nA",
+            "VDD",
+            "VDD"
+          ],
+          "parameters": {
+            "l": "1",
+            "w": "1.76",
+            "nf": "1",
+            "ad": "0.5104",
+            "as": "0.5104",
+            "pd": "4.1",
+            "ps": "4.1",
+            "nrd": "0.164772727272727",
+            "nrs": "0.164772727272727",
+            "sa": "0",
+            "sb": "0",
+            "sd": "0",
+            "mult": "1"
+          },
+          "symbol": "sky130_fd_pr/pfet_01v8.sym",
+          "anchor": [
+            240.0,
+            -530.0
+          ],
+          "schematic_parameters": {
+            "W": "1.76",
+            "L": "1",
+            "nf": "1",
+            "mult": "1"
+          }
+        },
+        "PTAIL_1": {
+          "model": "sky130_fd_pr__pfet_01v8",
+          "nets": [
+            "VCM",
+            "ibias_500nA",
+            "VDD",
+            "VDD"
+          ],
+          "parameters": {
+            "l": "1",
+            "w": "1.76",
+            "nf": "1",
+            "ad": "0.5104",
+            "as": "0.5104",
+            "pd": "4.1",
+            "ps": "4.1",
+            "nrd": "0.164772727272727",
+            "nrs": "0.164772727272727",
+            "sa": "0",
+            "sb": "0",
+            "sd": "0",
+            "mult": "1"
+          },
+          "symbol": "sky130_fd_pr/pfet_01v8.sym",
+          "anchor": [
+            470.0,
+            -530.0
+          ],
+          "schematic_parameters": {
+            "W": "1.76",
+            "L": "1",
+            "nf": "1",
+            "mult": "1"
+          }
+        },
+        "PTAIL_2": {
+          "model": "sky130_fd_pr__pfet_01v8",
+          "nets": [
+            "Vout",
+            "ibias_500nA",
+            "VDD",
+            "VDD"
+          ],
+          "parameters": {
+            "l": "1",
+            "w": "1.76",
+            "nf": "1",
+            "ad": "0.5104",
+            "as": "0.5104",
+            "pd": "4.1",
+            "ps": "4.1",
+            "nrd": "0.164772727272727",
+            "nrs": "0.164772727272727",
+            "sa": "0",
+            "sb": "0",
+            "sd": "0",
+            "mult": "6",
+            "m": "6"
+          },
+          "symbol": "sky130_fd_pr/pfet_01v8.sym",
+          "anchor": [
+            930.0,
+            -530.0
+          ],
+          "schematic_parameters": {
+            "W": "1.76",
+            "L": "1",
+            "nf": "1",
+            "mult": "6"
+          }
+        }
+      }
+    },
+    "NLOAD_OUTPUT": {
+      "priority": "FUNCTIONAL",
+      "members": [
+        "NLOAD_2"
+      ],
+      "requirements": [
+        "separate from NLOAD precision matching membership"
+      ],
+      "proposed_box": [
+        895,
+        -230,
+        990,
+        -125
+      ],
+      "rectangle": [
+        895.0,
+        -230.0,
+        990.0,
+        -125.0
+      ],
+      "instances": {
+        "NLOAD_2": {
+          "model": "sky130_fd_pr__nfet_01v8",
+          "nets": [
+            "Vout",
+            "out_s1",
+            "GND",
+            "GND"
+          ],
+          "parameters": {
+            "l": "2",
+            "w": "3.6",
+            "nf": "1",
+            "ad": "1.044",
+            "as": "1.044",
+            "pd": "7.78",
+            "ps": "7.78",
+            "nrd": "0.0805555555555555",
+            "nrs": "0.0805555555555555",
+            "sa": "0",
+            "sb": "0",
+            "sd": "0",
+            "mult": "2",
+            "m": "2"
+          },
+          "symbol": "sky130_fd_pr/nfet_01v8.sym",
+          "anchor": [
+            930.0,
+            -170.0
+          ],
+          "schematic_parameters": {
+            "W": "3.6",
+            "L": "2",
+            "nf": "1",
+            "mult": "2"
+          }
+        }
+      }
+    }
+  },
+  "unassigned": [
+    "CMILLER",
+    "RMILLER"
+  ],
+  "topology_comparison": {
+    "status": "proposals only",
+    "proposals": [
+      {
+        "members": [
+          "NLOAD_0",
+          "NLOAD_1"
+        ],
+        "topology": "current mirror",
+        "ratio": [
+          1,
+          1
+        ],
+        "evidence": "one diode reference, common gate/source/bulk and unit geometry",
+        "confidence": "high",
+        "reason": "Mirror systematic gradients and branch access",
+        "proposed_physical_constraints": [
+          "equal orientations",
+          "ratio-aware placement",
+          "balanced source/body access"
+        ],
+        "ambiguities": "Drain voltages, loading and cascoding can affect realized current ratios.",
+        "agrees_with": [
+          "NLOAD_MIRROR"
+        ],
+        "conflicts_with": [],
+        "status": "corroborated"
+      },
+      {
+        "members": [
+          "PTAIL_0",
+          "PTAIL_1",
+          "PTAIL_2"
+        ],
+        "topology": "current mirror",
+        "ratio": [
+          1,
+          1,
+          6
+        ],
+        "evidence": "one diode reference, common gate/source/bulk and unit geometry",
+        "confidence": "high",
+        "reason": "Mirror systematic gradients and branch access",
+        "proposed_physical_constraints": [
+          "equal orientations",
+          "ratio-aware placement",
+          "balanced source/body access"
+        ],
+        "ambiguities": "Drain voltages, loading and cascoding can affect realized current ratios.",
+        "agrees_with": [
+          "PTAIL"
+        ],
+        "conflicts_with": [],
+        "status": "corroborated"
+      },
+      {
+        "members": [
+          "PDIFF_N",
+          "PDIFF_P"
+        ],
+        "topology": "differential pair",
+        "ratio": [
+          1,
+          1
+        ],
+        "evidence": "shared non-port source/bulk, separate input gates and drains, equal units",
+        "confidence": "high",
+        "reason": "Reduce differential input offset and systematic gradients",
+        "proposed_physical_constraints": [
+          "common centroid",
+          "matched gate access",
+          "shared source/body access"
+        ],
+        "ambiguities": "The heuristic assumes separate top-level input gates and cannot establish signal roles.",
+        "agrees_with": [
+          "PDIFF"
+        ],
+        "conflicts_with": [],
+        "status": "corroborated"
+      }
+    ],
+    "designer_groups_without_corroboration": []
+  },
+  "schematic_sha256": "bba79bff8a46b5b5310985b766e3172cf77e46e982f3e4065c73c37d71b52369",
+  "functional_export_sha256": "3bc840bbc33e2b019bf9987c832e76a6d661efd2dc704355ad8a2cb7bc643722"
+}

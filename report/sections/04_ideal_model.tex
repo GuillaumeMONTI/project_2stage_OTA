@@ -2,6 +2,14 @@
 
 \section{Ideal Two-Stage Model}
 
+The gain crossover and phase-margin definitions assume a negative
+unity-feedback loop and an unwrapped open-loop phase. The analytical
+pole and zero estimates use the separated two-node Miller model
+\cite[ch.~10]{razavi_design_2017}\cite[lecture 23, p.~23-20]{allen2016twostage}.
+The resistor value that moves the zero to infinity differs from the
+value that places a left-half-plane zero near the output pole.
+Ideal-model simulation supplies the cited responses.
+
 An ideal small-signal model is first used to verify the analytical
 two-stage design independently of MOS transistor parasitics.
 
@@ -39,13 +47,15 @@ testbench.
     \includegraphics[width=\textwidth]
     {figures/ideal/schematics/ota_2stage_ideal.pdf}
     \caption{Ideal two-stage OTA model using transconductance stages,
-    calculated output resistances and Miller compensation.}
+    calculated output resistances and a configurable series Miller resistor.}
     \label{fig:ideal_ota_schematic}
 \end{figure}
 
 \subsection{Nominal AC Response}
 
-The initial AC simulation uses
+The initial capacitor-only AC study uses $R_M=0~\mathrm{\Omega}$,
+so the configurable series element in \cref{fig:ideal_ota_schematic}
+acts as a short. The initial AC simulation uses
 
 \[
 C_L = 2~\mathrm{pF}.

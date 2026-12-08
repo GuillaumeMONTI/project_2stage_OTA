@@ -1,0 +1,48 @@
+{
+  "unreduced_terminal_property_matches": 90,
+  "gds_channel_count": 88,
+  "exact_expected_channel_boxes": 88,
+  "nwell_components": 2,
+  "nwell_device_bulk_intent": {
+    "0": [
+      "VCM"
+    ],
+    "1": [
+      "VDD"
+    ]
+  },
+  "centroids_um": {
+    "NLOAD_0": [
+      29.84,
+      9.01
+    ],
+    "NLOAD_2": [
+      37.09,
+      18.01
+    ],
+    "NLOAD_1": [
+      44.34,
+      9.01
+    ],
+    "PDIFF_P": [
+      18.265,
+      55.275000000000006
+    ],
+    "PDIFF_N": [
+      18.265,
+      55.275000000000006
+    ],
+    "PTAIL_2": [
+      55.905,
+      68.925
+    ],
+    "PTAIL_0": [
+      51.405,
+      67.325
+    ],
+    "PTAIL_1": [
+      60.405,
+      70.525
+    ]
+  }
+}

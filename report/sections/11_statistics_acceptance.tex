@@ -1,0 +1,166 @@
+\section{Statistical characterization}
+\label{sec:stat-c}
+
+The qualified combined process and mismatch campaign used 300 draws
+per combination of 1.62, 1.80 and 1.98\,V and $-40$, 27 and
+125\,\si{\degreeCelsius} for each of C-schematic and unmodified
+C-RC. Each realization evaluated both 2 and 4\,pF. The archive has
+2700 draws per view and 10800 load measurements with zero simulation
+failures. The extracted view includes all 52 connected dummies.
+The pilot checked seed reproducibility and statistical treatment of
+expanded units. Cross-view distributions use independent seeds because
+the instance-level random assignments have no established one-to-one
+mapping. Interconnect parasitics remain nominal and fixed. In the
+installed ngspice/PDK configuration, relative \texttt{GAUSS}
+perturbations around zero leave the MIM area-density and xhigh-poly
+sheet process terms fixed. Other enabled variation terms still apply.
+The model does not add a measured spatial gradient or interconnect
+process distribution \cite{ngspice47statistical,skywater_sky130}.
+
+\begin{table}[htbp]\centering
+\caption{Nominal 4\,pF statistical comparison, 300 draws at 1.8\,V and 27\,\si{\degreeCelsius}. Complete condition-level distributions are retained in the data archive.}
+\begin{tabular}{lrr}\toprule
+Metric & C-schematic mean $\pm$ SD & C-RC mean $\pm$ SD\\\midrule
+Input-referred offset (\si{\micro\volt}) & $105\pm1233$ & $-67\pm1134$\\
+Gain (dB) & $90.045\pm0.078$ & $90.398\pm0.084$\\
+UGF (MHz) & $0.876\pm0.093$ & $0.832\pm0.082$\\
+PM (degrees) & $77.59\pm1.20$ & $76.64\pm1.20$\\
+GM (dB) & $20.23\pm0.70$ & $17.79\pm0.59$\\
+Quiescent current (\si{\micro\ampere}) & $4.004\pm0.246$ & $4.034\pm0.231$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\finalfigure{editorial-histograms.pdf}{Nominal 1.80 V and 27 degrees Celsius, 4 pF, using the combined statistical library. Each plotted view uses 300 combined process and mismatch draws with its own seed stream.}{fig:mc-c}
+
+There were no gain or PM misses in either final view. C-schematic
+minimum GM was 10.738\,dB. C-RC minimum GM was 8.850\,dB, and
+133 measurements missed 10\,dB. Every miss occurred at
+$-40$\,\si{\degreeCelsius} and 2\,pF, with 36, 43 and 54 misses
+out of 300 at 1.62, 1.80 and 1.98\,V. Thresholds of 6, 8, 9 and
+10\,dB give 0, 0, 7 and 133 misses, respectively. A per-cell
+two-sided 95\% Wilson interval for zero misses in 300 has an upper
+bound of about 1.26\%. This follows from the Wilson score equation
+with zero observed failures and independent draws within the cell
+\cite{nistWilsonProportions}. Paired loads are not independent.
+An empirical zero count provides no guaranteed yield. The combined
+library with statistical switches off gives 12.73\,dB nominal
+2\,pF RC gain margin, compared with 15.10\,dB in the discrete
+typical-corner bench. Both the library baseline and the statistical
+spread contribute to differences between the campaigns.
+
+The exact replay of worst draw 812018 gave output-stage
+NMOS $g_m=74.65$\,\si{\micro\siemens}, compared with
+63.32\,\si{\micro\siemens} for the same-condition passing
+control. Positive-bank input $g_m$ was 6.41 versus
+5.46\,\si{\micro\siemens} and UGF was 1.398 versus 1.046\,MHz.
+The effective fitted zero pair moved from $-1.99/+8.98$\,MHz in
+the control to $-2.30/+7.81$\,MHz in the worst draw. The
+higher transconductance and loop bandwidth leave more gain near
+the fast phase crossing. The fitted fast roots have no unique
+physical attribution.
+
+\input{sections/editorial_stat_table}
+
+\section{Specification trade-offs and design acceptance}
+\label{sec:accept-final}
+
+The designer accepted the frozen C physical implementation for the
+standalone OTA. The 80\,dB minimum gain and 60\,degree minimum PM
+remain requirements. The original 10\,dB GM target remains in the
+record, with an application-dependent 8\,dB minimum for the archived
+differential-drive measurement. Approximately 750\,kHz replaces
+the original approximately 1\,MHz nominal bandwidth objective for
+this acceptance. All deterministic corners and statistical draws
+remain in the record.
+
+\begin{table}[htbp]\centering\small
+\caption{Compliance and waiver record. Statistical minima use the complete final populations.}
+\begin{tabularx}{\linewidth}{l *{3}{>{\raggedright\arraybackslash}X}}\toprule
+Original & Final schematic & Final C-RC & Accepted criterion\\\midrule
+Gain $\ge80$\,dB & 88.613\,dB statistical min. & 87.944\,dB PVT, 88.945\,dB statistical min. & Retain 80\,dB. No misses.\\
+PM $\ge60^\circ$ & $68.143^\circ$ statistical min. & $61.678^\circ$ PVT, $67.451^\circ$ statistical min. & Retain $60^\circ$. No misses.\\
+GM $\ge10$\,dB & 10.738\,dB statistical min. & 11.455\,dB PVT, 8.850\,dB statistical min. & Retain 10\,dB target. Accept 8\,dB in the archived measurement, subject to fixture and application.\\
+UGF $\sim1$\,MHz nominal & 860 and 815\,kHz at 2/4\,pF & 803 and 764\,kHz at 2/4\,pF & Original objective unmet. Accept $\sim750$\,kHz nominal.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Final C-RC limiting conditions and scope of evidence.}
+\begin{tabularx}{\linewidth}{l *{3}{>{\raggedright\arraybackslash}X}}\toprule
+Item & Deterministic limit & Statistical limit or observation & Application boundary\\\midrule
+Gain & FNSP, 125\,\si{\degreeCelsius}, 1.62\,V, 4\,pF & $-40$\,\si{\degreeCelsius}, 1.62\,V, 4\,pF, seed 810295 & PDK model evidence\\
+PM & SS, 125\,\si{\degreeCelsius}, 1.80\,V, 4\,pF & 125\,\si{\degreeCelsius}, 1.98\,V, 4\,pF, seed 818094 & Verify feedback and bias source in the system\\
+GM & SNFP, $-40$\,\si{\degreeCelsius}, 1.98\,V, 2\,pF & $-40$\,\si{\degreeCelsius}, 1.98\,V, 2\,pF, seed 812018 & Follower replay and counterexample below\\
+UGF & 621\,kHz, SNFP, $-40$\,\si{\degreeCelsius}, 1.62\,V, 4\,pF & 18/300 and 50/300 nominal draws below 750\,kHz at 2/4\,pF & Revised objective applies to nominal performance\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\paragraph{Offset objective.}
+The original approximately 3\,mV objective at $3\sigma$ was not
+fully achieved. For the nominal 4\,pF populations,
+C-schematic has mean $+0.105$\,mV and $3\sigma=3.699$\,mV;
+C-RC has mean $-0.067$\,mV and $3\sigma=3.403$\,mV.
+The largest observed C-RC condition-level spread is about
+3.766\,mV at $-40^\circ$C and 1.80\,V. The largest C-schematic
+condition-level spread is 3.809\,mV at 27\,\si{\degreeCelsius}
+and 1.98\,V. These spreads describe the sampled distributions.
+They are distinct from the means and from the observed extrema.
+The designer's GM and bandwidth allowances leave this historical
+offset objective visible.
+
+\subsection{Follower replay and feedback counterexample}
+
+The compensation behavior quantified in \cref{eq:final-miller-zero}
+affects the archived open-loop response. Functional acceptance considers
+the entire closed-loop fixture.
+
+The archive contains 61 primary follower configurations on 15 saved
+realizations, including every sub-9\,dB draw, plus 12 auxiliary
+runs. Replays exercised 2, 3 and 4\,pF, source resistances from
+100\,$\Omega$ to 100\,k$\Omega$, matched feedback-source resistance
+and finite 100\,k$\Omega$/1\,M$\Omega$ bias-source impedances in
+selected cases. Among replayed failing draws, the largest small- and
+large-step overshoots were 1.53\% and 3.94\%. Maximum corresponding
+10\,\si{\micro\volt} settling times were 1.557 and
+8.506\,\si{\micro\second}. Passing controls reached 6.49\% and
+4.68\%, with 1.536 and 8.600\,\si{\micro\second} settling.
+Overshoot is measured beyond the estimated final level relative to
+the completed step. Settling uses the last threshold departure,
+interpolating departures between recorded samples. This measures
+settling relative to final output and excludes static offset.
+No sustained oscillation was observed in the simulated dwell.
+
+A separate external feedback stress fixture with factor about 3.984
+gave a series-injection voltage-return estimate near 8\,dB, PM about
+$39.3^\circ$, 13.61\,dB closed-loop peaking and roughly 72\%
+small-step overshoot. Series voltage injection estimates loop gain
+under impedance conditions discussed by Middlebrook
+\cite{middlebrook1975loop}. The return measurement in that fixture
+differs from archived OTA differential-drive GM. The example rules
+out transferring the waiver to arbitrary feedback or bias networks.
+
+\finalfigure{editorial-replays-normalized.pdf}{Separate responses from saved worst-GM draw 812018 at 2 pF. Left is the unity follower with a 100 $\Omega$ input source. Right is the separate external feedback stress, with $\beta\simeq3.984$. The same 10 mV input step produces completed output steps of 10.00 mV and 2.51 mV, respectively. Both panels use the same normalized axis, with initial output at 0 percent and final output at 100 percent.}{fig:follower}
+
+\subsection{Rejected alternatives and residual qualification}
+
+The designer froze further changes after evaluating independent
+resistance sweeps, joint capacitance/resistance exploration and
+statistical validation. The 1000\,fF/100\,k$\Omega$ candidate
+still had two failures on independent draws. A bounded
+1100\,fF/95\,k$\Omega$ trial reached a 10.087\,dB sampled
+minimum, but nominal UGF fell to about 632\,kHz, estimated
+passive-area reservation rose from 791 to 933\,\si{\micro\metre\squared}
+and slew degraded. The accepted 885\,fF/115\,k$\Omega$ design
+balances bandwidth, deterministic stability, passive area and
+functionality within the existing allocation. A system that requires
+the original bandwidth and statistical stability targets without
+waivers would require an architecture or current-allocation review.
+
+Manufacturing-density applicability, receiving-chip fill,
+post-fill requalification, complete temperature- and lifetime-dependent
+EM/IR qualification and distributed-resistance coverage remain
+integration or tool limitations. No silicon measurements are part
+of this qualification. The archived results and independent
+diagnostics permit bounded conclusions for the tested design and
+bias/feedback assumptions.
+\clearpage

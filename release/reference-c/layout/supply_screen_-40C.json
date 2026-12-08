@@ -1,0 +1,66 @@
+{
+  "metal": {
+    "M3": {
+      "length_um": 74.18,
+      "width_um": 0.3,
+      "ir_width_um": 0.04220166763791041,
+      "em_width_um": null,
+      "sheet_hot_ohm_per_square": 0.03555681083,
+      "peak_drop_V": 5.275208454738801e-05
+    },
+    "M4": {
+      "length_um": 82.43,
+      "width_um": 0.3,
+      "ir_width_um": 0.04689516666747041,
+      "em_width_um": null,
+      "sheet_hot_ohm_per_square": 0.03555681083,
+      "peak_drop_V": 5.861895833433801e-05
+    }
+  },
+  "via": {
+    "VIA2": {
+      "cuts": 2,
+      "cuts_for_ir": 1,
+      "peak_drop_V": 8.021905650000001e-06,
+      "modeled_cut_resistance_ohm": 2.67396855,
+      "current_limit_A_per_cut": null
+    },
+    "VIA3": {
+      "cuts": 2,
+      "cuts_for_ir": 1,
+      "peak_drop_V": 8.021905650000001e-06,
+      "modeled_cut_resistance_ohm": 2.67396855,
+      "current_limit_A_per_cut": null
+    }
+  },
+  "inputs": {
+    "dc_or_average_A": 4e-06,
+    "peak_budget_A": 6e-06,
+    "rms_A": null,
+    "screen_temperature_C": -40,
+    "model_nominal_temperature_C": 30,
+    "lifetime_years": null,
+    "metal_drop_budget_V": 0.00075,
+    "transition_drop_budget_V": 0.00025,
+    "series_transitions": 2,
+    "metal_series_segments": 2,
+    "nominal_branch_A": {
+      "PTAIL_VDD": 4e-06,
+      "PDIFF_VCM": 5e-07
+    },
+    "redundant_cuts": 2,
+    "minimum_width_by_layer_um": {
+      "M3": 0.3,
+      "M4": 0.3
+    },
+    "integration_minimum_by_layer_um": {},
+    "em_current_limits_A_per_um": {},
+    "via_limits_A_per_cut": {}
+  },
+  "missing_reliability_data": [
+    "rms_A",
+    "lifetime_years",
+    "em_current_limits_A_per_um",
+    "via_limits_A_per_cut"
+  ]
+}

@@ -1,0 +1,44 @@
+\begin{table}[htbp]\centering\small
+\caption{Largest aggregate explicit couplings between distinct logical nets in Reference C. Values exclude substrate shunts.}
+\label{tab:aggregate-coupling}
+\begin{tabular}{llrr}\toprule
+Net A & Net B & Capacitance (fF) & Elements\\\midrule
+\texttt{net1} & \texttt{out\_s1} & 38.840 & 1\\
+VCM & \texttt{vdiode\_n} & 32.495 & 1\\
+VCM & \texttt{out\_s1} & 21.710 & 1\\
+VCM & \texttt{Vin\_N} & 17.871 & 1\\
+VCM & \texttt{Vin\_P} & 16.720 & 1\\
+\texttt{Vin\_N} & \texttt{Vin\_P} & 13.313 & 1\\
+\texttt{Vin\_P} & \texttt{out\_s1} & 11.033 & 1\\
+\texttt{out\_s1} & \texttt{vdiode\_n} & 9.080 & 1\\
+\texttt{Vin\_N} & \texttt{vdiode\_n} & 8.917 & 1\\
+VDD & Bias & 8.045 & 1\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Reference C sensitive-node loading. Incident total is the sum of substrate and every coupling touching the node. Shared couplings appear at both endpoints, so do not sum this table as a chip capacitance. Intrinsic transistor capacitances and intentional CMILLER are excluded.}
+\label{tab:sensitive-loading}
+\begin{tabular}{lrrr}\toprule
+Net & Substrate (fF) & Explicit coupling (fF) & Incident (fF)\\\midrule
+VCM & 138.327 & 93.645 & 231.973\\
+VDD & 85.582 & 16.193 & 101.775\\
+\texttt{out\_s1} & 8.427 & 91.010 & 99.437\\
+\texttt{vdiode\_n} & 10.963 & 57.934 & 68.897\\
+\texttt{net1} & 11.595 & 40.203 & 51.798\\
+\texttt{Vin\_P} & 1.168 & 48.387 & 49.555\\
+\texttt{Vin\_N} & 1.238 & 47.857 & 49.095\\
+Vout & 8.455 & 11.292 & 19.746\\
+Bias & 3.287 & 12.156 & 15.443\\
+\bottomrule\end{tabular}
+\end{table}
+
+The high-resistance GND-family branches represent local resistive
+paths in the extracted substrate or body network. They can support
+local substrate-potential differences and couple to device junctions.
+The 1.19\,M$\Omega$ branch does not carry the full OTA ground-return
+current. Its value describes two local extraction nodes under the
+tool's network approximation. Supply IR drop and terminal resistance
+require the connected paths, reference terminals and current distribution.
+The branch values give no direct substrate-noise immunity or
+latch-up qualification.

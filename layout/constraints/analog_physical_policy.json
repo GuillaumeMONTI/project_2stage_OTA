@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "device_local_layer": "LI",
+  "general_layers": ["M1", "M2"],
+  "supply_layers": {"M3": "horizontal", "M4": "vertical"},
+  "integration_layers": ["M5"],
+  "exception_purposes": ["device_metallization", "capacitor_terminal", "supply_transition", "shield", "integration", "physical_requirement"],
+  "floorplan": {"mode": "free"}
+}

@@ -1,0 +1,112 @@
+view,node_a,node_b,capacitance_fF
+baseline,gnd,ibias_500na,2.95395
+baseline,gnd,net1,10.2359
+baseline,gnd,out_s1,8.206299999999999
+baseline,gnd,vcm,138.50806000000006
+baseline,gnd,vdd,85.84710999999999
+baseline,gnd,vdiode_n,10.972499999999998
+baseline,gnd,vin_n,1.2012900000000002
+baseline,gnd,vin_p,1.16988
+baseline,gnd,vout,8.34342
+baseline,ibias_500na,out_s1,0.00607
+baseline,ibias_500na,vcm,3.13194
+baseline,ibias_500na,vdd,7.17459
+baseline,ibias_500na,vdiode_n,0.00809
+baseline,ibias_500na,vin_n,0.17946
+baseline,ibias_500na,vin_p,0.0
+baseline,ibias_500na,vout,2.41429
+baseline,net1,out_s1,32.4204
+baseline,net1,vdd,0.2665
+baseline,net1,vout,0.64039
+baseline,out_s1,vcm,25.9049
+baseline,out_s1,vdd,0.00561
+baseline,out_s1,vdiode_n,5.64196
+baseline,out_s1,vin_n,8.51165
+baseline,out_s1,vin_p,10.7533
+baseline,out_s1,vout,2.81284
+baseline,vcm,vdd,1.85369
+baseline,vcm,vdiode_n,25.3787
+baseline,vcm,vin_n,16.8687
+baseline,vcm,vin_p,16.594
+baseline,vcm,vout,0.37486
+baseline,vdd,vdiode_n,0.0
+baseline,vdd,vin_n,0.0032
+baseline,vdd,vout,5.96132
+baseline,vdiode_n,vin_n,11.4213
+baseline,vdiode_n,vin_p,8.92737
+baseline,vdiode_n,vout,0.10994
+baseline,vin_n,vin_p,13.1214
+Miller only,gnd,ibias_500na,2.95395
+Miller only,gnd,net1,11.581
+Miller only,gnd,out_s1,8.411130000000002
+Miller only,gnd,vcm,138.50724000000002
+Miller only,gnd,vdd,85.74282000000002
+Miller only,gnd,vdiode_n,10.972499999999998
+Miller only,gnd,vin_n,1.2012900000000002
+Miller only,gnd,vin_p,1.16988
+Miller only,gnd,vout,8.40253
+Miller only,ibias_500na,out_s1,0.00607
+Miller only,ibias_500na,vcm,3.13194
+Miller only,ibias_500na,vdd,7.17459
+Miller only,ibias_500na,vdiode_n,0.00809
+Miller only,ibias_500na,vin_n,0.17946
+Miller only,ibias_500na,vin_p,0.0
+Miller only,ibias_500na,vout,2.41429
+Miller only,net1,out_s1,38.8466
+Miller only,net1,vdd,0.44011
+Miller only,net1,vout,0.90464
+Miller only,out_s1,vcm,25.9049
+Miller only,out_s1,vdd,0.02294
+Miller only,out_s1,vdiode_n,5.64196
+Miller only,out_s1,vin_n,8.51165
+Miller only,out_s1,vin_p,10.7533
+Miller only,out_s1,vout,2.73511
+Miller only,vcm,vdd,1.85369
+Miller only,vcm,vdiode_n,25.3787
+Miller only,vcm,vin_n,16.8687
+Miller only,vcm,vin_p,16.594
+Miller only,vcm,vout,0.37578
+Miller only,vdd,vdiode_n,0.0
+Miller only,vdd,vin_n,0.0032
+Miller only,vdd,vout,5.91945
+Miller only,vdiode_n,vin_n,11.4213
+Miller only,vdiode_n,vin_p,8.92737
+Miller only,vdiode_n,vout,0.10994
+Miller only,vin_n,vin_p,13.1214
+Coupling-aware,gnd,ibias_500na,3.28693
+Coupling-aware,gnd,net1,11.5949
+Coupling-aware,gnd,out_s1,8.42667
+Coupling-aware,gnd,vcm,138.32704999999996
+Coupling-aware,gnd,vdd,85.58176999999995
+Coupling-aware,gnd,vdiode_n,10.96261
+Coupling-aware,gnd,vin_n,1.23761
+Coupling-aware,gnd,vin_p,1.1680000000000001
+Coupling-aware,gnd,vout,8.45454
+Coupling-aware,ibias_500na,out_s1,0.00424
+Coupling-aware,ibias_500na,vcm,2.60251
+Coupling-aware,ibias_500na,vdd,8.04455
+Coupling-aware,ibias_500na,vdiode_n,0.0095
+Coupling-aware,ibias_500na,vin_n,0.1532
+Coupling-aware,ibias_500na,vin_p,0.0
+Coupling-aware,ibias_500na,vout,1.34208
+Coupling-aware,net1,out_s1,38.8404
+Coupling-aware,net1,vdd,0.44203
+Coupling-aware,net1,vout,0.92078
+Coupling-aware,out_s1,vcm,21.7102
+Coupling-aware,out_s1,vdd,0.02351
+Coupling-aware,out_s1,vdiode_n,9.07968
+Coupling-aware,out_s1,vin_n,7.60009
+Coupling-aware,out_s1,vin_p,11.0333
+Coupling-aware,out_s1,vout,2.71857
+Coupling-aware,vcm,vdd,1.86239
+Coupling-aware,vcm,vdiode_n,32.4954
+Coupling-aware,vcm,vin_n,17.8709
+Coupling-aware,vcm,vin_p,16.7195
+Coupling-aware,vcm,vout,0.38458
+Coupling-aware,vdd,vdiode_n,0.00162
+Coupling-aware,vdd,vin_n,0.00327
+Coupling-aware,vdd,vout,5.81571
+Coupling-aware,vdiode_n,vin_n,8.91664
+Coupling-aware,vdiode_n,vin_p,7.32117
+Coupling-aware,vdiode_n,vout,0.10994
+Coupling-aware,vin_n,vin_p,13.3133

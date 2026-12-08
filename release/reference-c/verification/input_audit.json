@@ -1,0 +1,148 @@
+{
+  "Vin_P": {
+    "confirmed_route_centerline_um": {
+      "M1": 35.645,
+      "M2": 135.75
+    },
+    "exported_layer_area_um2": {
+      "M1": 13.962,
+      "M2": 39.546
+    },
+    "physical_cuts": {
+      "LICON": 24,
+      "MCON": 24,
+      "VIA1": 18,
+      "VIA2": 0,
+      "VIA3": 0,
+      "VIA4": 0
+    },
+    "extraction": {
+      "gate_nodes_and_pin_resistance_ohm": [
+        [
+          "Vin_P.t4",
+          355.956267
+        ],
+        [
+          "Vin_P.t2",
+          358.13743
+        ],
+        [
+          "Vin_P.t7",
+          369.191646
+        ],
+        [
+          "Vin_P.t5",
+          363.644633
+        ],
+        [
+          "Vin_P.t8",
+          358.873822
+        ],
+        [
+          "Vin_P.t6",
+          361.067
+        ],
+        [
+          "Vin_P.t9",
+          366.562181
+        ],
+        [
+          "Vin_P.t0",
+          353.026697
+        ],
+        [
+          "Vin_P.t11",
+          372.063442
+        ],
+        [
+          "Vin_P.t1",
+          360.715063
+        ],
+        [
+          "Vin_P.t3",
+          366.262076
+        ],
+        [
+          "Vin_P.t10",
+          363.937724
+        ]
+      ],
+      "incident_cap_fF": 49.55527,
+      "to_ground_fF": 1.168,
+      "input_mutual_fF": 13.3133
+    }
+  },
+  "Vin_N": {
+    "confirmed_route_centerline_um": {
+      "M1": 36.195,
+      "M2": 140.7
+    },
+    "exported_layer_area_um2": {
+      "M1": 14.116,
+      "M2": 40.932
+    },
+    "physical_cuts": {
+      "LICON": 24,
+      "MCON": 24,
+      "VIA1": 18,
+      "VIA2": 0,
+      "VIA3": 0,
+      "VIA4": 0
+    },
+    "extraction": {
+      "gate_nodes_and_pin_resistance_ohm": [
+        [
+          "Vin_N.t1",
+          353.074036
+        ],
+        [
+          "Vin_N.t6",
+          369.636387
+        ],
+        [
+          "Vin_N.t11",
+          364.426843
+        ],
+        [
+          "Vin_N.t4",
+          364.128925
+        ],
+        [
+          "Vin_N.t3",
+          358.581435
+        ],
+        [
+          "Vin_N.t5",
+          356.003606
+        ],
+        [
+          "Vin_N.t10",
+          372.553378
+        ],
+        [
+          "Vin_N.t8",
+          367.001458
+        ],
+        [
+          "Vin_N.t2",
+          366.706817
+        ],
+        [
+          "Vin_N.t7",
+          361.511005
+        ],
+        [
+          "Vin_N.t0",
+          361.199355
+        ],
+        [
+          "Vin_N.t9",
+          358.876174
+        ]
+      ],
+      "incident_cap_fF": 49.095009999999995,
+      "to_ground_fF": 1.23761,
+      "input_mutual_fF": 13.3133
+    }
+  }
+}

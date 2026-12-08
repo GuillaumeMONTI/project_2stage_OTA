@@ -17,7 +17,7 @@ study the fundamental two-stage behavior and compensation strategy
 before implementing the complete transistor-level circuit.
 
 Transistor sizing reuses the SKY130A device characterization obtained in
-the preceding \texttt{project\_carac\_\allowbreak sky130A} project, including
+the preceding \texttt{project\_\allowbreak carac\_\allowbreak sky130A} project, including
 $g_m/I_D$, $I_D/W$, intrinsic gain, threshold-voltage and saturation-voltage
 data.
 
@@ -30,5 +30,26 @@ The design flow used throughout the project is:
     \item study the ideal two-stage architecture and compensation,
     \item size the SKY130A transistors using the characterized device data,
     \item verify and iterate at transistor level,
-    \item characterize the final OTA over the relevant operating conditions.
+    \item characterize the historical schematic over the relevant operating conditions,
+    \item implement and verify matching-aware physical geometry,
+    \item extract parasitics and evaluate deterministic and statistical electrical behavior,
+    \item record the designer's standalone acceptance and integration limitations.
 \end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  stage/.style={draw=AccentColor,rounded corners=2pt,text width=3.45cm,
+                minimum height=1.05cm,align=center,font=\small\sffamily}]
+  \node[stage] (a) at (0,0) {Specifications and sizing};
+  \node[stage] (b) at (4.8,0) {Schematic verification and matching intent};
+  \node[stage] (c) at (9.6,0) {Geometry, floorplan and routing};
+  \node[stage] (d) at (9.6,-1.7) {DRC, LVS and independent checks};
+  \node[stage] (e) at (4.8,-1.7) {Extraction and electrical characterization};
+  \node[stage] (f) at (0,-1.7) {Application evidence and designer acceptance};
+  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d);
+  \draw[->] (d)--(e); \draw[->] (e)--(f);
+\end{tikzpicture}
+\caption{End-to-end project workflow. Designer reviews govern changes in intent, candidate selection and application acceptance.}
+\label{fig:design-workflow}
+\end{figure}

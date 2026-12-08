@@ -1,0 +1,136 @@
+{
+  "area_um2": {
+    "bbox": 6043.9761,
+    "functional_diffusion": 412.0064,
+    "dummy_diffusion": 173.8728,
+    "tap_guard_diffusion": 107.8616,
+    "passive_footprint": 511.6302,
+    "protected_keepout": 127.0052,
+    "routing_projection": 473.22184,
+    "routing_clearance": 669.49114,
+    "other_reserved": 2260.6599,
+    "potentially_recoverable": 1040.17599,
+    "narrow_clearance_or_residual": 268.05103
+  },
+  "functional_diffusion_fraction": 0.06816810542980142,
+  "potentially_recoverable_fraction": 0.17210127452357066,
+  "gross_area_um2": {
+    "routing_projection": 1285.126225,
+    "protected_keepout": 612.2732
+  },
+  "unclassified_diff_boxes_dbu": [],
+  "groups": {
+    "NLOAD": {
+      "functional_um2": 109.152,
+      "dummy_um2": 109.7928,
+      "planned_envelope_um2": 1406.1216,
+      "active_bounds_um": [
+        23.55,
+        7.21,
+        50.63,
+        19.81
+      ]
+    },
+    "PDIFF": {
+      "functional_um2": 280.608,
+      "dummy_um2": 52.4056,
+      "planned_envelope_um2": 1695.0623,
+      "active_bounds_um": [
+        8.975,
+        37.835,
+        27.555,
+        72.715
+      ]
+    },
+    "PTAIL": {
+      "functional_um2": 22.2464,
+      "dummy_um2": 11.6744,
+      "planned_envelope_um2": 749.1225,
+      "active_bounds_um": [
+        50.525,
+        63.335,
+        61.285000000000004,
+        74.515
+      ]
+    }
+  },
+  "recoverable_regions": [
+    {
+      "area_um2": 321.79529,
+      "bounds_um": [
+        43.51,
+        0.99,
+        73.19,
+        31.51
+      ]
+    },
+    {
+      "area_um2": 266.5959,
+      "bounds_um": [
+        0.99,
+        0.99,
+        25.79,
+        29.77
+      ]
+    },
+    {
+      "area_um2": 155.2746,
+      "bounds_um": [
+        40.54,
+        43.535000000000004,
+        73.19,
+        57.660000000000004
+      ]
+    },
+    {
+      "area_um2": 134.722,
+      "bounds_um": [
+        34.88,
+        40.76,
+        39.980000000000004,
+        68.69
+      ]
+    },
+    {
+      "area_um2": 88.3962,
+      "bounds_um": [
+        32.730000000000004,
+        25.37,
+        40.53,
+        40.2
+      ]
+    },
+    {
+      "area_um2": 26.092,
+      "bounds_um": [
+        34.88,
+        70.02,
+        39.28,
+        75.95
+      ]
+    },
+    {
+      "area_um2": 25.608,
+      "bounds_um": [
+        26.35,
+        25.37,
+        32.17,
+        29.77
+      ]
+    },
+    {
+      "area_um2": 21.692,
+      "bounds_um": [
+        34.88,
+        76.51,
+        39.28,
+        81.44
+      ]
+    }
+  ],
+  "screen": {
+    "metal_clearance_um": 0.14,
+    "open_area_square_um": 2.0
+  },
+  "method": "Disjoint priority buckets; routing is projected painted metal/LI. Passive footprints come from qualified primitive placement outlines."
+}
