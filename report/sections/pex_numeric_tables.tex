@@ -1,5 +1,5 @@
 \begin{table}[htbp]\centering\small
-\caption{Largest aggregate explicit couplings between distinct logical nets in Reference C. Values exclude substrate shunts.}
+\caption{Where is the coupling? Ten largest logical-net pairs in C-RC. Elements is the count of explicit capacitors summed between the two nets. Substrate shunts are separate.}
 \label{tab:aggregate-coupling}
 \begin{tabular}{llrr}\toprule
 Net A & Net B & Capacitance (fF) & Elements\\\midrule
@@ -17,7 +17,7 @@ VDD & Bias & 8.045 & 1\\
 \end{table}
 
 \begin{table}[htbp]\centering\small
-\caption{Reference C sensitive-node loading. Incident total is the sum of substrate and every coupling touching the node. Shared couplings appear at both endpoints, so do not sum this table as a chip capacitance. Intrinsic transistor capacitances and intentional CMILLER are excluded.}
+\caption{How much parasitic capacitance touches each sensitive node in C-RC? Incident total is the sum of substrate and every coupling touching the node. Shared couplings appear at both endpoints, so do not sum this table as a chip capacitance. Intrinsic transistor capacitances and intentional CMILLER are excluded.}
 \label{tab:sensitive-loading}
 \begin{tabular}{lrrr}\toprule
 Net & Substrate (fF) & Explicit coupling (fF) & Incident (fF)\\\midrule
@@ -32,13 +32,3 @@ Vout & 8.455 & 11.292 & 19.746\\
 Bias & 3.287 & 12.156 & 15.443\\
 \bottomrule\end{tabular}
 \end{table}
-
-The high-resistance GND-family branches represent local resistive
-paths in the extracted substrate or body network. They can support
-local substrate-potential differences and couple to device junctions.
-The 1.19\,M$\Omega$ branch does not carry the full OTA ground-return
-current. Its value describes two local extraction nodes under the
-tool's network approximation. Supply IR drop and terminal resistance
-require the connected paths, reference terminals and current distribution.
-The branch values give no direct substrate-noise immunity or
-latch-up qualification.

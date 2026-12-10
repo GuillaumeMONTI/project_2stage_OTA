@@ -1,34 +1,40 @@
-% !TeX root = ../report_project_2stage_OTA.tex
-
 \section{Conclusion}
 
-The SKY130A OTA progressed from a historical schematic study to
-a physically verified and electrically characterized implementation.
-The initial design established the sizing, current allocation and
-Miller architecture. Annotation-driven matching, connected dummies,
-continuous independently biased N-wells and confirmed constrained
-routing carried that intent into GDS. The final footprint is 73.77
-by 81.93\,\si{\micro\metre} and draws approximately
-4\,\si{\micro\ampere} nominally.
+\textbf{Initial problem.} This study used a low-power standalone
+two-stage OTA to explore an open-source analog design flow and
+AI assistance. The design targeted high DC gain, useful bandwidth
+and reliable operation under explicit supply, load and bias
+conditions.
 
-Fresh extraction verified that the 885\,fF and 115\,k$\Omega$
-compensation revision improved stability across the complete 405
-deterministic PVT/load cases. Statistical characterization identified
-the remaining cold, light-load gain-margin tail. The designer
-retained the original gain and PM requirements and accepted the
-fixture-dependent GM and nominal bandwidth waivers documented in
-\cref{sec:accept-final}. Neither the original approximately 1\,MHz
-nominal objective nor an unconditional 10\,dB statistical GM was
-achieved. The historical offset-optimization data and remaining
-offset spread are retained in the schematic study.
+\textbf{What was done.} First-order calculations and the ideal model
+guided $g_m/I_D$ sizing. Schematic characterization was followed by
+matching-aware placement, physical verification and extraction.
+The extracted evidence guided compensation and selected routing
+changes. Deterministic runs, statistical sampling and follower
+replays then informed the acceptance decision.
 
-The physical implementation is frozen. The separately verified
-compact trial demonstrated a 5.34\% area reduction. The designer
-retained Reference C because the saving did not justify reopening
-the full qualification campaign. Application-specific
-feedback validation, extraction coverage, statistical model scope,
-chip density and reliability limitations bound how the result can
-be reused. Future work can extend inferred matching review and
-segmentation optimization, improve extraction and characterize the
-receiving application using its actual bias, feedback and integration
-environment.
+\textbf{Result.} Revision C passed applicable DRC, LVS and
+independent checks. Its deterministic C-RC minima are 87.944\,dB
+gain, $61.678^\circ$ PM and 11.455\,dB GM. Nominal UGF is 803
+and 764\,kHz at 2 and 4\,pF. The original 1\,MHz nominal,
+10\,dB statistical GM and about 3\,mV offset-spread objectives
+were unmet. The designer accepted about 750\,kHz nominal UGF
+and a fixture-dependent 8\,dB archived GM allowance.
+The gain and PM requirements remain in force.
+
+\textbf{What could improve.} A tighter verified trial saved 5.34\%
+area. The designer judged that insufficient to reopen complete
+qualification. A receiving circuit with stricter bandwidth,
+PSRR or stability could require different current allocation,
+architecture and bias. The extraction leaves two unresolved
+distributed-resistance paths, statistical interconnect is fixed,
+and chip fill, reliability and real system bias and feedback
+remain integration tasks. No silicon measurements were made.
+
+\textbf{What the designer learned.} The work connected
+transconductance-efficiency sizing and small-signal models to
+physical matching, routing and statistical measurements.
+AI assistance helped translate constraints to scripts and
+organize exploration and verification. The results still required
+engineering judgment about model validity, measurements and
+which trade-offs the intended application could accept.

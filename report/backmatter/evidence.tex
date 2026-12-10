@@ -1,10 +1,14 @@
 \appendix
 \section{Evidence and reproducibility}
 \label{sec:evidence}
+\enlargethispage{2\baselineskip}
 
 The release bundle and SHA-256 manifest are under
 \texttt{release/reference-c/}. The release guide lists the tested
-review and reproduction steps.
+review steps. Follow-up data are in \path{release/targeted-review/}.
+The netlist impact audit there identifies the superseded B nominal
+comparisons and records the archived inputs checked for final
+qualification.
 
 \begin{table}[htbp]\centering\small
 \caption{Public Reference C release evidence, relative to the repository root.}
@@ -35,3 +39,17 @@ nominal benches and analyzing saved numerical results. Local
 PDK qualification inputs and experimental routes. Those files are
 needed to regenerate all figures and replay every experiment.
 The release does not include third-party PDK models or decks.
+
+\paragraph{Archive identifiers.}
+The previous physically verified Revision B layout is
+\path{route-16s5hakz}. The accepted C geometry is
+\path{compensation-C-local1/route-spacing-repair}. The separately
+verified compact trial is \path{adaptive-C-trial/route-strip-repair}.
+The marked Revision A Bode comparison uses the four archived
+\path{work/transistor/ac_CL4pF_CM736p44fF_RZ*.dat} traces. The
+plotting source is \path{report/plot_revision_a_ac.py}.
+
+The current report is available as the
+\href{https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf}{interactive Pages PDF}.
+Revision 0.6 remains available in the
+\href{https://github.com/GuillaumeMONTI/project_2stage_OTA/releases/tag/v0.6.0}{versioned release}.

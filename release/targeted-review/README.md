@@ -1,0 +1,13 @@
+# Documentation review follow-up evidence
+
+This is diagnostic simulation evidence. Reference C remains the accepted standalone physical implementation. The accepted compensation, extracted decks and active devices are frozen.
+
+- [PSRR sample points](psrr_points.csv) contain absolute rejection, same-fixture differences, the complex supply-to-output response, selected node phasors and direct capacitor currents for 1 kHz, 100 kHz, 1 MHz and 10 MHz. TT means 1.8 V and 27 °C. sf is the installed SNFP model section at 1.98 V and −40 °C. Zero scale gives electrical removal. The 2× first-stage path is an artificial stress. Current phasors use extracted terminal order. The first-stage voltage denotes the direct capacitor's extracted endpoint in RC.
+- [Coupling inventory](coupling_inventory.json) records deck hashes, original SPICE element lines and endpoint anchors. The bias-to-ground term is the inventory's substrate shunt. Coordinates do not locate the full coupling polygons.
+- [Sizing](sizing.json) contains the nominal reconstruction and final Revision A follower points. Grouped model currents and small-signal parameters follow the deck multiplicities. The constant-ratio control is a new comparison rather than an archived design iteration.
+- [Input-device profile](revision-a-inversion-profile.csv) and [operating point](revision-a-inversion-bias.json) hold a single-device, fixed-drain-bias TT gate sweep and its circuit reference.
+- [Tool version](tool-version.txt) records ngspice. The PDK revision remains Ciel SKY130A 1689ac3f2dc763876eaf967227c7dfe831b031ae.
+
+The [diagnostic runner](../../scripts/review_ota_targeted.py) and [plot/table generator](../../report/build_targeted_review.py) consume archived inputs and checkpoints. Full-resolution traces, original B extraction views, archived Revision A decks, batch commands, logs and edited diagnostic copies are retained in the designer's local archive. See the [reproduction scope](../REPRODUCIBILITY.md#targeted-report-review-investigations). The compact release supports inspecting the findings and reconstructing the reported sample-point deltas without the raw simulation output.
+
+The archived nominal RC traces reproduce within 0.000001 dB over the complete ideal-bias sweep. An earlier B-schematic comparison copy under the nominal archive omitted continuation lines containing multiplicity parameters. Its saved trace differs by up to 20.93 dB over the band. The B-schematic evidence here uses the complete normalized Revision B export and is consistent with the device-only view to the reported precision. The original archive is retained.

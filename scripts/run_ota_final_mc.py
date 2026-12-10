@@ -11,6 +11,7 @@ import subprocess
 from tempfile import mkdtemp
 import time
 
+from spice_consistency import assert_consistent
 from characterize_ota_layout import CELL, PINS, ROOT, block, normalized_schematic
 from pvt_config import TEMPERATURES_C, SUPPLIES_V
 from requalify_ota_compensation import failed, write
@@ -79,7 +80,9 @@ def deck(view, temp, supply, seed, mode, samples=60, probe=False, all_models=Fal
             lines.append("alter Cload 4p")
         lines.extend([f"ac dec {samples} 1 100Meg", "let aol=v(Vout)/(v(Vin_P)-v(Vin_N))",
                       f"wrdata ac_{load}.dat db(aol) (180/pi)*cph(aol)"])
-    return "\n".join([*lines,"quit",".endc",".end",""])
+    text = "\n".join([*lines,"quit",".endc",".end",""])
+    assert_consistent((ROOT / SOURCES[view]).read_text(), text, CELL)
+    return text
 
 
 def result(directory, view, t, v, seed, mode, samples):

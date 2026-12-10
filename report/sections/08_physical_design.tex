@@ -18,6 +18,7 @@ geometry and netlist checks, simulation checkpoints and convergence
 histories. Human review determined which candidate to retain.
 
 \subsection{Matching intent and topology recognition}
+\engquestion{How are the designer’s matching constraints carried into layout?}
 
 Qualified Xschem annotation rectangles carry unique IDs synchronized
 with explicit membership, priority and ratios. A separate annotated
@@ -32,6 +33,7 @@ Generalized inference, automated segmentation and unrestricted
 circuit synthesis remain future development.
 
 \subsection{Physical design-space exploration}
+\engquestion{Which floorplans meet the matching, access and routing constraints?}
 
 The exploratory sweep used maximum heights of 25, 30, 35, 40 and
 50\,\si{\micro\metre}. The designer removed a provisional
@@ -45,7 +47,7 @@ One preferred 4-by-6 R0 placement measured
 raised the subsequent estimate to 115.58 by 50.42\,\si{\micro\metre}.
 Co-optimization of passive shape and local placement gave a reviewed
 74.18 by 82.43\,\si{\micro\metre} proposal. These estimates had
-different physical reservations. The verified compact implementation
+different physical reservations. The accepted Reference C implementation
 measures 73.77 by 81.93\,\si{\micro\metre}, or
 6043.98\,\si{\micro\metre\squared}.
 
@@ -61,6 +63,7 @@ measures 73.77 by 81.93\,\si{\micro\metre}, or
 \clearpage
 
 \subsection{Matching matrices, dummies and bulk domains}
+\engquestion{How can systematic gradients and edge effects be reduced?}
 
 The 4-by-6 PDIFF core contains 12 active units per half in a
 common-centroid, interdigitated arrangement. The designer preserved a
@@ -91,6 +94,7 @@ effects beyond the available model remain application-dependent.
 \finalfigure{editorial-matching.pdf}{Reference C matching-site patterns. The labeled cells show relative site order. They do not represent physical device dimensions.}{fig:matching-final}
 
 \subsection{Layer allocation, supplies and capacitor protection}
+\engquestion{How can supply access and plate protection coexist with signal routing?}
 
 Local interconnect serves device access. M1 and M2 carry internal
 signals, M3 carries horizontal power rails, and M4 carries vertical
@@ -132,6 +136,7 @@ does not establish EM or lifetime qualification.
 \end{figure}
 
 \subsection{Electrical and physical co-optimization}
+\engquestion{Can passive geometry change without moving the electrical target?}
 
 Intentional device values and terminal order stay explicit while legal
 geometry can change after approval. The installed model uses
@@ -171,6 +176,7 @@ east within the unchanged B bounding box. Fresh verification and
 extraction followed the change.
 
 \subsection{Compactness and manufacturing density}
+\engquestion{Which empty regions could improve compactness, and how does that differ from process density?}
 
 The area audit partitions overlaps by priority within the IP boundary.
 Functional and dummy diffusion occupy 412.01 and
@@ -192,18 +198,34 @@ repacking at that stage produced no qualifying improvement. The final bounded ex
 \caption{Reference C occupancy and unused-area screen. Highlighted regions are geometric candidates for investigation.}\label{fig:unused}
 \end{figure}
 
-Connected matching MOS devices survive LVS and serve an electrical
-and local physical purpose. Manufacturing fill is a separate process
-operation. The installed Magic density flow includes FOM
-33--57\%, LI through M4 35--60\%, and M5 45--76\% with
-700\,\si{\micro\metre} windows and
-70\,\si{\micro\metre} steps. A separate installed KLayout deck checks
-chip-boundary global maxima. Ordinary DRC cannot establish compliance
-with these windows \cite{skywater_sky130,openpdks_sky130_fill}.
-Receiving-chip integration sets context for global density, exclusions
-around matched devices and capacitors, symmetric fill and post-fill
-DRC, LVS, density, antenna and reliability review. Final extraction
-and electrical validation must include fill effects where supported.
-The standalone OTA contains no added manufacturing fill.
+Connected matching MOS dummies are electrical devices present in
+LVS. No manufacturing fill was added to this standalone OTA.
+Fill serves a process-density purpose. In the installed Magic
+density style, the FOM check measures \texttt{fom\_all}, the union
+of \texttt{alldiff} (active geometry including tap contributions)
+and \texttt{fomfill}. SkyWater names FOM the field oxide mask \cite{sky130_masks}. The checker reports active-side geometry coverage for its constructed union. Local interconnect (LI) connects device
+contacts to the higher-metal stack through local landing and
+contact structures. The LI check uses local conductor and LI fill.
+
+Density is covered mask area divided by the evaluation-window
+area. The installed checker groups 70\,\si{\micro\metre} tiles
+into 700 by 700\,\si{\micro\metre} windows with a
+70\,\si{\micro\metre} step. The thresholds are 33--57\% for the
+FOM union, 35--60\% for LI through M4, and 45--76\% for M5.
+Different masks have separate process requirements. A separate
+KLayout deck checks chip-boundary global maxima. The OTA cannot
+supply a full window and its ordinary DRC result does not
+establish chip-level density compliance
+\cite{skywater_sky130,openpdks_sky130_fill}.
+
+At receiving-chip integration, check applicable windows and
+exclusions before adding qualified fill. Floating fill can
+couple several nets electrostatically, while grounded fill can
+add shunt loading or intercept coupling. Either can change a
+matched pair's electrical environment. This project did not
+simulate these fill effects. Future OTA, DAC and ADC integration
+should evaluate symmetric fill near matched devices, then repeat
+applicable physical checks, PEX and electrical validation.
+
 \input{sections/adaptive_compactness}
 \clearpage

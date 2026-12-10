@@ -1,6 +1,21 @@
 \FloatBarrier
 \subsection{Adaptive Component Geometry and Floorplan Compactness}
 \label{sec:adaptive-compactness}
+\engquestion{Can the layout shrink while preserving matching and routing access?}
+
+One useful planning order is to reserve matched MOS and
+precision resistor matrices first, including their edge
+conditions, taps, guards and access. A flexible non-ratio-critical
+capacitor may then fit the remaining space by changing its legal
+aspect ratio or partitioning it in parallel. Reserve the sensitive
+routes early because plate access and wire coupling affect the
+result. This is a placement heuristic. A successive-approximation
+ADC's precision capacitor DAC or a precision resistor DAC may
+instead define the floorplan. In ratio-critical arrays, unit
+geometry, edge conditions, and symmetric routes support matching.
+Unequal routing RC can cause unequal settling and, when output
+sampling or topology converts that error into a code error,
+affect accuracy.
 
 The designer requested a bounded search in which device aspect ratios,
 segmentation and placement could vary together. Fixed rectangular
@@ -44,7 +59,7 @@ NLOAD group envelopes.
 Unequal segments are acceptable here because the circuit requires a
 total compensation capacitance and has no capacitor matching ratio.
 In the ideal parallel model, the shared plate voltage makes charge
-add, giving $C_M=C_a+C_b$. Physical equivalence also depends on the
+add, giving $C_{\mathrm{MILLER}}=C_a+C_b$ for parallel branches at the same terminal voltage. Physical equivalence also depends on the
 PDK area and perimeter terms, effective dimensions and grid. Extra
 plates add contact landings, terminal routes and keep-outs. They can
 increase substrate coupling and change plate resistance and the
@@ -77,8 +92,20 @@ pitch from 9.00 to 8.00\,\si{\micro\metre}, followed by lower-metal
 rerouting. The PDIFF template moved as a unit and preserved its
 input-route lengths, cuts and mean extracted pin-to-gate resistances.
 The resulting 70.69 by 80.93\,\si{\micro\metre} bounding box is
-5.34\% smaller than Reference C. A south-pocket unequal split
-required longer sensitive-net spans and additional terminal access.
+5.34\% smaller than the 73.77 by 81.93\,\si{\micro\metre}
+Reference C footprint. Most visible changes are the tighter
+PTAIL columns and NLOAD rows. The pair pattern and active and
+dummy device areas are unchanged.
+
+The unequal-pair plan put the small 88.35\,fF MIM segment
+in vacant space near the bottom and kept the 796.71\,fF segment
+with the main passive region. Both segments would require
+connections to \texttt{out\_s1} and \texttt{net1}. The extra
+contacts and access extended the planned sensitive-net spans.
+The projected area was 5914.26\,\si{\micro\metre\squared},
+above the routed single-MIM trial. The primitive checks showed
+additional substrate loading. No routed split-capacitor coupling
+measurement exists.
 
 \finalfigure{adaptive-exported-layouts.pdf}{Complete and DIFF-only views rendered from the two exported GDS files. All four panels share a physical scale and use their respective lower-left bounding corners as the origin.}{fig:adaptive-gds}
 
@@ -103,9 +130,12 @@ Electrical qualification & Full archived campaigns & Four preliminary cases\\
 The unused-area screen fell from 1040.18 to
 888.40\,\si{\micro\metre\squared}. It flags geometric candidates
 subject to clearance, power, signal-access and matching constraints.
-The residual gaps and inefficient group reservations show that
-optimal compactness and manual-layout-equivalent quality have not
-been achieved. No guaranteed recovery follows from the screen.
+The residual gaps and reservations leave opportunities for
+tighter qualified matrices, diffusion sharing where electrically
+and geometrically legal, and more coordinated placement and routing.
+Those changes could save area but would require matching, access
+and electrical rechecks. The screen does not determine the
+minimum attainable area.
 The designer judged the 5.34\% saving insufficient to reopen
 deterministic, statistical and functional qualification. Reference C
 remains the accepted standalone implementation under its documented

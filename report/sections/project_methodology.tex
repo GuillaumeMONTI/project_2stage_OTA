@@ -25,31 +25,22 @@
 \label{fig:full-workflow}
 \end{figure}
 
-\begin{table}[htbp]\centering\small
-\caption{Objectives, evidence and designer decisions from specification through physical verification.}
-\label{tab:workflow-design}
-\begin{tabularx}{\linewidth}{l *{3}{>{\raggedright\arraybackslash}X}}
-\toprule Phase and objective & Input & Output & Designer decision\\\midrule
-Specify application & Supply, load, bias and use case & Gain, stability, bandwidth and current priorities & Set hard requirements and objectives\\
-Size and model the topology & Specifications and characterized devices & First-order $g_m$, bias and poles, ideal model & Select two stages and current allocation\\
-Size and qualify transistors & Ideal model and SKY130A PDK & Characterized schematic A, PVT and mismatch evidence & Approve active dimensions and baseline\\
-Capture matching & Schematic and designer annotations & Checked groups, ratios and persistent intent & Confirm PDIFF, PTAIL and NLOAD groups\\
-Explore floorplans & Matching, PCells, wells, keep-outs and access & Ranked placement estimates and rejected alternatives & Select connected dummies, shared wells and feasible envelope\\
-Route and verify & Chosen placement and layer policy & GDS, both DRC decks, LVS and independent audits & Accept verified geometry or return to placement/routing\\
-\bottomrule\end{tabularx}
-\end{table}
 
-\begin{table}[htbp]\centering\small
-\caption{Objectives, evidence and designer decisions from extraction through final documentation.}
-\label{tab:workflow-qualification}
-\begin{tabularx}{\linewidth}{l *{3}{>{\raggedright\arraybackslash}X}}
-\toprule Phase and objective & Input & Output & Designer decision\\\midrule
-Extract and inventory & Verified geometry and pin map & Device, capacitance and RC views, net-resolved inventory & Review missing distributed resistances and diagnostic bounds\\
-Characterize parasitic effects & Matched fixtures and extracted views & Nominal and PVT results, PSRR and sensitive-node comparisons & Decide which degradation warrants investigation\\
-Optimize and verify changes & Ranked sensitivities and PDK realizations & Compensation sweep, revised GDS and fresh extraction & Approve exact C passives and targeted routing changes\\
-Qualify variation & Frozen C, seeds and models & Deterministic limits, statistical tails and replay evidence & Keep full envelope; assess actual failures\\
-Accept the application & Follower replay and counterexample & Conditional waiver and frozen reference & Accept 8\,dB archived minimum and revised nominal UGF objective\\
-Document the outcome & Preserved measurements, checks and decisions & Review PDF, guide and evidence archive & Review before publication\\
-\bottomrule\end{tabularx}
-\end{table}
+\begin{enumerate}\small
+\item \textbf{Specify and select the architecture.} The designer sets supply, load, gain, stability and power requirements.
+\item \textbf{Size analytically and test the ideal model.} Convert targets into stage currents, gain, poles and compensation. Return to the allocation if the ideal model fails.
+\item \textbf{Size the transistors.} Use the preceding SKY130A $g_m/I_D$ characterization. Test schematic PVT and Monte Carlo, then approve Revision A as the baseline.
+\item \textbf{Capture matching and layout intent.} The designer approves matching groups, bulk boundaries, access and layer constraints.
+\item \textbf{Floorplan, place and route.} Compare matching-aware candidates, guard rings and passive geometry. Return to placement when routing fails.
+\item \textbf{Verify physical implementation.} Run DRC, LVS and independent device and geometry checks. Repair and repeat any failed checks.
+\item \textbf{Extract and characterize.} Compare matched schematic and extracted fixtures. Use the parasitic inventory to target sensitive nets.
+\item \textbf{Co-optimize and reverify.} Screen circuit and physical alternatives, obtain the designer's approval and repeat verification and PEX on the new geometry.
+\item \textbf{Qualify deterministically and statistically.} Compare specifications and sample tails. Return a failure to design review.
+\item \textbf{Assess functional acceptance.} Replay marginal cases and bound the application waiver. The designer selects the accepted implementation and reviews the final evidence.
+\end{enumerate}
+
+AI-assisted scripts explored bounded alternatives, organized runs and
+collected evidence. The designer set the targets, chose candidate
+changes and accepted the remaining trade-offs. Detailed inputs,
+decisions and archival outputs remain in the engineering decision log.
 \FloatBarrier

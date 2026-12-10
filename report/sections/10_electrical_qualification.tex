@@ -7,15 +7,17 @@ definitions were reconciled before comparison. The table shows TT,
 stability studies are retained, including the cold, light-load misses
 exposed by expanding the original A load scope.
 
-\input{sections/measurement_fixtures}
+\subsection{Nominal response and PVT limits}
+\engquestion{What changes when the extracted capacitors and resistors are added?}
+See \cref{sec:measurement-fixtures} for the shared fixtures.
 
 \begin{table}[htbp]\centering\small
-\caption{Stepped design representations. The historical A 2\,pF nominal UGF is 1.184\,MHz. PSRR is measured at 1\,MHz.}
+\caption{Nominal 4\,pF schematic and extraction comparison. The Revision A 2\,pF nominal UGF is 1.184\,MHz. PSRR is measured at 1\,MHz.}
 \begin{tabular}{lrrrrr}\toprule
 Representation & Gain (dB) & UGF (kHz) & PM ($^\circ$) & GM (dB) & PSRR (dB)\\\midrule
 A-schematic & 89.73 & 1068 & 74.98 & 17.92 & 59.02\\
 B-schematic & 89.73 & 1067 & 74.97 & 17.93 & 59.02\\
-B-RC, route-16s5hakz & 90.13 & 999 & 73.83 & 15.62 & 46.50\\
+B-RC & 90.13 & 999 & 73.83 & 15.62 & 46.50\\
 C-schematic & 89.73 & 815 & 72.14 & 22.80 & 57.25\\
 C-device & 89.73 & 815 & 72.14 & 22.80 & 57.25\\
 C-cap & 89.73 & 764 & 71.28 & 20.17 & 44.93\\
@@ -40,7 +42,7 @@ small-step test. The nominal integrated input/output noise is
 139.75/128.54\,\si{\micro\volt} RMS at 4\,pF. These metrics
 apply to the archived source settings, output step and noise band.
 
-The nominal device-only comparison preserves a 0.60013\,V output,
+In the nominal device-only view the voltages are 0.60013\,V output,
 0.76543\,V bias node, 0.62697\,V first-stage output, 0.59871\,V
 mirror node and 1.40214\,V input-pair well/source node. The
 unmodified C-RC nominal output is 0.60007\,V. Values refer to
@@ -76,63 +78,119 @@ study also had 12, with minimum 8.7665\,dB.
 \finalfigure{editorial-envelopes.pdf}{Minimum and maximum GM and PM over all 45 PVT conditions at every archived load. Dashed horizontal guides show the original thresholds.}{fig:pvt-c}
 
 \subsection{Sensitive nodes and PSRR paths}
+\label{sec:psrr-paths}
+\engquestion{What degrades the PSRR of the OTA after layout?}
 
-Controlled changes to separate simulation decks established that
-\texttt{out\_s1} parasitic loading was a major contributor to the
-earlier gain-margin loss. The inventory includes substrate,
-\texttt{net1}, VCM, output, input and other couplings. Intrinsic
-device capacitances remain in the PDK operating-point model.
-Differential input mutual coupling was tested with finite driving
-impedance. The diagnostic removals change one electrical coefficient
-at a time. A physical reroute changes several coefficients jointly.
+Supply ripple can inject current directly into the first-stage
+high-impedance node \texttt{out\_s1} or into Vout. This was the
+first hypothesis tested in the targeted follow-up. For a lumped
+capacitor, the injection phasor is
+$i_{a\to b}=j2\pi f C(v_a-v_b)$, from $q=C(v_a-v_b)$
+\cite{openstax2016physics2}. The change seen at Vout also depends
+on node impedance, relative phase and closed-loop transfer.
 
-PSRR at 1\,MHz and 4\,pF fell from 59.02\,dB in B-schematic
-to 46.50\,dB in B-RC. C-schematic gives 57.25\,dB, the first
-compensation-only physical iteration 43.97\,dB, and the final
-coupling-aware C-RC 44.89\,dB. Within C, the device-to-capacitance
-change dominates the capacitance-to-RC change. At this frequency
-the 5.816\,fF VDD--Vout path is important despite its size relative
-to the largest matrix couplings. Halving it improves simulated
-PSRR by 0.550\,dB for ideal bias and 0.601\,dB with tracking
-1\,M$\Omega$ bias. Halving the combined bias--GND, bias--VCM
-and bias--Vout paths (3.287, 2.603 and 1.342\,fF) improves PSRR
-by 3.374\,dB with ideal bias and 3.231\,dB with tracking
-1\,M$\Omega$ bias, and changes it by $-0.022$\,dB with fixed
-1\,M$\Omega$ bias. Supply/ground resistance perturbations support
-prioritizing coupling control over supply widening for this effect.
-Shorter bias routes, overlap reduction and adequate separation are
-conditional remedies. A grounded shield changes the demonstrated
-bias-to-ground path and requires system-specific evaluation.
+\paragraph{Direct paths.}
+The inventory maps C9 to VDD--\texttt{out\_s1} and C23 to
+VDD--Vout in the two unmodified RC decks. B-RC contains
+0.00561 and 5.96132\,fF, and C-RC contains 0.02351 and
+5.81571\,fF, respectively. Each pair has one explicit coupling
+element. The \texttt{out\_s1} subnodes are \texttt{out\_s1.t15}
+in B and \texttt{out\_s1.t14} in C. The endpoint anchors locate
+regions and do not identify the exact shapes producing the lumped
+coupling. Substrate shunts and intentional CMILLER are separate.
 
-\finalfigure{psrr-comparison.png}{Nominal PSRR comparisons across baseline and compensation-revised representations.}{fig:psrr-comparison}
-\input{sections/editorial_psrr_table}
+The follower fixture (\cref{fig:bench-basic}) has zero signal
+AC, the ideal 500\,nA sink, and the original 1\,Hz--100\,MHz
+supply sweep. The reported rejection is
+$-20\log_{10}|v_{\mathrm{out}}/v_{\mathrm{DD}}|$, with the
+actual AC voltage at the applied supply terminal as denominator.
+The new nominal RC runs reproduce the archived RC curves
+(\cref{fig:targeted-psrr}). The older B schematic comparison
+copy dropped continuation lines, reducing the functional MOS count
+from 36 to 8. The corrected B runs use the full export at both
+loads. This supersedes the older nominal comparison, including its
+PSRR traces. The audit in \cref{sec:evidence} traces the affected
+copies and the independent inputs used for final qualification.
+Device-only results match the corrected schematics to the shown
+precision. At 1\,MHz and 4\,pF the
+C-schematic, C-cap and C-RC give 57.25, 44.93 and 44.89\,dB.
+Thus added capacitance accounts for the largest change in this
+comparison. The schematic already has intrinsic supply paths.
+The C-cap versus RC difference tests the effect of added
+distributed resistance on the coupled closed-loop response.
+
+\input{generated/targeted_psrr_baseline}
+
+In diagnostic copies of each RC deck we halved and removed each
+direct path separately, then changed both together. At 1\,MHz and
+4\,pF with ideal bias, removing VDD--\texttt{out\_s1} changes
+B by $+0.00268$\,dB and C by $+0.00122$\,dB. At 100\,kHz the
+C change is $+0.188$\,dB, and artificially doubling the coupling
+changes C by $-0.195$\,dB. At 1\,MHz, $i_C=j\omega C(v_a-v_b)$ gives first-order estimates
+of 0.147 and 36.68\,nA for the two paths from the simulated
+endpoint phasors (roughly 1\,V AC across each capacitor).
+The larger output term has more leverage at this frequency.
+Removing both paths gives $+1.131$\,dB in C. These tests retain
+the intrinsic devices, intentional compensation and all other
+parasitics. They measure electrical sensitivity and do not predict
+the outcome of a wiring change.
+
+\paragraph{Indirect bias paths.}
+The matched fixture variants use an ideal sink alone or a
+1\,M$\Omega$ shunt to a fixed or supply-tracking reference
+(\cref{fig:bench-extended}). The shunt reference is set to the
+solved DC bias. Halving C's bias-to-substrate, bias--VCM
+and bias--Vout terms (3.287, 2.603 and 1.342\,fF) together
+improves 1\,MHz rejection by 3.374\,dB with ideal bias
+and 3.231\,dB with tracking bias. With fixed 1\,M$\Omega$
+bias, the change is $-0.022$\,dB from a lower absolute
+baseline of 22.25\,dB. The corresponding ideal-bias gain
+for the grouped change in B is 3.312\,dB. Changing how the
+external reference moves with VDD changes the AC boundary
+condition at the mirror. Independent changes in dB need not
+add. The grouped perturbations were measured directly.
+
+\input{generated/targeted_psrr_diagnostics}
+\finalfigure{targeted-psrr.pdf}{Nominal 4\,pF PSRR. Upper left compares archived and reproduced ideal-bias baselines. The remaining panels show the measured changes with C-RC in the three bias fixtures.}{fig:targeted-psrr}
+
+A cold spot check at SNFP, $-40^\circ$C, 1.98\,V and
+2 and 4\,pF tests whether the result carries to a previously
+limiting stability condition. At 2\,pF and 1\,MHz with ideal bias,
+removing C's VDD--\texttt{out\_s1} gives $+0.0102$\,dB, while
+removing both direct paths gives $+1.139$\,dB. Halving the
+three bias paths gives $+3.118$\,dB with ideal bias and
+$+2.983$\,dB with the tracking fixture. The fixed-reference
+change is $-0.031$\,dB. These are condition-specific checks
+rather than a PSRR corner sweep.
+
+For this standalone implementation, retain the layout.
+For a receiving system with stricter rejection, first assess its
+bias-reference tracking and impedance. With an ideal or tracking
+reference, reducing bias-route coupling is the stronger measured
+candidate, followed by targeted reduction of VDD--Vout overlap.
+A grounded shield can add bias-to-substrate loading. With a fixed
+reference, the same grouped edits provide little recovery, so first
+review the circuit and bias source. The direct VDD--\texttt{out\_s1}
+term alone does not justify a route change. A different first-stage
+architecture could change conducted coupling and loop response at
+the cost of headroom, noise, power and requalification
+(\cref{sec:accept-final}).
 
 \subsection{Compensation model and design-space exploration}
 
-Use a linear two-node model with first- and second-stage
-transconductances $g_{m1},g_{m2}$, equivalent output conductances
-$G_1,G_2$, shunt capacitances $C_1,C_2$ and bridging impedance
-$R_C+1/(sC_C)$. Assume an inverting second stage, constant
-small-signal parameters about the operating point and neglect
-additional mirror and bias poles. From Allen and Razavi the
-approximate UGF is $g_{m1}/(2\pi C_C)$ under dominant-pole
-separation. The compensating zero follows from equality of feedforward
-admittance and second-stage transconductance at zero output.
-\begin{equation}
-  \frac{s_z C_C}{1+s_z R_C C_C}=g_{m2}
-  \qquad\Longrightarrow\qquad
-  s_z=\frac{1}{C_C(1/g_{m2}-R_C)}.
-  \label{eq:final-miller-zero}
-\end{equation}
-The zero starts in the right half plane,
-moves through infinity at $R_C=1/g_{m2}$ and returns in the left
-half plane. Allen's separated-pole approximation gives an added
-pole near $-1/(R_CC_1)$ when the corresponding high-frequency
-terms dominate \cite[lecture 23, p.~23-20]{allen2016twostage}
-\cite[ch.~10]{razavi_design_2017}. The approximation omits
-frequency-dependent coupling and extra device poles. Large $R_C$
-can improve one phase region while the added pole limits gain
-margin at a different crossing.
+\engquestion{How can stability be recovered after extraction without giving up unnecessary bandwidth?}
+
+The Revision B RC results show that added capacitance at
+\texttt{out\_s1} can degrade gain margin. Varying
+$C_{\mathrm{MILLER}}$ changes the crossover and dominant pole.
+Varying $R_{\mathrm{MILLER}}$ adjusts the feedforward zero and
+the resistor-associated pole (\cref{eq:final-miller-zero}).
+At fixed capacitance, a larger resistance can bring useful
+phase lead into a heavy-load crossover region. It can also
+lower the additional pole and change a higher-frequency
+phase crossing that controls GM. The two-node approximation
+helps explain the competing trends without uniquely
+identifying the fast poles of the extracted circuit.
 
 The following operating-point model reductions are for the B-RC
 comparison baseline. The first-stage shunt estimate is 131.7--141.6\,fF
@@ -158,7 +216,7 @@ for this tabulation, a load-dominated separated-pole reduction. The underlying e
 frequency-response fits are retained separately. Cold, light-load conditions move the magnitude and phase
 crossings into a region sensitive to the compensation zero and
 several physical poles. One-dimensional resistance sweeps at both
-736 and 885\,fF established that increasing $R_C$ is not uniformly
+736 and 885\,fF established that increasing $R_{\mathrm{MILLER}}$ is not uniformly
 beneficial. At 885\,fF, moving from 115 to 180\,k$\Omega$ increased
 hot limiting PM from about 61.68 to 70.78\,degrees and nominal
 4\,pF UGF from about 764 to 894\,kHz, while reducing cold GM from
@@ -179,4 +237,15 @@ geometry accounts for new coupling and passive access. The
 fixed-parasitic sweep served as a diagnostic design instrument.
 
 \input{sections/editorial_compensation_tables}
+
+The 1100\,fF/95\,k$\Omega$ alternative passed its limited
+independent screen with just 0.087\,dB sampled headroom.
+It cost bandwidth and estimated passive area. Electrical differences
+between fixed-parasitic predictions and fresh layout extraction
+are shown in \cref{tab:prediction-fresh}. The observed trade-off
+applies to this design and current allocation. More output-stage
+transconductance or less first-stage capacitance could shift it,
+but changes to bias or active sizing would also affect power,
+gain, noise and offset. The designer instead retained the
+conditionally accepted C compromise (\cref{sec:accept-final}).
 \clearpage

@@ -1,0 +1,136 @@
+{
+  "B": {
+    "inputs": {
+      "schematic": {
+        "path": "work/ota-passive-evaluation/run-rf2hom6x/revised/ota_2stage_transistor.spice",
+        "sha256": "aed77b830bcbe85a76ad7bc2375bca22e1c950d2b76e5b25501c3d5ddb2a5921"
+      },
+      "devices_only": {
+        "path": "work/layout/ota_approved_implementation/route-16s5hakz/pex-diagnostic/devices_only.spice",
+        "sha256": "a9469ba83e93ef61f2baf2e0ca3eaaba983dd480d73b6cf497b9ff8a4cf32f6f"
+      },
+      "coupling_only": {
+        "path": "work/layout/ota_approved_implementation/route-16s5hakz/pex-diagnostic/coupling_only.spice",
+        "sha256": "006ee95b6c6f5c0a131570c7acb5c9a1f54a8c6fcd192af9e6c5b59393623b04"
+      },
+      "distributed_rc": {
+        "path": "work/layout/ota_approved_implementation/route-16s5hakz/pex-diagnostic/distributed_rc.spice",
+        "sha256": "a6edcd72d28446335cc07bf14ff9d3a93973888c015359be531b5254b1003156"
+      }
+    },
+    "pairs": {
+      "s1": {
+        "net_a": "VDD",
+        "net_b": "out_s1",
+        "total_fF": 0.00561,
+        "anchors": "VDD @ (55.75,81.58) \u00b5m; out_s1.t15 @ (54.32,43.175) \u00b5m",
+        "original_lines": [
+          "C9 out_s1.t15 VDD 0.00561f"
+        ]
+      },
+      "output": {
+        "net_a": "VDD",
+        "net_b": "Vout",
+        "total_fF": 5.96132,
+        "anchors": "VDD @ (55.75,81.58) \u00b5m; Vout @ (73.67,30.88) \u00b5m",
+        "original_lines": [
+          "C23 VDD Vout 5.96132f"
+        ]
+      },
+      "bias_substrate": {
+        "net_a": "ibias_500nA",
+        "net_b": "substrate",
+        "total_fF": 2.95395,
+        "anchors": "GND @ (46.23,0.55) \u00b5m; ibias_500nA @ (0.3,68.83) \u00b5m",
+        "original_lines": [
+          "C29 ibias_500nA GND 2.95395f"
+        ]
+      },
+      "bias_well": {
+        "net_a": "ibias_500nA",
+        "net_b": "VCM",
+        "total_fF": 3.13194,
+        "anchors": "VCM.t55 @ (26.765,74.685) \u00b5m; ibias_500nA @ (0.3,68.83) \u00b5m",
+        "original_lines": [
+          "C17 VCM.t55 ibias_500nA 3.13194f"
+        ]
+      },
+      "bias_output": {
+        "net_a": "ibias_500nA",
+        "net_b": "Vout",
+        "total_fF": 2.41429,
+        "anchors": "Vout @ (73.67,30.88) \u00b5m; ibias_500nA @ (0.3,68.83) \u00b5m",
+        "original_lines": [
+          "C27 ibias_500nA Vout 2.41429f"
+        ]
+      }
+    }
+  },
+  "C": {
+    "inputs": {
+      "schematic": {
+        "path": "work/report-0.7-targeted/input/reference-c/schematic/ota_2stage_transistor.spice",
+        "sha256": "9455ab83edae0ef8a27f0aedcb7f747dfa85c675c1128a2537822f06888dda54"
+      },
+      "devices_only": {
+        "path": "work/report-0.7-targeted/input/reference-c/extraction/devices_only.spice",
+        "sha256": "7fa1de89d1c0e7f3fc197442b67122a803e9742ae0dc3c101919cb1feff28109"
+      },
+      "coupling_only": {
+        "path": "work/report-0.7-targeted/input/reference-c/extraction/coupling_only.spice",
+        "sha256": "9d32660f4c392050d4a07664cf08790ae3a2e08b08b20898daf063e9ca94edab"
+      },
+      "distributed_rc": {
+        "path": "work/report-0.7-targeted/input/reference-c/extraction/distributed_rc.spice",
+        "sha256": "6287a0ba128fc72a6d1bf04c6ce7b8f18024dce3065bcd0d99ea06aac31415f6"
+      }
+    },
+    "pairs": {
+      "s1": {
+        "net_a": "VDD",
+        "net_b": "out_s1",
+        "total_fF": 0.02351,
+        "anchors": "VDD @ (55.75,81.58) \u00b5m; out_s1.t14 @ (55.07,43.175) \u00b5m",
+        "original_lines": [
+          "C9 out_s1.t14 VDD 0.02351f"
+        ]
+      },
+      "output": {
+        "net_a": "VDD",
+        "net_b": "Vout",
+        "total_fF": 5.81571,
+        "anchors": "VDD @ (55.75,81.58) \u00b5m; Vout @ (73.67,30.88) \u00b5m",
+        "original_lines": [
+          "C23 VDD Vout 5.81571f"
+        ]
+      },
+      "bias_substrate": {
+        "net_a": "ibias_500nA",
+        "net_b": "substrate",
+        "total_fF": 3.28693,
+        "anchors": "GND @ (46.23,0.55) \u00b5m; ibias_500nA @ (0.3,68.83) \u00b5m",
+        "original_lines": [
+          "C29 ibias_500nA GND 3.28693f"
+        ]
+      },
+      "bias_well": {
+        "net_a": "ibias_500nA",
+        "net_b": "VCM",
+        "total_fF": 2.60251,
+        "anchors": "VCM.t55 @ (26.765,74.685) \u00b5m; ibias_500nA @ (0.3,68.83) \u00b5m",
+        "original_lines": [
+          "C17 VCM.t55 ibias_500nA 2.60251f"
+        ]
+      },
+      "bias_output": {
+        "net_a": "ibias_500nA",
+        "net_b": "Vout",
+        "total_fF": 1.34208,
+        "anchors": "Vout @ (73.67,30.88) \u00b5m; ibias_500nA @ (0.3,68.83) \u00b5m",
+        "original_lines": [
+          "C27 ibias_500nA Vout 1.34208f"
+        ]
+      }
+    }
+  }
+}

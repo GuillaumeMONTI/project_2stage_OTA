@@ -41,7 +41,7 @@
     "sha256": "d8ae41a2c0ecfc7d1bd616a6c14b41183ea242cc172cf24d41a8d6d6f2e04eef"
   },
   "report/figures/final/editorial-historical-offset.pdf": {
-    "sha256": "22fbc7b5906dbda0c72b0b9f8d9a0dad7cffe91815fe807738305d2cb3eabd55",
+    "sha256": "945adcd6d2bdb2c381e692cba53fdcd5eab75552171df0563c139aea6589f325",
     "archived_sources": [
       {
         "path": "work/montecarlo/iterations/final_CC736_RZ180/mc_results.csv",
@@ -102,5 +102,13 @@
   "report/figures/final/unused-area.png": {
     "sha256": "cf948f38817bcc93505559f9c628f23bcb084bfe04f7a0dc84fc09c8a38e51ab",
     "archived_source": "work/layout/ota_approved_implementation/compensation-C-local1/route-spacing-repair/compactness/unused-area.png"
+  },
+  "report/figures/final/targeted-psrr.pdf": {
+    "sha256": "f3ad0ebef6d6d394dac34b11d80a778fc6a2084b67def8e818b2198415f6af4e",
+    "generator": "report/build_targeted_review.py"
+  },
+  "report/figures/transistor/ac/transistor_ac_compensation_markers.pdf": {
+    "sha256": "29606af82758f08d66fd321db33e688fd7c44995e90693b807c558aeb5ff4db0",
+    "generator": "report/plot_revision_a_ac.py"
   }
 }

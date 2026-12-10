@@ -8,6 +8,8 @@ import re
 import shlex
 import subprocess
 
+from spice_consistency import assert_consistent, subcircuit
+
 ROOT = Path(__file__).resolve().parents[1]
 ROUTE = ROOT / "work/layout/ota_approved_implementation/route-16s5hakz"
 PEX = ROUTE / "pex-diagnostic"
@@ -16,7 +18,7 @@ PLAN = ROUTE.parent / "placement-3do6t1iz"
 PINS = "VDD ibias_500nA Vout Vin_P Vin_N GND"
 CELL = "ota_2stage_transistor"
 LIBRARY = "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice"
-RUN = ROOT / os.environ.get("OTA_NOMINAL_RUN", "work/post-layout/nominal-16s5hakz")
+RUN = ROOT / os.environ.get("OTA_NOMINAL_RUN", "work/post-layout/nominal-current")
 MONITOR = ROOT / "layout/scripts/workflow_progress.py"
 NETS = ("out_s1", "vdiode_n", "Vin_P", "Vin_N", "VCM", "ibias_500nA", "Vout", "net1", "VDD", "GND")
 
@@ -35,18 +37,13 @@ def block(path):
 
 def normalized_schematic(path):
     text = read(path)
-    header = re.search(rf"(?im)^(?:\*\*)?\.subckt {CELL} ([^\n]+)", text)
-    if not header or header[1].lower().split() != PINS.lower().split():
+    pins, rows = subcircuit(text, CELL)
+    if [pin.lower() for pin in pins] != PINS.lower().split():
         raise ValueError(f"Pin order mismatch in {path}")
-    rows = []
-    core = re.split(r"(?im)^(?:\*\*)?\.ends\b",text[header.end():],maxsplit=1)[0]
-    for line in core.splitlines():
-        if line.startswith(("X","x")):
-            rows.append(line)
-        elif line.startswith("+") and rows:
-            rows[-1] += " " + line[1:].strip()
-    if len(rows) != 10:
-        raise ValueError(f"Unexpected schematic device count in {path}")
+    if len(rows) != 10 or any(not row.lower().startswith("x") for row in rows):
+        raise ValueError(f"Unexpected schematic content in {path}")
+    normalized = f".subckt {CELL} {PINS}\n" + "\n".join(rows) + f"\n.ends {CELL}\n"
+    assert_consistent(text, normalized, CELL)
     return rows
 
 
@@ -223,7 +220,11 @@ def setup(destination):
             network.get(name,"") + f"\n.subckt {CELL} {PINS}\n" + "\n".join(lines)+f"\n.ends {CELL}\n")
     hashes = {name:{"source":str(path.relative_to(ROOT)), "sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
               for name,path in sources.items()}
-    (destination/"source_manifest.json").write_text(json.dumps({"sources":hashes,"pins":PINS,
+    for name in ("A", "B"):
+        assert_consistent(read(sources[name]), read(destination / f"{name}.spice"), CELL)
+    deck_hashes = {name: hashlib.sha256((destination / f"{name}.spice").read_bytes()).hexdigest()
+                   for name in rows}
+    (destination/"source_manifest.json").write_text(json.dumps({"sources":hashes,"deck_sha256":deck_hashes,"pins":PINS,
         "operating_conditions":{"model":LIBRARY,"corner":"tt","temperature_C":27,"VDD_V":1.8,"bias_A":5e-7},
         "diagnostic_Vout_instance_map":mapping,
         "diagnostic_capacitance_handling":"Original E parasitic caps stay on existing node names; no spatial redistribution."},indent=2)+"\n")
@@ -351,7 +352,9 @@ Bdrive Vin_P 0 v=v(src)+v(bigsel)*v(large)+v(smallsel)*v(small)
 
 
 def describe_batch():
-    RUN.mkdir(parents=True,exist_ok=True)
+    RUN.mkdir(parents=True, exist_ok=True)
+    if any(RUN.iterdir()):
+        raise ValueError(f"Prepare requires an empty run directory: {RUN}")
     setup(RUN)
     tasks = []
     for load in (2,4):
@@ -366,7 +369,22 @@ def describe_batch():
     (RUN/"tasks.json").write_text(json.dumps(tasks,indent=2)+"\n")
 
 
+def verify_prepared_deck(variant):
+    manifest = json.loads(read(RUN / "source_manifest.json"))
+    expected = manifest.get("deck_sha256", {}).get(variant)
+    actual = hashlib.sha256((RUN / f"{variant}.spice").read_bytes()).hexdigest()
+    if expected != actual:
+        raise ValueError(f"Unverified {variant} deck. Prepare a new run directory before simulation.")
+    for name in ("A", "B"):
+        source = manifest["sources"][name]
+        original = ROOT / source["source"]
+        if hashlib.sha256(original.read_bytes()).hexdigest() != source["sha256"]:
+            raise ValueError(f"Approved input changed: {original}")
+        assert_consistent(read(original), read(RUN / f"{name}.spice"), CELL)
+
+
 def simulate(variant, load, scratch=False, recover=False):
+    verify_prepared_deck(variant)
     case = RUN/("smoke-cases" if scratch else "cases")/f"{variant}_{load}p"
     case.mkdir(parents=True, exist_ok=recover)
     main = variant in ("A","B","B_dummy","C","D","E","F")
@@ -399,6 +417,7 @@ def simulate(variant, load, scratch=False, recover=False):
 
 
 def supplemental(variant, load, kind):
+    verify_prepared_deck(variant)
     case = RUN/"supplemental"/f"{variant}_{load}p"
     case.mkdir(parents=True,exist_ok=True)
     deck = case/f"{kind}.spice"

@@ -3,21 +3,29 @@
 
 \finalfigure{editorial-schematic.pdf}{Final C schematic exported from the approved Xschem revision. Matching instructions appear separately in \cref{fig:matching-final}. Rectangles retain the original group boundaries.}{fig:schematic-c}
 
-The coupling-aware layout is archived as
-\texttt{compensation-C-local1/route-spacing-repair}. It preserves
-route-16s5hakz as an independently verified comparison baseline.
-An earlier sequential routing candidate used unequal gate escapes and
-via counts. Repeated M2 spines, short M1 gate branches and relocated
-input pins reduced the resistance imbalance without adding wire as a
-balancing device. The final routes are 171.395 and
-176.895\,\si{\micro\metre} with 18 VIA1 cuts each. Mean pin-to-gate
-resistances are 362.45 and 362.81\,$\Omega$. Incident input
-capacitances are 49.555 and 49.095\,fF, and mutual coupling is
-13.313\,fF versus 13.121\,fF in B-RC. Equal common-mode input voltages
-produce no voltage across ideal mutual capacitance. Opposite
-differential excursions produce twice the single-ended amplitude
-across it. Finite source impedance converts that current to input
-voltage error and sets the practical bandwidth impact.
+\engquestion{What must be verified before trusting an extracted simulation?}
+
+Revision C was selected after targeted compensation and routing
+changes. It passed Magic and KLayout design-rule checking (DRC),
+Netgen layout versus schematic (LVS), and independent device and
+routing audits on the exported GDS layout. Revision B provides the
+preceding physically verified comparison. The unmodified distributed
+RC views are B-RC and C-RC (\cref{sec:revision-key}). C-RC is the
+default for final electrical results.
+
+\subsection{Differential input routing and loading}
+\engquestion{How closely do the two inputs see the same routing?}
+An earlier candidate used unequal gate routes and via counts. The
+final repeated M2 spines, short M1 gate branches and relocated
+input pins give 171.395 and 176.895\,\si{\micro\metre}, with 18
+M1-to-M2 via cuts on each net. Mean pin-to-gate resistances are
+362.45 and 362.81\,$\Omega$. Incident capacitances are 49.555 and
+49.095\,fF. Mutual coupling is 13.313\,fF versus 13.121\,fF in B-RC.
+Equal common-mode excursions create no voltage across an ideal mutual
+capacitor. Opposite excursions create twice the single-ended
+amplitude. With finite signal-source impedance, the resulting current
+can influence input settling and bandwidth. This comparison checks
+input balance. It does not identify the cause of the PSRR loss.
 
 \begin{table}[htbp]\centering
 \caption{Final physical verification on the exported layout.}
@@ -31,18 +39,21 @@ Independent GDS audit & 88 transistor channels and passing well, guard-ring, mat
 \bottomrule\end{tabularx}
 \end{table}
 
-The standalone SPICE views share the same ordered pins. Device-only
-preserves physical dimensions, segmentation and junction properties.
-The capacitance view adds substrate and inter-net coupling. The RC
-view also exposes interconnect and substrate resistances on split
-nodes. These simulator-ready views serve roles analogous to
-extracted schematic views and DSPF-driven simulation. Magic's SPICE
-decks and naming metadata have their own semantics. The project keeps
-the raw decks and derives records using matching physical device
-anchors, extraction connectivity and explicit mapping. Name
-prefixes alone cannot establish electrical ownership. Intentional
-devices and implicit PDK junction capacitances are kept out of the
-literal interconnect capacitor inventory.
+\subsection{What the extraction adds}
+Parasitic extraction (PEX) represents effects absent from the
+ideal schematic wiring. The three views keep the same pin order.
+Device-only retains the physical device dimensions and junction
+properties. C-only adds substrate shunts and inter-net capacitances.
+The unmodified RC view also includes interconnect and substrate
+resistance on split nodes. Comparing device-only with C-only
+isolates the additional capacitance in simulation. Comparing
+C-only with RC shows the effect of the added resistance network.
+Magic splits logical nets into local extraction nodes. The
+inventory maps them back using connection data and device anchors.
+Intentional CMILLER and intrinsic model capacitances are
+separate from the wiring inventory.
+
+\input{sections/extraction_views}
 
 Final C-RC contains 438 parasitic resistors and 348 parasitic capacitors,
 with 478.379\,fF of literal capacitance. Of that total,
@@ -63,17 +74,21 @@ Rank & SPICE element & Logical net pair & fF\\\midrule
 \input{generated/final_top_cap}\end{tabular}
 \end{table}
 \begin{table}[htbp]\centering
-\caption{Top 10 literal C-RC resistor branches. These include substrate branches.}
+\caption{Largest individual C-RC resistance branches. Rank is decreasing resistance. The element is the SPICE identifier, and the family is the logical grouping of its endpoints.}
+\label{tab:pex-branches}
 \begin{tabular}{rllr}\toprule
 Rank & SPICE element & Logical family & $\Omega$\\\midrule
 \input{generated/final_top_res}\end{tabular}
 \end{table}
 
-A branch of 1.18653\,M$\Omega$ in the GND family is part of the
-substrate network. Effective terminal resistance is obtained by
-solving KCL with a unit test current across the chosen terminal pair
-on a connected component, with other terminals carrying zero imposed
-current. Adding arbitrary branches gives a different quantity.
+For example, the first row in \cref{tab:pex-branches} is R435
+between \texttt{GND.n0} and \texttt{GND.t0}. It represents a
+local substrate/body path of 1.18653\,M$\Omega$, rather than the
+metal ground return. A terminal-to-terminal resistance is a
+different quantity. Apply a unit test current between a selected
+pair and solve Kirchhoff's current law on the connected network.
+Its terminal voltage difference gives the equivalent resistance.
+Adding unrelated branch values cannot give that result.
 
 Magic leaves \texttt{net1} and Vout without distributed resistors
 despite earlier threshold and port experiments. The cause remains
@@ -85,6 +100,23 @@ comparisons changed GM by at most 0.003\,dB, PM by
 0.0061\,degrees and UGF by 32.1\,Hz. These separately labeled
 estimates bound the observed effect in those comparisons. They are
 absent from the unmodified C-RC deck.
+
+\subsection{Coupling by net pair and loading by node}
+
+\Cref{tab:aggregate-coupling} answers where an explicit coupling
+lies. For instance, \texttt{out\_s1}--\texttt{net1} contributes
+38.840\,fF once as a pair. It contributes that amount to the
+incident total at each endpoint in \cref{tab:sensitive-loading}.
+At \texttt{out\_s1}, the 91.010\,fF explicit coupling subtotal
+and 8.427\,fF substrate subtotal give 99.437\,fF incident.
+Bias denotes \texttt{ibias\_500nA}, the mirror gate and bias feed.
+A substrate shunt retains its extraction classification even
+when its endpoints map to a GND-family label. The explicit
+coupling subtotal counts inter-net elements separately.
+Node totals cannot be summed as a global physical total. Incident
+capacitance also cannot be treated as a shunt to AC ground when
+the other terminal moves. The circuit effect depends on impedances,
+relative signal swing and phase, and feedback.
 
 \input{sections/pex_numeric_tables}
 \clearpage

@@ -47,6 +47,7 @@
 }
 
 \begin{document}
+\setlength{\parindent}{0pt}
 
 \pagecolor{PageBackground}
 \color{TextColor}
@@ -77,6 +78,8 @@
 \clearpage
 \pagenumbering{arabic}
 \pagestyle{portfolio}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{.16em plus .06em minus .04em}
 
 \input{frontmatter/final_performance}
 \input{sections/01_project_overview}
@@ -89,6 +92,8 @@
 
 \clearpage
 \input{sections/04_ideal_model}
+\clearpage
+\input{sections/measurement_fixtures}
 
 \clearpage
 \input{sections/05_transistor_design}
@@ -102,6 +107,7 @@
 \input{sections/10_electrical_qualification}
 \input{sections/11_statistics_acceptance}
 \input{sections/project_methodology}
+\clearpage
 \input{sections/07_conclusion}
 
 % ============================================================
@@ -112,6 +118,7 @@
 \clearpage
 \input{backmatter/evidence}
 
+\input{backmatter/glossary}
 \input{backmatter/references}
 
 

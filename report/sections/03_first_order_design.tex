@@ -1,6 +1,7 @@
 % !TeX root = ../report_project_2stage_OTA.tex
 
 \section{First-Order Design}
+\engquestion{How can the OTA achieve high gain and stable bandwidth at low current?}
 
 The OTA is first sized analytically to obtain a coherent initial operating
 point before transistor-level optimization. These calculations are intended
@@ -17,7 +18,7 @@ current-limited regime. Synthetic and simulated data remain separately identifie
 
 \subsection{Bias-Current Selection}
 
-The diode-connected PMOS \texttt{PTAIL\_0} defines the reference bias
+The following current budget uses Kirchhoff’s current law and unit-mirror scaling at equal bias \cite[lecture 23, pp.~23-7--23-8]{allen2016twostage}. The diode-connected PMOS \texttt{PTAIL\_0} defines the reference bias
 current
 
 \[
@@ -57,7 +58,7 @@ and stability constraints.
 
 \subsection{Input-Stage Transconductance}
 
-For the low-power input differential pair, an initial transconductance
+Choose current efficiency from the device characterization \cite{silveira1996gmid}. For the low-power input differential pair, an initial transconductance
 efficiency of
 
 \[
@@ -89,20 +90,19 @@ g_{m1}
 
 \subsection{Miller Compensation Capacitor}
 
-For a classical Miller-compensated two-stage OTA, the unity-gain bandwidth
-is approximated by
-
-\[
-GBW
-\approx
-\frac{g_{m1}}
-     {2\pi C_{\mathrm{MILLER}}}.
-\]
+With a dominant pole and a well-separated crossover, the
+two-stage Miller model gives the unity-gain frequency
+$f_u\approx g_{m1}/(2\pi C_{\mathrm{MILLER}})$
+\cite[lecture 23, p.~23-7]{allen2016twostage}. UGF is the actual
+frequency where the gain magnitude equals one. Gain-bandwidth product
+(GBW) is the low-frequency gain times the dominant-pole frequency in
+the single-pole approximation and only then coincides approximately
+with UGF. The $2\pi$ converts radians per second to hertz.
 
 Using the target
 
 \[
-GBW = 1~\mathrm{MHz},
+f_u = 1~\mathrm{MHz},
 \]
 
 the required compensation capacitance is
@@ -126,53 +126,49 @@ C_{\mathrm{MILLER}}
 }.
 \]
 
-A SKY130A MIM capacitor is used for the physical implementation of this
-component.
+The installed SKY130A metal--insulator--metal (MIM) device has a
+simulation model, a parameterized layout cell and an Xschem symbol
+that displays the nominal capacitance computed from its dimensions.
+That display is convenient for selecting a geometry. Process
+variation, device parasitics and extracted wiring are evaluated
+separately. See \cref{sec:mim-selection}.
 
 
 \subsection{Second-Stage Transconductance}
 
-The second-stage transconductance must place the non-dominant output pole
-sufficiently above the unity-gain frequency.
+\engquestion{How much second-stage transconductance is needed at 4 pF?}
 
-Using the first-order approximation
-
+Allen's separated-pole model gives $\omega_{p2}\approx g_{m2}/C_L$
+for a load-dominated output. Here $\omega_{p2}$ is the positive
+magnitude of the pole at $s=-\omega_{p2}$ \cite[lecture 23,
+pp.~23-7, 23-20]{allen2016twostage}. If the dominant pole contributes
+about $-90^\circ$ at unity crossover and one other pole contributes
+the remaining lag, with zeros and other poles neglected, then
 \[
-\omega_{p2}
-\approx
-\frac{g_{m2}}{C_L}
+\mathrm{PM}\approx90^\circ-\tan^{-1}(\omega_u/\omega_{p2}).
+\]
+At $60^\circ$, the allowed extra lag is $30^\circ$. Therefore
+$\omega_u/\omega_{p2}\le\tan 30^\circ=1/\sqrt{3}$, or
+$\omega_{p2}/\omega_u\ge\sqrt{3}$. Ratios of 2 and 2.2 are
+engineering choices above this boundary. At 2.2 the two-pole
+model gives $90^\circ-\tan^{-1}(1/2.2)\approx65.6^\circ$
+before additional lag. Allen's approximate 2.2 rule assumes
+that the remaining roots have magnitudes at least ten times
+the angular gain-bandwidth frequency
+\cite[lecture 23, p.~23-7]{allen2016twostage}. That separation
+is a design assumption. The actual OTA has a Miller zero,
+additional poles and load-dependent parasitics, so its margin
+must be checked directly. The $\omega$ values are in radians
+per second. Divide by $2\pi$ to obtain hertz.
+
+Using $\omega_u\approx g_{m1}/C_{\mathrm{MILLER}}$ gives the sizing
+relation used in Allen's design steps
+\cite[lecture 23, pp.~23-9--23-10]{allen2016twostage}:
+\[
+g_{m2}\gtrsim 2.2g_{m1}\frac{C_L}{C_{\mathrm{MILLER}}}.
 \]
 
-and using a conservative design guard of
-
-\[
-\omega_{p2}
-\gtrsim
-2.2\,\omega_u
-\]
-
-gives the sizing estimate below. With only a dominant pole and one
-additional pole, $PM \simeq 90^\circ-\tan^{-1}(\omega_u/\omega_{p2})$.
-A $60^\circ$ target in that model requires $\omega_{p2}/\omega_u\ge\sqrt{3}$.
-The chosen 2.2 ratio leaves room for neglected phase lag.
-
-\[
-g_{m2}
-\gtrsim
-2.2\,
-g_{m1}
-\frac{C_L}
-     {C_{\mathrm{MILLER}}}.
-\]
-
-For the worst-case initial load
-
-\[
-C_L = 4~\mathrm{pF},
-\]
-
-the required second-stage transconductance is approximately
-
+At the maximum initial load $C_L=4~\mathrm{pF}$, the required transconductance is
 \[
 g_{m2}
 \gtrsim
@@ -267,8 +263,7 @@ I_{\mathrm{PTAIL\_2}}
 Although slew rate is not a primary design objective, it provides a useful
 large-signal sanity check.
 
-Assuming that the first-stage bias current limits the charging or
-discharging of the Miller capacitor,
+Assuming first-stage current limits capacitor charging, use $i=C\,dv/dt$ \cite[lecture 23, p.~23-7]{allen2016twostage}.
 
 \[
 SR
@@ -338,46 +333,29 @@ At this operating point, the characterized intrinsic gain is approximately
 
 \subsubsection{First-Stage NMOS Mirror Load}
 
-The two NMOS mirror devices also carry
+\engquestion{How should the first-stage NMOS mirror be sized at 250 nA?}
 
-\[
-I_D = 250~\mathrm{nA}.
-\]
+Each load was budgeted for $I_D=250$\,nA. Use the
+characterized current per width $J=I_D/W$ at the chosen length
+and transconductance efficiency, then compute $W=I_D/J$
+\cite{silveira1996gmid}. The companion SKY130A characterization
+swept the 1.8\,V NFET at $W=10~\mu\mathrm{m}$, $V_{DS}=0.9$\,V,
+TT and 27\,\si{\degreeCelsius}. At $L=1~\mu\mathrm{m}$ the saved
+point closest to $g_m/I_D=15$\,V$^{-1}$ gives
+$J\approx1.764~\mu\mathrm{A}/\mu\mathrm{m}$, hence
+$W\approx0.142~\mu\mathrm{m}$. The installed Magic
+\texttt{nfet\_01v8} generator sets a $0.42~\mu\mathrm{m}$
+minimum width in the installed \texttt{sky130A.tcl}. Applying that floor
+requires $J=0.595~\mu\mathrm{A}/\mu\mathrm{m}$. Interpolating
+the saved widest-device sweep gives $g_m/I_D\approx19.35$\,V$^{-1}$
+and $g_m/g_{ds}\approx210$, consistent with the earlier rounded
+sizing estimate.
 
-A preliminary target of $g_m/I_D \approx 15~\mathrm{V}^{-1}$ resulted in
-a calculated width below the minimum practical device width.
-
-The width was therefore fixed to
-
-\[
-W = 0.42~\mu\mathrm{m},
-\]
-
-and the corresponding operating point was re-evaluated from the
-characterized data.
-
-For $L=1~\mu\mathrm{m}$, the resulting values are approximately
-
-\[
-\frac{g_m}{I_D} \approx 19.5~\mathrm{V}^{-1}
-\]
-
-and
-
-\[
-\frac{g_m}{g_{ds}} \approx 210.
-\]
-
-The initial geometry is therefore
-
-\[
-\boxed{
-W_{\mathrm{NLOAD0,1}} = 0.42~\mu\mathrm{m},
-\qquad
-L_{\mathrm{NLOAD0,1}} = 1~\mu\mathrm{m}
-}.
-\]
-
+This lookup sets a starting geometry. It assumes current scales
+with width at the characterization bias. The much narrower OTA
+devices see a different drain bias and width-dependent model
+parameters, so the circuit-level comparison uses actual operating
+points (\cref{tab:targeted-sizing}).
 
 \subsubsection{Second-Stage Gain Device}
 
@@ -465,10 +443,13 @@ W_{\mathrm{PTAIL2}}
 \subsection{First-Order Gain Estimate}
 
 Using the characterized output conductances at the selected operating
-points, the first-stage gain is estimated as
+points, approximate the first-stage output resistance by the parallel
+drain resistances of the input device and the mirror output unit
+\cite[lecture 23, p.~23-7]{allen2016twostage}. The magnitude is the
+stage transconductance times this equivalent resistance.
 
 \[
-A_{v1}
+|A_{v1}|
 \approx
 g_{m1}
 \left(
@@ -479,10 +460,11 @@ r_{o,\mathrm{NLOAD1}}
 \qquad 20\log_{10}|A_{v1}|\approx 43.5~\mathrm{dB}.
 \]
 
+\Needspace{5\baselineskip}
 For the second stage,
 
 \[
-A_{v2}
+|A_{v2}|
 \approx
 g_{m2}
 \left(

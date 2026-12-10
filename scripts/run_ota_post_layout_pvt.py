@@ -17,6 +17,8 @@ from run_ota_dual_reference_pvt import measures
 RUN = Path("work/post-layout/ac-pvt-16s5hakz")
 ARCHIVE = Path("work/ota-passive-evaluation/ac-pvt-dbd6hmvt/results.json")
 MODEL_MAP = dict(PROCESS_CORNERS)
+from spice_consistency import assert_consistent
+
 CORE = {"B": REF/"revised/ota_2stage_transistor.spice",
         "C": PEX/"devices_only.spice", "D": PEX/"coupling_only.spice",
         "E": PEX/"distributed_rc.spice",
@@ -84,7 +86,10 @@ def make_pvt(corner, temp, supply, views):
     for view in views:
         controls.append(f"alter Lfb{view} 1e15")
     controls += ["ac lin 3 .05 .15",*trace_controls(views,"dc",0)]
-    return "\n".join([*lines,".control",*controls,"quit",".endc",".end",""])
+    text = "\n".join([*lines,".control",*controls,"quit",".endc",".end",""])
+    for view in views:
+        assert_consistent(CORE[view].read_text(), text, CELL, f"core{view}")
+    return text
 
 
 def trace_controls(views, kind, load):

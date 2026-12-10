@@ -1,10 +1,9 @@
-# Proposed release `v0.6.0` — Verified SKY130A OTA
+# Revision 0.7 technical report
 
-- Adds the designer-accepted Reference C schematic, GDS, MAG, extracted views and physical verification evidence.
-- Publishes the approved technical report, revision 0.6, at the existing report path.
-- Includes the deterministic matrix, statistical summaries and seed-level metrics, parasitic inventory, compensation and PSRR comparisons, and functional acceptance evidence.
-- Adds reproducibility instructions, a scratch recheck helper and a curated checksum manifest.
-- Records conditional standalone acceptance, including the 8 dB archived gain-margin allowance and approximately 750 kHz nominal UGF objective. The 10 dB, approximately 1 MHz and 3 mV at 3σ original objectives remain visible.
-- Leaves adaptive-C-trial experimental. No new simulation or design change is part of the release preparation.
+- Publishes the revised technical report, LaTeX sources and designer review guide.
+- Includes the targeted PSRR, NMOS sizing and Revision A headroom evidence, plus the Revision B multiplicity impact audit.
+- Adds and exercises a continuation-aware SPICE comparison preflight.
+- Retains the accepted Reference C implementation, qualification datasets and standalone acceptance conditions. The compact trial remains experimental.
+- Preserves [revision 0.6](https://github.com/GuillaumeMONTI/project_2stage_OTA/releases/tag/v0.6.0) as a historical release.
 
-The report's legacy text fonts were replaced with TeX Gyre for publication. The release includes the font audit, licensing map, attribution and citation metadata. Extraction, fixed-parasitic statistical and integration limitations remain as documented in the report.
+See the [reproducibility guide](REPRODUCIBILITY.md) and [curated evidence](targeted-review/README.md).

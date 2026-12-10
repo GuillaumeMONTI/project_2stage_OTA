@@ -1,8 +1,9 @@
 % !TeX root = ../report_project_2stage_OTA.tex
 
 \clearpage
-
-\printbibliography[
-    heading=bibintoc,
-    title={References}
-]
+\defbibheading{reportreferences}[References]{%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  \section*{#1}%
+}
+\printbibliography[heading=reportreferences,title={References}]
