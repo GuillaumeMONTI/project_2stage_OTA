@@ -54,52 +54,11 @@ source is 1.8 V DC and 1 V AC at nominal.
 \small The same follower is biased at 0.6 V. ngspice refers output
 noise to the signal source and integrates each spectrum from 1 Hz to 1 MHz.
 \end{minipage}
-\caption{Archived nominal fixtures. All four use the 500 nA sink and the selected 2 pF or 4 pF output load. Supplies omitted from panels (a), (b) and (d) are at 1.8 V nominal.}
-\label{fig:bench-basic}
-\end{figure}
-
-\begin{figure}[p]\centering
-\begin{minipage}{.49\linewidth}\centering
-\begin{circuitikz}[scale=.89,font=\small]
-\fixtureAC
-\end{circuitikz}\par
-\textbf{(a) Statistical offset}\par
-\small The DC loop establishes the output at each draw.
-The archived estimator uses $V_o(1+1/|A_0|)-0.6$ V.
-Finite-gain correction uses the archived 1 Hz magnitude.
-\end{minipage}\hfill
-\begin{minipage}{.49\linewidth}\centering
-\begin{circuitikz}[scale=.80,font=\small]
-\fixtureOTA
-\draw (ota.+) to[R,l_=$100\,\Omega$] (1,0 |- ota.+)
-   to[V,l_=$V_p$] ++(0,-1.85) node[ground]{};
-\draw (ota.-) -- (2,0 |- ota.-) to[V,l_=$V_{probe}$] (2,-1.50)
-   coordinate (return);
-\draw (return) to[R,l_=$1\,\mathrm{m}\Omega$] (4,-1.50)
-   to[european controlled voltage source,l_=$B_{boost}$] (6,-1.50) -| (fb);
-\node[left] at (return) {\scriptsize return};
-\end{circuitikz}\par
-\textbf{(b) External feedback and voltage return}\par
-\small $B_{boost}$ adds $(\beta-1)(V_o-0.6\,\mathrm V)$ to $V_o$.
-The 8 dB stress uses $\beta=3.9837$, 1.98 V, $-40^\circ$C and 2 pF.
-The AC probe has 0 V DC and 1 V AC and leaves the DC feedback path connected. Set $V_p=0.6$ V DC and
-zero AC for the return measurement. For replay, replace the probe
-with a short and apply the input pulse.
-\end{minipage}\par\bigskip
+\par\medskip
 \begin{circuitikz}[font=\small]
-\draw (0,1.6) node[above]{Bias pin} to[american current source,l=$500\,\mathrm{nA}$] (0,0) node[ground]{};
-\draw (4,1.6) node[above]{Bias pin} coordinate (bias)
-  to[american current source,l_=$500\,\mathrm{nA}$] (4,0) node[ground]{};
-\draw (bias) node[circ]{} to[R,l=$R_{source}$] (7,1.6)
-  to[V,l=$V_{ref}$] (7,0) node[ground]{};
-\end{circuitikz}\par
-\textbf{(c) Ideal and finite-impedance bias options}\par
-\small The shunt reference on the right is set to the solved bias
-voltage (0.765276 V in the nominal PSRR experiment). At DC it
-preserves the nominal bias point. For AC, the PSRR sweep used
-0.1, 1 and 10 M$\Omega$ and either AC-grounded or unity
-supply-tracking reference drive. Follower replays used fixed
-100 k$\Omega$ and 1 M$\Omega$ in selected cases.
-\caption{Archived offset, loop-return and bias fixtures. The finite-gain offset estimator follows from the linear unity-follower balance at the simulated operating point. The series probe reports $-V(\mathrm{fbreturn})/V(V_{in,N})$; the voltage-return estimate depends on injection-point impedances \cite{middlebrook1975loop}.}
-\label{fig:bench-extended}
+\draw (0,1.35) node[above]{\texttt{ibias\_500nA}}
+  to[american current source,l=$500\,\mathrm{nA}$] (0,0) node[ground]{};
+\end{circuitikz}
+\caption{Archived nominal fixtures. All four use the 500 nA sink and the selected 2 pF or 4 pF output load. The ideal signal sources have no added series impedance. Supplies omitted from panels (a), (b) and (d) are at 1.8 V nominal.}
+\label{fig:bench-basic}
 \end{figure}

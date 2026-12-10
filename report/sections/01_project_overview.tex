@@ -2,6 +2,26 @@
 
 \section{Project Overview}
 
+\label{sec:revision-key}
+\noindent\textbf{Design revisions and simulation views.}
+Revision A is the original transistor-level schematic design.
+Revision B retains the active-device sizing and revises passive geometry
+for implementation. Revision C revises the Miller compensation and
+selected routes after the extracted Revision B study. Its modeled
+passive values are 885.092\,fF and 115.045\,k$\Omega$.
+The design revisions use the same two-stage topology.
+
+\noindent A suffix identifies what was simulated. \texttt{-schematic}
+uses the schematic models. \texttt{-device} uses extracted device
+dimensions, segmentation and junction properties. \texttt{-cap} adds
+substrate and coupling capacitance. \texttt{-RC} denotes the unmodified
+distributed resistance and capacitance extraction. B-RC is thus the
+previous physically verified Revision B layout after RC extraction.
+C-RC is the corresponding view of the accepted Revision C layout.
+A separate diagnostic view adds geometry-based resistance estimates
+where extraction did not resolve distributed resistance.
+
+
 This project develops a classical two-stage CMOS OTA using the SKY130A
 open-source PDK.
 
@@ -21,20 +41,7 @@ the preceding \texttt{project\_\allowbreak carac\_\allowbreak sky130A} project, 
 $g_m/I_D$, $I_D/W$, intrinsic gain, threshold-voltage and saturation-voltage
 data.
 
-The design flow used throughout the project is:
-
-\begin{enumerate}
-    \item define the OTA specifications,
-    \item select the topology and bias-current architecture,
-    \item derive a first-order analytical design,
-    \item study the ideal two-stage architecture and compensation,
-    \item size the SKY130A transistors using the characterized device data,
-    \item verify and iterate at transistor level,
-    \item characterize the historical schematic over the relevant operating conditions,
-    \item implement and verify matching-aware physical geometry,
-    \item extract parasitics and evaluate deterministic and statistical electrical behavior,
-    \item record the designer's standalone acceptance and integration limitations.
-\end{enumerate}
+The overview below locates the main stages. \Cref{sec:full-methodology} shows the decisions and feedback loops.
 
 \begin{figure}[htbp]
 \centering

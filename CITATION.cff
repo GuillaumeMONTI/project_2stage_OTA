@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: MONTI
     given-names: Guillaume
-version: "0.6.0"
+version: "0.7.0"
 repository-code: "https://github.com/GuillaumeMONTI/project_2stage_OTA"
 url: "https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf"
 preferred-citation:
@@ -15,5 +15,5 @@ preferred-citation:
     - family-names: MONTI
       given-names: Guillaume
   year: 2026
-  version: "0.6"
+  version: "0.7"
   url: "https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf"

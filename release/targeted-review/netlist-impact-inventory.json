@@ -1,0 +1,80 @@
+{
+  "scanned": 7821,
+  "signatures": {
+    "(12, 12, 12, 6)": 7,
+    "(2, 12, 12, 6)": 2878,
+    "(1, 1, 1, 1)": 2
+  },
+  "direct": {
+    "work/post-layout/nominal-16s5hakz/B.spice": {
+      "sha256": "53e9c252ef44379d9bb23c0a287beb4297734a776b960f974faf524daf3fd704",
+      "instances": 10
+    },
+    "work/post-layout/nominal-16s5hakz/B_dummy.spice": {
+      "sha256": "b8a9005950b6df6fccf7c20bed0d121d2e2279bf19703b12d9e88f182214934e",
+      "instances": 62
+    }
+  },
+  "dependent": {
+    "work/post-layout/nominal-16s5hakz/cases/B_2p/closed.spice": [
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_2p/modes_100_diff_retry.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_2p/open.spice": [
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_2p/transient_retry.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_4p/closed.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_4p/modes_100_diff.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_4p/open.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_dummy_2p/closed.spice": [
+      "work/post-layout/nominal-16s5hakz/B_dummy.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_dummy_2p/open.spice": [
+      "work/post-layout/nominal-16s5hakz/B_dummy.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_dummy_2p/transient_retry.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B_dummy.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_dummy_4p/closed.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B_dummy.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/cases/B_dummy_4p/open.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B_dummy.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/supplemental/B_2p/dc_tf.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/supplemental/B_2p/feedback.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/supplemental/B_4p/feedback.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B.spice"
+    ],
+    "work/post-layout/nominal-16s5hakz/supplemental/B_dummy_2p/dc_tf.spice": [
+      "work/post-layout/model-qualification-16s5hakz/selected_tt.spice",
+      "work/post-layout/nominal-16s5hakz/B_dummy.spice"
+    ]
+  }
+}

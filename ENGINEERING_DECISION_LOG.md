@@ -815,3 +815,28 @@ nominal gain about 89.45 dB. The compact trial has no full electrical or
 statistical qualification. Keep it as a verified alternative and retain
 Reference C for standalone acceptance. See the [complete comparison,
 checkpoints and inspection commands](work/layout/ota_approved_implementation/adaptive-C-trial/REVIEW.md).
+
+## PD-36 — Targeted pre-publication PSRR and NMOS reconstruction
+
+The follow-up first tested direct VDD coupling on separate copies, then the three previously investigated bias paths under the same fixtures. In C-RC, C9 is 0.02351 fF from the first-stage extracted endpoint to VDD and C23 is 5.81571 fF VDD–Vout. In B-RC the corresponding totals are 0.00561 and 5.96132 fF. The endpoint anchors identify terminals, not coupling polygons. Nominal 4 pF and 1 MHz ideal-bias removal of the small term gives +0.00268 dB in B and +0.00122 dB in C. At 100 kHz it gives +0.188 dB in C. Half the direct output coupling gives +0.47971/+0.54972 dB in B/C. Halving the three bias paths together gives +3.31180/+3.37439 dB, with near-zero or adverse changes under fixed 1 MΩ bias. The cold light-load SNFP check preserves the same ranking at 1 MHz for ideal or tracking bias. This is a PSRR spot check. Retain the accepted implementation. Real bias design and bias exposure are higher priorities than the first-stage direct path for a receiving system that needs more rejection.
+
+The 0.42 µm analytical choice is the installed generator minimum after a current-density lookup demanded about 0.142 µm. The archived debug deck independently uses 0.45 µm. The complete earliest circuit deck and the original reason for changing width remain unavailable. A controlled reconstruction yields 78.63, 79.22 and 81.81 dB at 1 Hz with 0.42/1, 0.45/1 and 0.60/2 µm. The 0.60/2 step increased ro despite lower gm. The verified historical 0.60/2 body was the common fixture. A 0.90/2 comparison was added as a nonhistorical constant-ratio control. The separate final Revision A headroom comparisons recover real modeled operating points without claiming qualified swing limits. No accepted device dimensions, compensation, layout or results changed.
+
+[Compact evidence](release/targeted-review/README.md). Local run directory: work/report-0.7-targeted/. The first runner exposed an invalid unsplit out_s1 probe in B-RC and the first operating-point export omitted an expression column. Successful independent cases were preserved. The matched runner completed all nine tasks after addressing the split endpoint and the operating-point export. The separate sizing runner completed the final A input-unit sweep.
+
+The archival overlay audit also found that the older nominal B schematic comparison copy omitted continuation lines, including MOS multiplicities. Its PSRR differs from the matched B schematic by up to 20.93 dB over the eight-decade sweep. It remains in the historical archive and is excluded from the schematic baseline comparison. The unmodified B- and C-RC baselines reproduce their own archived ideal-bias traces to within 0.000001 dB at both loads.
+
+## Revision B nominal comparison input audit
+
+The original B and dummy-aware B copies under the first nominal archive
+dropped MOS continuation parameters. Four functional devices fell back
+to unit multiplicity and the circuit represented eight functional MOS
+units instead of 36. The corrected archived batch already covered both
+loads and is the source of the public deterministic table. The legacy
+nominal gain plot generator now uses that same index. The final C
+deterministic, statistical and follower qualification inputs are
+independent of the faulty copy. See the [complete audit and disposition](release/targeted-review/NETLIST_IMPACT_AUDIT.md).
+The follow-up PSRR study tests direct feedthrough first and compares it
+with fixture-dependent bias coupling. The NMOS reconstruction explains
+the measured sizing trade-off without assigning an undocumented
+historical motivation.

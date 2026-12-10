@@ -2,34 +2,23 @@
 
 \section{Ideal Two-Stage Model}
 
-The gain crossover and phase-margin definitions assume a negative
-unity-feedback loop and an unwrapped open-loop phase. The analytical
-pole and zero estimates use the separated two-node Miller model
-\cite[ch.~10]{razavi_design_2017}\cite[lecture 23, p.~23-20]{allen2016twostage}.
-The resistor value that moves the zero to infinity differs from the
-value that places a left-half-plane zero near the output pole.
-Ideal-model simulation supplies the cited responses.
+\label{sec:ideal-model}
+\engquestion{Do the first-order gain and compensation targets work in an ideal model?}
 
-An ideal small-signal model is first used to verify the analytical
-two-stage design independently of MOS transistor parasitics.
-
-Each gain stage is represented by a voltage-controlled current source
-and its corresponding output resistance. The model parameters are
-directly obtained from the first-order transistor sizing:
-
-\[
-g_{m1} = 5~\mu\mathrm{S},
-\qquad
-R_{\mathrm{out1}} = 29.7~\mathrm{M}\Omega
-\]
-
-and
-
-\[
-g_{m2} = 54.4~\mu\mathrm{S},
-\qquad
-R_{\mathrm{out2}} = 2.81~\mathrm{M}\Omega.
-\]
+Each stage is a controlled current source loaded by an equivalent
+output resistance. With negligible extra loading, the small-signal
+voltage-gain magnitude is $|A_v|\approx g_m R_{\mathrm{out}}$
+\cite[lecture 23, p.~23-7]{allen2016twostage}. The first-order gain
+targets in the preceding section were about 43.5 and 43.7\,dB.
+Convert dB to a linear voltage ratio as $10^{A_{\mathrm{dB}}/20}$.
+At the archived $g_{m1}=5.0~\mu\mathrm{S}$ and
+$g_{m2}=54.4~\mu\mathrm{S}$, dividing those linear gains by $g_m$
+gives approximately 29.9 and 2.81\,M$\Omega$. The archived model
+uses 29.7 and 2.81\,M$\Omega$, respectively. Equivalently, those
+values give 148.5 and 152.9\,V/V, or 43.43 and 43.69\,dB.
+These are stage-level equivalent resistances. The finite individual
+MOS drain resistances and the later simulated transistor-level
+output impedance describe different quantities.
 
 The two stages are compensated using
 
@@ -52,8 +41,24 @@ testbench.
 \end{figure}
 
 \subsection{Nominal AC Response}
+\label{sec:ideal-ac}
 
-The initial capacitor-only AC study uses $R_M=0~\mathrm{\Omega}$,
+The ideal testbench drives the transconductance model and adds the
+output load. It has no transistor bias mirror and requires no
+500\,nA bias sink. The transistor-level fixtures in
+\cref{sec:measurement-fixtures} establish an operating point before
+measuring the corresponding response.
+
+An unwrapped phase trace removes artificial jumps by adding or
+subtracting integer multiples of $360^\circ$. It leaves the transfer
+function unchanged. The continuous branch makes it possible to measure
+phase margin (PM), the separation from $-180^\circ$ at unity gain,
+and gain margin (GM), the gain reduction in dB relative to unity at an
+odd-$180^\circ$ crossing. The final archive checks applicable crossings,
+including multiple crossings, as described in \cref{sec:measurement-fixtures}.
+
+
+The initial capacitor-only AC study uses $R_{\mathrm{MILLER}}=0~\mathrm{\Omega}$,
 so the configurable series element in \cref{fig:ideal_ota_schematic}
 acts as a short. The initial AC simulation uses
 
@@ -96,7 +101,7 @@ $2~\mathrm{pF}$ to the specified maximum value of $4~\mathrm{pF}$,
 without modifying the OTA parameters.
 
 The resulting AC performance is summarized in
-Table~\ref{tab:ideal_load_sweep}.
+\cref{tab:ideal_load_sweep}.
 
 \begin{table}[ht]
     \centering
@@ -122,65 +127,51 @@ stability target, although with limited additional margin.
 
 \subsection{Miller Zero Compensation}
 
-Without a series compensation resistor, the Miller feedforward path
-introduces a right-half-plane zero approximately located at
+\engquestion{Should the Miller feedforward zero be nulled or moved to the output pole?}
 
+In the two-node small-signal model, the Miller branch feeds current
+directly to the output and competes with the inverting second stage.
+At zero output, balance the Miller-branch admittance with $g_{m2}$.
+Allen denotes the resistor by $R_z$. Here it is $R_{\mathrm{MILLER}}$:
+\begin{equation}
+ \frac{s_z C_{\mathrm{MILLER}}}{1+s_z R_{\mathrm{MILLER}}C_{\mathrm{MILLER}}}
+ =g_{m2}
+ \quad\Longrightarrow\quad
+ s_z\approx\frac{-1}{C_{\mathrm{MILLER}}(R_{\mathrm{MILLER}}-1/g_{m2})}.
+ \label{eq:final-miller-zero}
+\end{equation}
+This assumes linear stages and a separated-root model
+\cite[lecture 23, p.~23-20]{allen2016twostage}.
+At $R_{\mathrm{MILLER}}=0$ the zero has positive real $s$ (right
+half-plane, RHP) and $|s_z|/(2\pi)\approx10.8$\,MHz. At
+$R_{\mathrm{MILLER}}\approx1/g_{m2}=18.4$\,k$\Omega$, the zero
+goes to infinity in this model. Nulling removes the adverse
+phase of the RHP zero while leaving the lag of the output pole.
+At 4\,pF the simulation gives $67.4^\circ$ PM and 909.1\,kHz
+UGF. Above this resistance the zero moves into the left half-plane
+(LHP), where it can supply phase lead.
+
+Equating its magnitude to the separated output pole,
+$\omega_{p2}\approx g_{m2}/C_L$ (about $2\pi\times2.16$\,MHz),
+gives Allen's pole-cancellation expression
+\cite[lecture 23, p.~23-21]{allen2016twostage}:
 \[
-f_{z,\mathrm{RHP}}
-\approx
-\frac{g_{m2}}
-     {2\pi C_{\mathrm{MILLER}}}
-\approx
-10.8~\mathrm{MHz}.
+ R_{\mathrm{MILLER}}\approx \frac{1}{g_{m2}}
+ +\frac{1}{C_{\mathrm{MILLER}}\omega_{p2}}
+ \approx \frac{1+C_L/C_{\mathrm{MILLER}}}{g_{m2}}
+ \approx (18.4+91.9)~\mathrm{k}\Omega=110.3~\mathrm{k}\Omega.
 \]
-
-For a series Miller resistor, the first-order zero location depends on
-
-\[
-R_{\mathrm{MILLER}}
--
-\frac{1}{g_{m2}}.
-\]
-
-For
-
-\[
-R_{\mathrm{MILLER}}
-\approx
-\frac{1}{g_{m2}}
-\approx
-18.4~\mathrm{k}\Omega,
-\]
-
-the RHP zero is approximately pushed to infinity. At the maximum
-$4~\mathrm{pF}$ load, this increases the phase margin from
-$62.5^\circ$ to $67.4^\circ$ with negligible bandwidth penalty.
-
-A larger resistance creates a left-half-plane zero. To compensate the
-phase lag introduced by the non-dominant output pole, the zero was
-placed approximately around
-
-\[
-f_{p2}
-\approx
-\frac{g_{m2}}
-     {2\pi C_L}
-\approx
-2.2~\mathrm{MHz}.
-\]
-
-This gives an initial resistor estimate of approximately
-
-\[
-R_{\mathrm{MILLER}}
-\approx
-110~\mathrm{k}\Omega.
-\]
-
-The resulting LHP zero provides phase lead around the second-pole
-frequency, making the open-loop response behave approximately as a
-single-pole system around unity gain without increasing
-$C_{\mathrm{MILLER}}$.
+At 4\,pF the rounded 110\,k$\Omega$ case gives $90.1^\circ$
+simulated PM and 985.2\,kHz UGF. The phase lead can improve
+usable bandwidth and margin when the pole and zero align.
+Their alignment varies with load, bias, PVT and extracted
+parasitics. Robustness depends on the circuit and operating
+conditions for both approaches. See \cref{fig:ideal_ac_compensation}.
+The resistor also introduces a pole near
+$s\approx-1/(R_{\mathrm{MILLER}}C_1)$, where $C_1$ is the
+first-stage-node capacitance in the reduced model, excluding
+$C_{\mathrm{MILLER}}$ \cite[lecture 23, p.~23-20]{allen2016twostage}. Improving PM near
+unity gain can still reduce GM at a different crossing.
 
 \begin{table}[ht]
     \centering

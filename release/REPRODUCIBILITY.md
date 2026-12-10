@@ -126,3 +126,41 @@ PDK, model cards, decks, container or tool binaries. Upstream SKY130 sources
 use Apache 2.0 under their own notices. The project currently has no
 repository-level license grant. The owner should choose and approve one
 before advertising reuse rights. [Upstream SKY130 license](https://github.com/google/skywater-pdk/blob/main/LICENSE)
+
+### Targeted report review investigations
+
+The [targeted review evidence](targeted-review/README.md) supplements
+the frozen Reference C payload. Verify its SHA256SUMS from the evidence
+directory. The compact sample-point tables are sufficient to compare
+absolute PSRR and same-fixture changes. Full trace replay needs the
+original work archive, including route-16s5hakz B extraction and
+inventory, the Revision A baseline and saved intermediate DC deck.
+The existing ngspice toolchain and exact PDK revision above apply.
+
+The local monitored runs are under work/report-0.7-targeted/.
+The manifest and sizing manifest give the commands and case selections.
+Deck edits and controlled capacitance alterations are diagnostic. Full
+removal uses omitted elements in standalone diagnostic decks or a zero
+capacitance stamp in batch runs. The batch saves revised core lines
+and executes the corresponding recorded capacitance values on the same
+subnodes. Open layout/scripts/eda-monitor in the original project checkout
+to inspect run status. The report/build_targeted_review.py script takes
+the targeted results directory and the original work directory as
+arguments. The report build uses the generated figures and tables
+without launching simulations.
+
+### Netlist consistency preflight
+
+[The Revision B impact audit](targeted-review/NETLIST_IMPACT_AUDIT.md)
+documents the superseded nominal comparison and the corrected source.
+Before launching a comparison, check each prepared circuit body against
+its approved representation with
+`python3 scripts/spice_consistency.py approved.spice prepared.spice top_cell`.
+The audit joins continuation lines and checks every instance and ordered
+terminal. Use a separate approved reference for intentional changes and
+record model, include and fixture provenance independently.
+
+The revision 0.7 repository build uses the included LaTeX sources and
+figures. The final PDF and its SHA-256 are available in the
+[v0.7.0 release](https://github.com/GuillaumeMONTI/project_2stage_OTA/releases/tag/v0.7.0).
+The Pages URL serves the current report.

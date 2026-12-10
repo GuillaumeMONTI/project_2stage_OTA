@@ -1,5 +1,12 @@
 \section{Statistical characterization}
 \label{sec:stat-c}
+\engquestion{Does the extracted OTA retain its stability margins under process and mismatch variation?}
+
+Deterministic corners check prescribed combinations of model
+parameters, supply and temperature. They do not sample the spread
+of fabricated devices. The combined statistical library supplies
+random global and local model perturbations. The comparison below
+tests the extracted circuit within that library's scope.
 
 The qualified combined process and mismatch campaign used 300 draws
 per combination of 1.62, 1.80 and 1.98\,V and $-40$, 27 and
@@ -32,6 +39,11 @@ Quiescent current (\si{\micro\ampere}) & $4.004\pm0.246$ & $4.034\pm0.231$\\
 
 \finalfigure{editorial-histograms.pdf}{Nominal 1.80 V and 27 degrees Celsius, 4 pF, using the combined statistical library. Each plotted view uses 300 combined process and mismatch draws with its own seed stream.}{fig:mc-c}
 
+Each histogram counts draws in an interval. Three times the sample
+standard deviation describes spread around the mean. It is not a
+hard error bound or even a fixed population percentile without
+distribution assumptions.
+
 There were no gain or PM misses in either final view. C-schematic
 minimum GM was 10.738\,dB. C-RC minimum GM was 8.850\,dB, and
 133 measurements missed 10\,dB. Every miss occurred at
@@ -41,28 +53,30 @@ out of 300 at 1.62, 1.80 and 1.98\,V. Thresholds of 6, 8, 9 and
 two-sided 95\% Wilson interval for zero misses in 300 has an upper
 bound of about 1.26\%. This follows from the Wilson score equation
 with zero observed failures and independent draws within the cell
-\cite{nistWilsonProportions}. Paired loads are not independent.
+\cite{wilson1927,nistWilsonProportions}. Paired loads are not independent.
 An empirical zero count provides no guaranteed yield. The combined
 library with statistical switches off gives 12.73\,dB nominal
 2\,pF RC gain margin, compared with 15.10\,dB in the discrete
 typical-corner bench. Both the library baseline and the statistical
 spread contribute to differences between the campaigns.
 
-The exact replay of worst draw 812018 gave output-stage
-NMOS $g_m=74.65$\,\si{\micro\siemens}, compared with
+Higher transconductance and crossover frequency can leave more
+gain at a high-frequency phase crossing. In the exact replay of
+worst draw 812018, the output-stage
+NMOS had $g_m=74.65$\,\si{\micro\siemens}, compared with
 63.32\,\si{\micro\siemens} for the same-condition passing
 control. Positive-bank input $g_m$ was 6.41 versus
 5.46\,\si{\micro\siemens} and UGF was 1.398 versus 1.046\,MHz.
-The effective fitted zero pair moved from $-1.99/+8.98$\,MHz in
-the control to $-2.30/+7.81$\,MHz in the worst draw. The
-higher transconductance and loop bandwidth leave more gain near
-the fast phase crossing. The fitted fast roots have no unique
-physical attribution.
+As a secondary diagnostic, the archived fit moved from
+$-1.99/+8.98$\,MHz to $-2.30/+7.81$\,MHz. The fast fitted
+roots cannot be assigned uniquely to individual devices.
 
 \input{sections/editorial_stat_table}
 
 \section{Specification trade-offs and design acceptance}
 \label{sec:accept-final}
+
+\engquestion{Is further optimization justified for this standalone application?}
 
 The designer accepted the frozen C physical implementation for the
 standalone OTA. The 80\,dB minimum gain and 60\,degree minimum PM
@@ -105,14 +119,21 @@ The largest observed C-RC condition-level spread is about
 condition-level spread is 3.809\,mV at 27\,\si{\degreeCelsius}
 and 1.98\,V. These spreads describe the sampled distributions.
 They are distinct from the means and from the observed extrema.
-The designer's GM and bandwidth allowances leave this historical
-offset objective visible.
+The designer's GM and bandwidth allowances leave the offset
+objective visible. Further area and matching improvements may
+reduce random offset, at a cost in gate capacitance and bandwidth.
+Calibration or chopping could address offset in an application with
+room for extra circuitry and switching artifacts. Those options were
+outside the evaluated circuit.
 
 \subsection{Follower replay and feedback counterexample}
+\label{sec:follower-replay}
+\engquestion{Do the samples that miss the 10 dB gain-margin target cause unacceptable follower behavior?}
 
-The compensation behavior quantified in \cref{eq:final-miller-zero}
-affects the archived open-loop response. Functional acceptance considers
-the entire closed-loop fixture.
+Replay measures the follower transient directly. A small reduction
+in archived differential-drive GM alone does not establish how much
+the output will ring or overshoot in the connected circuit.
+The tested configurations included low-margin draws and passing controls.
 
 The archive contains 61 primary follower configurations on 15 saved
 realizations, including every sub-9\,dB draw, plus 12 auxiliary
@@ -139,6 +160,7 @@ under impedance conditions discussed by Middlebrook
 differs from archived OTA differential-drive GM. The example rules
 out transferring the waiver to arbitrary feedback or bias networks.
 
+\input{sections/measurement_variants}
 \finalfigure{editorial-replays-normalized.pdf}{Separate responses from saved worst-GM draw 812018 at 2 pF. Left is the unity follower with a 100 $\Omega$ input source. Right is the separate external feedback stress, with $\beta\simeq3.984$. The same 10 mV input step produces completed output steps of 10.00 mV and 2.51 mV, respectively. Both panels use the same normalized axis, with initial output at 0 percent and final output at 100 percent.}{fig:follower}
 
 \subsection{Rejected alternatives and residual qualification}
@@ -156,11 +178,31 @@ functionality within the existing allocation. A system that requires
 the original bandwidth and statistical stability targets without
 waivers would require an architecture or current-allocation review.
 
-Manufacturing-density applicability, receiving-chip fill,
-post-fill requalification, complete temperature- and lifetime-dependent
-EM/IR qualification and distributed-resistance coverage remain
-integration or tool limitations. No silicon measurements are part
-of this qualification. The archived results and independent
-diagnostics permit bounded conclusions for the tested design and
-bias/feedback assumptions.
+\paragraph{Possible improvements beyond this project (not evaluated).}
+A better-isolated current source or a simple cascode could improve
+rejection of conducted supply disturbances and raise output resistance,
+while changing pole locations and consuming voltage headroom. A
+folded or half-folded first stage can offer more flexibility in
+common-mode range and swing, at the cost of extra bias branches,
+potentially higher current, and additional noise and stability
+checks. Where the signal range permits, a telescopic alternative
+can offer favorable gain and speed per unit current because it reuses
+branch current. Its stacked devices are particularly restrictive
+for swing and headroom
+\cite[lecture 24, pp.~24-3--24-5, 24-11--24-17]{allen2017cascode}\cite[ch.~9, single-stage cascode op amps]{razavi_design_2017}.
+Feasibility at 1.62\,V is unverified. These architectures do not
+guarantee high-frequency PSRR or remove direct capacitive feedthrough.
+
+Layout-only options include reducing bias exposure and direct
+VDD--Vout overlap, checking shield loading, and improving group
+pitch or diffusion sharing. A current-allocation or compensation
+change instead affects transconductance, poles, bandwidth and
+power. Those changes would require their own qualification.
+The designer chose to retain the characterized standalone design
+with its documented limits rather than extend this study to a
+second architecture.
+
+Receiving-chip density, fill, reliability and post-fill review
+remain open, alongside the extraction coverage limitation.
+The qualification is simulation-based.
 \clearpage

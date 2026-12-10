@@ -467,3 +467,16 @@ are complete. The trial keeps the exact approved compensation devices.
 The existing full deterministic, statistical and conditional acceptance
 results belong to Reference C. Keep Reference C as the accepted
 implementation and preserve the separate [compact candidate review](work/layout/ota_approved_implementation/adaptive-C-trial/REVIEW.md).
+
+## Revision B input audit complete
+
+The affected nominal B and dummy-aware B files remain archived. The
+complete Xschem export and the existing corrected nominal runs at
+both loads are the comparison reference. The public nominal table
+already used the corrected results. The legacy plot generator now
+uses the same archive. The final C deterministic, Monte Carlo and
+functional replay circuit bodies passed the audit. Reference C remains
+conditionally accepted. The experimental compact trial remains
+separate. No new simulation or design change was needed.
+See the [netlist impact audit](release/targeted-review/NETLIST_IMPACT_AUDIT.md).
+The rebuilt report is pending designer review.

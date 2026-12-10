@@ -1,7 +1,9 @@
 \subsection{Measurement fixtures and reported quantities}
 \label{sec:measurement-fixtures}
 
-The comparison benches share an ordered DUT interface, the specified
+\engquestion{How are the circuit measurements made without changing the DC bias?}
+
+The transistor-level comparison benches share an ordered DUT interface, the specified
 load, a nominal 0.6\,V input bias and a 500\,nA ideal external bias
 sink. The main fixtures and their interpretation are as follows.
 
@@ -18,27 +20,18 @@ PSRR and noise & For PSRR, an AC supply perturbation drives the follower with th
 \end{tabularx}
 \end{table}
 
-The archived differential-drive GM and the external fixture's injected
+The statistical offset fixture uses the same DC-stabilized
+connection as the open-loop AC panel in \cref{fig:bench-basic}.
+The archived offset estimate is
+$V_o(1+1/|A_0|)-0.6$\,V, from $V_o=A_0(V_{in}-V_o)$
+with positive low-frequency differential gain. It estimates the
+input error at the solved bias and uses the archived 1\,Hz magnitude.
+
+The separate offset, loop-return and bias variants appear in \cref{fig:bench-extended}. The archived differential-drive GM and the external fixture's injected
 voltage-return estimate answer different stability questions
 (\cref{sec:accept-final}). The complete design-to-evidence chain
 keeps the extraction variants and estimated missing resistance
 models separately identified.
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  view/.style={draw=AccentColor,rounded corners=2pt,text width=3.12cm,
-               minimum height=.88cm,align=center,font=\small\sffamily}]
-  \node[view] (a) at (0,0) {C-schematic};
-  \node[view] (b) at (4.2,0) {Extracted devices};
-  \node[view] (c) at (8.4,0) {Devices + coupled C};
-  \node[view] (d) at (12.6,0) {Unmodified Magic RC};
-  \node[view] (e) at (12.6,-1.4) {Separate estimated-R diagnostic};
-  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d);
-  \draw[->,dashed] (d)--(e);
-\end{tikzpicture}
-\caption{Electrical comparisons across matched testbenches. The dashed branch adds independent geometry-based resistance estimates for diagnosis.}
-\label{fig:measurement-views}
-\end{figure}
 \input{sections/measurement_diagrams}
 \FloatBarrier

@@ -76,16 +76,15 @@ def deterministic(root,out):
                                     C_magic_rc=old,C_diagnostic_mesh=new,delta=new-old))
     table(out/"resistance_sensitivity.csv",compare)
     fig,axes=plt.subplots(1,2,figsize=(11,4),layout="constrained")
-    nominal=BASE/"nominal-16s5hakz/cases"
+    nominal=BASE/"review-16s5hakz/cases"
     for ax, cl in zip(axes,(2,4)):
         for directory,label,color in ((nominal/f"A_{cl}p","A schematic","#777777"),
                 (nominal/f"B_{cl}p","B schematic","#55a868"),(nominal/f"E_{cl}p","B Magic RC","#cc79a7"),
                 (FINAL/f"nominal/cases/B_{cl}p","C schematic","#2377a4"),
                 (FINAL/f"nominal/cases/E_{cl}p","C Magic RC","#b65525")):
             trace=directory/"open.dat"
-            if trace.exists():
-                f,gain,_=np.loadtxt(trace,skiprows=1).T
-                ax.semilogx(f,gain,label=label,color=color)
+            f,gain,_=np.loadtxt(trace,skiprows=1).T
+            ax.semilogx(f,gain,label=label,color=color)
         ax.set(title=f"TT, 27 °C, 1.8 V, {cl} pF",xlabel="Frequency (Hz)",ylabel="Open-loop gain (dB)")
         ax.grid(alpha=.22)
         ax.legend(fontsize=8)

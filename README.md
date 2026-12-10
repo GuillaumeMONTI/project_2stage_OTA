@@ -4,13 +4,13 @@ A low-power, PMOS-input operational transconductance amplifier designed as a ref
 
 ## PDF Report
 
-### [Open the interactive PDF report — revision 0.6](https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf)
+### [Open the interactive PDF report — revision 0.7](https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf)
 
 [View the PDF file on GitHub](report/report_project_2stage_OTA.pdf)
 
 The interactive version is recommended for navigating internal section, figure, table, and reference links using your browser's PDF viewer.
 
-[Reproduce and inspect the released evidence](release/REPRODUCIBILITY.md)
+[Reproduce and inspect the released evidence](release/REPRODUCIBILITY.md) · [Revision B comparison input audit](release/targeted-review/NETLIST_IMPACT_AUDIT.md)
 
 | Reference C schematic | Accepted Reference C layout |
 |---|---|

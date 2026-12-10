@@ -129,8 +129,8 @@ def transient():
     save(fig,"replays-normalized")
 
 
-def historical_offset():
-    data = rows(ROOT/"work/montecarlo/iterations/final_CC736_RZ180/mc_results.csv")
+def historical_offset(archive=ROOT / "work"):
+    data = rows(archive/"montecarlo/iterations/final_CC736_RZ180/mc_results.csv")
     samples = np.array([float(r["vos_uv"])/1000 for r in data if r["status"]=="PASS"
                         and float(r["vdd"])==1.8 and float(r["temp_c"])==27])
     assert len(samples)==300
@@ -142,7 +142,7 @@ def historical_offset():
     ax.axvline(mean-spread,ls=":",color=ORANGE,
                label=f"Mean ± 3σ endpoints: {mean-spread:+.2f}, {mean+spread:+.2f} mV")
     ax.axvline(mean+spread,ls=":",color=ORANGE)
-    ax.set(title=f"Historical A · 1.80 V, 27 °C · 3σ = {spread:.2f} mV",
+    ax.set(title=f"Revision A · 1.80 V, 27 °C · 3σ = {spread:.2f} mV",
            xlabel="Input-referred offset (mV)",ylabel="Samples")
     ax.legend(loc="upper right",fontsize=8)
     ax.grid(alpha=.2)

@@ -198,34 +198,59 @@ Record any report corrections and confirm that the original specifications,
 all observed misses and the accepted waiver boundaries are visible.
 Approval of the review PDF is a separate publication decision.
 
-## Figure-by-figure interpretation for revision 0.6
+## Figure-by-figure interpretation for the 0.7 review
 
 | Figure | What to look for |
 |---|---|
 | 1 — Project orientation | Read the six stages as a navigation map. The full workflow and its feedback loops are Figure 27. |
 | 2 — Conceptual OTA | Follow the differential input to the single-ended first-stage node, the inverting output stage and the series Miller link. Symbols give connectivity without dimensions. |
-| 3 — Ideal equivalent | Locate the two transconductances and finite output resistances. Compare the idealized element model with the physical schematic in Figure 5. |
+| 3 — Ideal equivalent | Locate the two transconductances and finite output resistances. Compare the idealized element model with the physical schematic in Figure 6. |
 | 4 — Ideal frequency response | Compare how load changes the second-pole behavior and how the series resistor changes crossover phase. Ideal curves exclude the extracted network. |
-| 5 — Historical A schematic | Trace the original transistor connections and original compensation. Use Figure 17 for final Reference C. |
-| 6 — Historical resistor sweep | Compare historical A AC responses at 4 pF. The result is not the final RC resistor sensitivity in Figure 24. |
-| 7 — Historical A offset | Read spread and mean separately. Compare the historical 300-draw study with the final C view in Figure 25. |
-| 8 — Historical A gain | Use the spread to understand model variation without interpreting its tails as guaranteed yield. |
-| 9 — Height-constrained floorplan | Read the candidate placements and allocated channels. These are exploratory dimensions. |
-| 10 — Co-optimized floorplan | Identify the compact passive region and its adjacency to first and second stages. Keep the planning envelope separate from the GDS footprint. |
-| 11 — Matching-site patterns | Count the active A/B and branch 0/1/2 sites and distinguish the contacted D sites. VCM belongs to the PDIFF source and well, VDD to PTAIL, and GND to the NLOAD substrate. |
-| 12 — Routing panels | Compare M1 access, M2 spines, upper-metal power use and paired input escapes. The enlarged input panel shows the repeated routing motif. |
-| 13 — Unused-area screen | Identify protected/reserved regions first. The remaining highlighted regions still require legal placement and routing. |
-| 14 — Miller partition | Both capacitors of the split version share the same two plate nets and one series resistor. |
-| 15 — Adaptive plans | Compare group reservations at the same scale. PTAIL and NLOAD shrink while the compensation components remain equivalent. |
-| 16 — Exported layout comparison | The complete and DIFF-only panels use the same scale. DIFF-only isolates true placement; complete views show routing constraints that the active layer omits. |
-| 17 — Reference C schematic | Follow the actual nets and group outlines. Detailed matching instructions are separated from the schematic to preserve legibility. |
-| 18 — Extraction views | The matched fixtures compare schematic, device, capacitance and RC views. The estimated-R diagnostic is a separate branch. |
-| 19 — Main measurement circuits | Identify which sources are active for differential AC, transient, PSRR and noise. In the AC figure the inductor acts at DC and the capacitor provides the AC reference. |
-| 20 — Statistical and feedback fixtures | Follow the offset DC feedback, the series return probe and the bias shunt. The stress loop and the archived differential-drive bench measure different quantities. |
-| 21 — Open-loop gain and phase | Read both rows for each load. The lower row is essential when comparing phase at the magnitude crossing. |
-| 22 — PVT envelopes | Each vertical interval is the minimum-to-maximum of all 45 PVT results at that load. It is not a probability band. |
-| 23 — PSRR response | Compare archived fixture curves versus frequency. Use the numerical sensitivity table to distinguish direct VDD coupling from the bias paths. |
-| 24 — Independent resistor sweep | The panels show different limiting conditions. Higher resistance can improve hot heavy-load PM and nominal UGF while lowering cold light-load GM. |
-| 25 — Final 4 pF histograms | Compare equal bin edges across two independently seeded views. Use the nominal 4 pF statistics table for numerical means and spreads. |
+| 5 — Main measurement circuits | Identify which sources are active for differential AC, transient, PSRR and noise. In the AC figure the inductor acts at DC and the capacitor provides the AC reference. |
+| 6 — Revision A schematic | Trace the original transistor connections and original compensation. Use Figure 18 for final Reference C. |
+| 7 — Historical resistor sweep | Compare Revision A AC responses at 4 pF. The four colored markers identify separate unity crossings and measure phase margin against −180°. The final RC resistor sensitivity appears in Figure 23. |
+| 8 — Revision A offset | Read spread and mean separately. Compare the historical 300-draw study with the final C view in Figure 24. |
+| 9 — Revision A gain | Use the spread to understand model variation without interpreting its tails as guaranteed yield. |
+| 10 — Height-constrained floorplan | Read the candidate placements and allocated channels. These are exploratory dimensions. |
+| 11 — Co-optimized floorplan | Identify the compact passive region and its adjacency to first and second stages. Keep the planning envelope separate from the GDS footprint. |
+| 12 — Matching-site patterns | Count the active A/B and branch 0/1/2 sites and distinguish the contacted D sites. VCM belongs to the PDIFF source and well, VDD to PTAIL, and GND to the NLOAD substrate. |
+| 13 — Routing panels | Compare M1 access, M2 spines, upper-metal power use and paired input escapes. The enlarged input panel shows the repeated routing motif. |
+| 14 — Unused-area screen | Identify protected/reserved regions first. The remaining highlighted regions still require legal placement and routing. |
+| 15 — Miller partition | Both capacitors of the split version share the same two plate nets and one series resistor. |
+| 16 — Adaptive plans | Compare group reservations at the same scale. PTAIL and NLOAD shrink while the compensation components remain equivalent. |
+| 17 — Exported layout comparison | The complete and DIFF-only panels use the same scale. DIFF-only isolates true placement; complete views show routing constraints that the active layer omits. |
+| 18 — Reference C schematic | Follow the actual nets and group outlines. Detailed matching instructions are separated from the schematic to preserve legibility. |
+| 19 — Extraction views | The matched fixtures compare schematic, device, capacitance and RC views. The estimated-R diagnostic is a separate branch. |
+| 20 — Open-loop gain and phase | Read both rows for each load. The lower row is essential when comparing phase at the magnitude crossing. |
+| 21 — PVT envelopes | Each vertical interval is the minimum-to-maximum of all 45 PVT results at that load. It is not a probability band. |
+| 22 — PSRR response | Compare archived fixture curves versus frequency. Use the numerical sensitivity table to distinguish direct VDD coupling from the bias paths. |
+| 23 — Independent resistor sweep | The panels show different limiting conditions. Higher resistance can improve hot heavy-load PM and nominal UGF while lowering cold light-load GM. |
+| 24 — Final 4 pF histograms | Compare equal bin edges across two independently seeded views. Use the nominal 4 pF statistics table for numerical means and spreads. |
+| 25 — Statistical and feedback fixtures | Follow the offset DC feedback, the series return probe and the bias shunt. The stress loop and the archived differential-drive bench measure different quantities. |
 | 26 — Follower versus counterexample | Compare unity follower and external stress for the same worst archived draw. Both panels share a percent-of-completed-step scale. The unity follower moves 10.00 mV and the stress fixture moves 2.51 mV. |
-| 27 — Full workflow | The dashed links show redesign, physical fixes and qualification feedback. The adjacent tables locate designer decisions and deliverables. |
+| 27 — Full workflow | The dashed links show redesign, physical fixes and qualification feedback. The numbered sequence locates designer decisions and deliverables. |
+
+### Short worked checks for the 0.7 review
+
+**Why is the first non-dominant pole target not exactly twice crossover?**
+With a dominant pole already contributing −90°, a 60° margin gives the added pole only 30° of phase lag. Thus ωu/ωp2 ≤ tan(30°) = 1/√3. Two is a conservative round number in this model. A ratio of 2.2 gives about 65.6° in the two-pole model. Allen's approximate rule assumes the remaining roots have magnitudes at least ten times the angular gain-bandwidth frequency. Divide angular frequency by 2π for hertz. With 5 µS, 4 pF and 0.8 pF, that guard gives 55 µS. See report §§3.4 and 4.3. [Allen, Lecture 23, pp. 23-7, 23-9–23-10, and 23-20–23-21](https://aicdesign.org/wp-content/uploads/2018/08/lecture23-160311.pdf)
+
+**What were the output resistances in the ideal figure?**
+A 43.5 dB stage gain is about 150 V/V. Dividing by 5 µS gives about 30 MΩ, close to the archived 29.7 MΩ. The 43.7 dB output target is about 153 V/V. Dividing by 54.4 µS gives about 2.81 MΩ. Each is a stage equivalent. In the 4 pF ideal case 1/gm2 = 18.4 kΩ moves the zero to infinity. Adding 1/(CMILLER ωp2) ≈ 91.9 kΩ places it near the ideal output pole at 2.16 MHz. At 4 pF the 18.4 kΩ null leaves output-pole lag (67.4° PM, 909.1 kHz UGF). Moving the zero near that pole at 110 kΩ gives 90.1° and 985.2 kHz in the saved ideal run. Alignment varies with bias, load and parasitics. The resistor-pole capacitance C1 is the reduced-model first-stage-node capacitance, excluding CMILLER. C uses the independently qualified 115.045 kΩ nominal modeled value.
+
+**What does four thermal voltages mean?**
+At 27 °C, UT ≈ 25.9 mV and the reverse term exp(−4) is 1.83%. The follow-up measured final Revision A PDIFF_P at |VGS| = 0.802 V, |VDS| = 0.775 V and gm/ID = 19.96 V⁻¹. A fixed-drain-bias sweep of one identical unit reached about 30 V⁻¹ at picoampere current and about 20 V⁻¹ at the circuit bias. That supports a transition away from the low-current exponential limit, even with model |VTH| ≈ 1.028 V. At 1.62 V and −40 °C in TT models, raising the input from 0.15 V to 0.90 V collapses PTAIL_1 headroom. The checks do not qualify a swing range. [Enz, Krummenacher, and Vittoz](https://doi.org/10.1007/BF01239381)
+
+**Why did early length refinement help?**
+The 10 µm-wide NFET characterization at 0.9 V drain bias gives 1.764 µA/µm near the original 15 V⁻¹ efficiency target. At 250 nA this asks for 0.142 µm, below the 0.42 µm generator floor. The recovered common fixture gives 78.63, 79.22 and 81.81 dB for 0.42/1, 0.45/1 and 0.60/2 µm. Between the second and third cases, NLOAD_1 output resistance rises from 25.32 to 31.17 MΩ despite the decrease in transconductance. The original justification for choosing the 0.45 µm width is undocumented. Reconstructing the gain explains the engineering difference without inventing intent.
+
+**How do the two capacitance tables answer different questions?**
+The 38.840 fF out_s1–net1 entry is counted once in the pair inventory. It also contributes to the incident total at both endpoints. For out_s1, 8.427 + 91.010 = 99.437 fF. The other net moves, so that total is not an AC-ground load. R435 is a separate 1.18653 MΩ local substrate branch. Use a nodal resistance calculation for an effective terminal resistance.
+
+**What happened when the two direct supply paths were tested?**
+At 1 MHz and 4 pF, C-schematic gives 57.25 dB and C-RC gives 44.89 dB. The follow-up first isolated VDD–out_s1 and VDD–Vout. Removing the 0.02351 fF first-stage term gives only +0.00122 dB at 1 MHz but +0.188 dB at 100 kHz in ideal bias. Halving 5.81571 fF at VDD–Vout gives +0.550 dB at 1 MHz. Removing both gives +1.131 dB. Coupling current scales with frequency, capacitance and both endpoint phasors. The transfer from each injected current to Vout depends on the circuit.
+
+The matched bias tests show +3.374 dB with ideal bias, +3.231 dB with a tracking 1 MΩ reference, and −0.022 dB with a fixed 1 MΩ reference when the three bias terms are halved together. These are fixture-dependent sensitivities. The recommendation is to keep Reference C and assess the receiving system’s bias source before any rerouting. [Targeted evidence](release/targeted-review/README.md)
+
+**Why did passing deterministic margins still lead to replays?**
+All deterministic C-RC cases pass the original GM and PM criteria. The combined statistical library still produces 133 misses of 10 dB, all at cold 2 pF. A sampled minimum of 8.850 dB is evidence for this model and population. The 61 replay configurations test follower behavior, while the separate stress fixture shows about 39.3° PM and about 72% overshoot. That counterexample prevents applying the 8 dB archived-GM allowance to a different loop. See §§10–11 and [the acceptance record](FINAL_ACCEPTANCE.md).

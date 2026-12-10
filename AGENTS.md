@@ -142,3 +142,5 @@ The standalone NLOAD NMOS mirror and PDIFF PMOS matching array are verified buil
   respect to workflows.
 
 - For each public report, use the [verified report font policy](report/FONT_POLICY.md). Independently audit fonts in imported figures and the compiled PDF, and record the embedded font inventory and PDF checksum.
+
+- Before a schematic or extracted comparison campaign, validate each prepared circuit body against its approved representation with a continuation-aware SPICE check. Audit ordered ports, terminals, models and device parameters including W, L, m, mult and nf. Record hashes for prepared decks and require a new verified checkpoint when inputs change. Use `scripts/spice_consistency.py` for direct-copy checks and validate simulator libraries and fixture configuration separately.
