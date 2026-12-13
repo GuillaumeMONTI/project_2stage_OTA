@@ -1,0 +1,53 @@
+The archived OTA08-RB campaign used 300 combined draws per
+voltage/temperature cell. Its 2.962\,mV largest conditional offset
+bound and 55.957-degree statistical minimum PM remain rollback results
+(\cref{app:g-rb-mc}).
+
+\subsection{Candidate 3 combined process and mismatch evidence}
+\label{sec:compact-pooled-mc}
+All 2,700 distinct draws (300 in each V/T cell) provide two evaluable
+load endpoints with no missing, invalid or duplicate draws. Fixed
+parasitics, the ideal bias model and a finite equally weighted mixture
+limit inference to the simulated scope. Both loads independently
+pass with pooled MC offset bound $|\mu|+3\sigma$ (2,700 draws) of
+2.729228 mV. Pooled $3\sigma$ spread is 2.605829 mV and mean
+is +0.123399 mV. Mean $\pm3\sigma$ is [$-2.482430$, $+2.729228$] mV.
+Observed signed extrema are $-2.792539$ and $+3.710936$ mV, with maximum
+magnitude 3.710936 mV and zero excursions beyond $\pm5$ mV.
+Both calculations are retained. The maximum difference between paired
+offsets is $6.8850\times 10^{-5}$ µV, below the 0.001 µV display tolerance.
+The observed maximum differs from the statistical bound. This mixture
+does not establish Gaussian yield or a condition-specific guarantee.
+Historical per-cell bounds in \cref{app:g-rb-mc} use a different aggregation.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.79\linewidth]{figures/closure/compact-offset.pdf}
+\caption{C3-RC signed offset pool with mean, mean $\pm3\sigma$ and
+$\pm5$ mV boundaries. The verified numerical agreement of both paired loads
+permits a shared display.}
+\end{figure}
+The largest conditional bound is about 2.9184\,mV. See \cref{tab:g-compact-offset} for all nine cells at both loads.
+
+\begin{table}[htbp]\centering\small
+\caption{C3-RC conditions of statistical minima. The 4 pF gain, UGF and PM
+minima are 86.781 dB, 308.950 kHz and 58.665°. The minimum GM is 14.097 dB.
+Unit x6 is PTAIL\_1, with 146.162 mV signed drop and +48.273 mV model margin
+at seed 810165. The former 60-degree envelope comparison has 14 MC misses.}
+\input{generated/compact-mc-extrema}
+\end{table}
+\Cref{fig:g-compact-mc} shows the paired gain, UGF, PM and GM distributions; the main-text minima identify the limiting seeds and conditions.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.88\linewidth]{figures/closure/compact-follower.pdf}
+\caption{C3-RC follower replays for deterministic and MC worst PM and GM.
+The step directions are both visible. Each replay spans 26 µs with
+10 µs observation plateaus.}
+\end{figure}
+\Cref{tab:g-compact-follower} gives both edges, step sizes, peak overshoot, plateau tracking and late ripple for all four configurations.
+
+All sixteen edges settle within the measured plateaus, with maximum
+3.980 µs for 10 mV and 6.630 µs for 300 mV. Worst overshoot is
+12.872\% on the 10 mV hot SS falling edge. The largest late-window residual
+is 0.652 µV peak-to-peak. No sustained oscillation is observed within the
+26 µs fixture. Static tracking error remains separate from settling and
+reaches 935.818 µV on the MC 300 mV falling edge. Neither overshoot nor
+tracking is assigned an extra numerical acceptance limit here.

@@ -1,0 +1,32 @@
+\begin{circuitikz}[font=\small]
+\fill[blue!5] (0,0) rectangle (6.6,1.3);
+\fill[gray!9] (0,1.3) rectangle (6.6,3.0);
+\draw (0,1.3)--(6.6,1.3);
+\node[font=\scriptsize] at (5.16,.52) {substrate / well};
+\node[font=\scriptsize] at (1.55,2.60) {interlayer dielectric};
+\fill[green!18] (.8,.92) rectangle (1.7,1.3);
+\fill[green!18] (2.9,.92) rectangle (3.8,1.3);
+\node[below] at (1.25,.95){source DIFF};
+\node[below] at (3.35,.95){drain DIFF};
+\fill[orange!35] (2.07,1.34) rectangle (2.55,1.64);
+\node[above] at (2.31,1.66){POLY gate};
+\draw[engfocus] (.55,.44) rectangle (4.11,2.06);
+\node at (2.35,.2){BSIM boundary: $W,L,A_D,P_D,A_S,P_S$};
+\fill[gray!45] (3.22,1.3) rectangle (3.48,2.06);
+\node[right] at (3.48,1.86) {LICON};
+\draw[line width=2pt] (3.06,2.09)--(4.46,2.09) node[right]{LI};
+\fill[gray!45] (4.11,2.1) rectangle (4.33,2.56);
+\node[right] at (4.33,2.35){MCON};
+\draw[line width=3pt,blue!50!black] (3.48,2.62)--(4.65,2.62);
+\draw[line width=3pt,blue!50!black] (5.59,2.62)--(6.50,2.62);
+\node[above,font=\scriptsize] at (3.98,2.70) {M1: $a$};
+\node[above,font=\scriptsize] at (6.03,2.70) {M1: $b$};
+\draw[<->,EngineeringFail] (4.69,2.62)--(5.55,2.62) node[midway,above]{$C_{ab}$};
+\draw[<->,EngineeringFail] (5.9,1.32)--(5.9,2.55) node[midway,right]{$C_{sub}$};
+\node[anchor=west] at (7.5,3.54){Compact model: $X_M$};
+\draw (7.7,2.60) node[left]{$a$} to[R,l=$R_{wire}$] (12.7,2.60) node[right]{$a'$};
+\draw (8.75,2.60) node[circ]{} to[C,l=$C_{ab}$] (8.75,1.10) node[below]{$b$};
+\draw (11.4,2.60) node[circ]{} to[C,l=$C_{sub}$] (11.4,1.10) node[ground]{};
+\node[anchor=west,align=left] at (7.65,.34){Device-only: $X_M$\quad $+$C: add $C_{ab}$ and $C_{sub}$};
+\node[anchor=west] at (7.65,-.10){$+$RC: split $a$ with $R_{wire}$};
+\end{circuitikz}

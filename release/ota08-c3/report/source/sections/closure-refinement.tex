@@ -1,0 +1,109 @@
+\subsection{PVT-driven sizing refinement and headroom optimization}
+\label{sec:final-headroom-refinement}
+\textbf{What changed when the nominal design was tested at its cold limit?}
+
+The original $g_m/I_D$ lookup gave 88.98\,\si{\micro\metre} per input side at nominal bias. Reference C implemented 88.8\,\si{\micro\metre}. Extended characterization found a separate limitation at SNFP, $-40\,^\circ$C, 1.62\,V and 0.60\,V input bias. The Reference C schematic gave 42.898\,mV physical $V_{SD}$ on \texttt{PTAIL\_1}, against 90.795\,mV model $|V_{DSAT}|$. Its saturation margin was $-47.897$\,mV. The extracted deck gave 42.795\,mV physical headroom. The close agreement located the main problem in the bias point rather than the routing.
+
+
+\begin{table}[htbp]\centering\small
+\caption{Three Reference C schematic failures on PTAIL\_1 out of 45 tested
+PTAIL\_1 operating points. Each failed the physical and model gates. The worst
+RC point was independently reproduced at SNFP.}
+\input{generated/closure-original-floor}
+\end{table}
+
+\begin{center}
+\small
+Nominal lookup $\rightarrow$ cold voltage budget $\rightarrow$ load and input sizing
+$\rightarrow$ DC gate $\rightarrow$ stability and mismatch $\rightarrow$ layout and extracted qualification
+\end{center}
+
+The signed voltage budget in \cref{fig:upper-icmr} gives
+$V_{SD}=V_{DD}-V_{G,\mathrm{in}}-V_{SG,\mathrm{pair}}$.
+A 100\,mV floor at 1.62\,V leaves 0.920\,V for $V_{SG}$ with the input gate near 0.60\,V. The recovered lookup required about 0.999\,V to sustain the intended 250\,nA per branch at the cold point. That forced-current estimate describes a different operating point from the observed current-starved Reference C tail, which supplied about 301\,nA in total. All three Reference C schematic failures are also on the
+non-saturated (linear/triode) side of the compact-model boundary.
+At fixed gate bias the magnitude of the drain current depends more
+strongly on $V_{SD}$ in this region, so PTAIL\_1 loses effective output
+resistance and cannot mirror the 500 nA reference accurately.
+This classification follows $|V_{DSAT}|$ and the signed physical drain
+voltage. At cold SNFP the saved Reference C schematic
+$g_{ds}$ is 4.793\,µS ($r_o\simeq209$\,k$\Omega$).
+OTA08-RB's tail probe gives 0.670\,µS ($r_o\simeq1.49$\,M$\Omega$).
+These are small-signal model derivatives at their respective operating
+points. The matched RC current and voltage comparison below separates
+the bias recovery from schematic-versus-extracted differences. Weak, moderate and strong inversion describe channel charge and transconductance efficiency. Any of them can occur on the saturation side of the model boundary. The nominal OTA08-RC input units have measured $g_m/I_D$ of 23.98--23.99 V$^{-1}$. This describes their transconductance efficiency independently of their drain-saturation margins.
+
+Changing the NMOS load first lowered the diode-node voltage and released drain headroom for the PMOS pair. The tail headroom still depended on the pair's common-source voltage. Tail mirror scaling affected required model headroom and the resulting current, with limited direct leverage on the voltage budget. A wider standard-threshold pair reduced the required $V_{SG}$. The 0.70\,\si{\micro\metre} length and 48 units per side offered a practical area and gain compromise among the screened 0.65, 0.70 and 0.80\,\si{\micro\metre} options. High-width alternatives imposed larger channel area and capacitive loading. The comparison retained the same 500\,nA reference, source-connected pair bulks and 1:1:6 PMOS mirror.
+
+\begin{table}[htbp]\centering\small
+\caption{Functional per-unit geometry, with one finger per unit. Width and length are in \si{\micro\metre}. Multiplicity is counted once.}
+\begin{tabular}{lrrrr}
+\toprule
+Device group & C $W/L$ & C units & Selected $W/L$ & Selected units\\
+\midrule
+NLOAD\_0 and NLOAD\_1, each & 3.6/12 & 1 & 1.8/12 & 2\\
+NLOAD\_2 & 3.6/2 & 2 & 1.8/2 & 4\\
+PDIFF\_N and PDIFF\_P, each & 7.4/1 & 12 & 7.4/0.70 & 48\\
+PTAIL\_0, PTAIL\_1, PTAIL\_2 & 1.76/1 & 1/1/6 & 1.76/1 & 1/1/6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first selected compensation, 1.4\,pF and 70\,k$\Omega$, failed statistical gain margin. Cold seeds 800002 and 800009 gave 9.734 and 9.820\,dB at 2\,pF. Changing to 1.8\,pF and 35\,k$\Omega$ raised the first seed to 17.345\,dB before segmentation. After the approved NMOS split, all 405 deterministic schematic cases and 2,700 combined schematic draws passed. The schematic statistical minima were 86.717\,dB gain, $62.523^\circ$ PM and 16.587\,dB GM, with worst offset bound 3.680\,mV. Those results qualify the schematic and the following section qualifies its physical realization.
+
+
+At the fixed cold condition, increasing all NMOS widths by 10\% moved the
+diode node from 590.552 to 585.779\,mV. Across the PVT matrix, the input
+drain-headroom minima improved by about 7.8\,mV on both sides. Even doubling
+the NMOS width raised cold tail headroom by only about 27\,µV while the
+modeled NLOAD\_2 gate capacitance rose from 79.72 to 150.45\,fF. The chosen design
+retains the original effective load ratios and tail sizes.
+
+\begin{table}[htbp]\centering
+\caption{Saved schematic comparison. The first three options cover 405 AC
+case-load rows each. The doubled-tail case covers 12. All cover 45 DC cases.
+The displayed offset results use 72 mismatch-only draws per option across
+screened conditions. Separate 24-draw combined cold probes for the 0.70
+and 0.80 options gave preliminary combined offset bounds of 3.32 and 3.09 mV, respectively. Neither screen substitutes for final qualification. Channel and MIM plate areas are geometry proxies.}
+{\footnotesize\setlength{\tabcolsep}{3pt}\input{generated/closure-screen}}
+\end{table}
+The 0.70\,µm option trades the smallest MOS area for gain, offset and
+cold headroom, with less area and better nominal midband PSRR than the
+0.80\,µm option. The 70-unit doubled-tail candidate cost 1,874\,µm$^2$ of
+MOS area and lost up to 18.80 dB in the sampled PSRR comparison.
+In the matched 80-unit control, doubling the tail moved cold $V_{SD}$
+from 96.786 to 95.86 mV and the model limit from about 90.80 to 70.0 mV.
+That change still missed the independent 100 mV floor.
+
+\begin{figure}[htbp]\centering\small
+\begin{tabular}{@{}c@{\qquad}l@{}}
+$V_{DD}=1.62$ V & PTAIL\_1 source and bulk\\
+$\downarrow\, V_{SD,\mathrm{tail}}$ & Independent floor: 100 mV\\
+VCM & PTAIL\_1 drain and input-pair source/body\\
+$\downarrow\, V_{SG,\mathrm{pair}}$ & Budget: 0.920 V, forced 250 nA lookup: 0.999 V\\
+$V_{G,\mathrm{in}}\simeq 0.60$ V & Input gate\\
+\end{tabular}
+\medskip
+
+\begin{tabular}{@{}lrl@{}}
+Reference C RC & 42.795 mV & \rule{17.1mm}{1.1ex}\\
+OTA08-RB & 109.418 mV & \rule{40mm}{1.1ex}\rule{.4pt}{2ex}\rule{3.77mm}{1.1ex}\\
+\end{tabular}
+\caption{Cold SNFP voltage budget. Bar lengths are proportional to measured
+physical $V_{SD}$. The tick marks 100 mV. Model limits are 90.789 mV for
+Reference C and 90.762 mV for OTA08.}
+\end{figure}
+The extracted tail floor margin improved from $-57.205$ to $+9.418$ mV and
+its saturation margin from $-47.994$ to $+18.656$ mV. Current recovered
+from 300.76 to 452.55 nA (60.15\% to 90.51\% of reference current).
+The wider input bank lowers required $V_{SG}$ and internal VCM.
+The unchanged tail passes with nearly the same model $|V_{DSAT}|$.
+Per input side, total width is 355.2 µm and effective $W/L$ is 507.43.
+The unit width is below the preferred 10 µm. The mirror retains its inherited 12 µm length.
+
+For the selected compact C3-RC view, cold SNFP at 1.62 V retains
+109.586 mV signed PTAIL\_1 headroom, +18.779 mV saturation margin and
+453.212 nA tail current. The corresponding OTA08-RB values are
+109.418 mV, +18.656 mV and 452.55 nA. These small changes compare two
+already redesigned extractions. The large recovery over Reference C
+comes from lower required input-pair gate drive.

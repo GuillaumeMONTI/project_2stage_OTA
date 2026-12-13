@@ -1,0 +1,10 @@
+{
+  "original_review_zip_sha256": "e75530ba251585038d8e38cf2cf30eb153e87df8c0fb77fd1caaa062f7f9bb0f",
+  "original_script_sha256": "c2dac61300dc72926e0dfc3aa3e6d0282ecee64559be08c03028ffc83baa27a8",
+  "changes": [
+    "Locate published GDS and three report databases relative to the script",
+    "Write all diagnostic outputs to a new caller-supplied scratch directory"
+  ],
+  "executed_in_stage3a": false,
+  "distribution": "Adapted checker is held outside public payload; this record identifies the preserved archive."
+}

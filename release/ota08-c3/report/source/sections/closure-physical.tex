@@ -1,0 +1,162 @@
+\subsection{OTA08-RB and the routing redesign to Candidate 3}
+\label{sec:closure-physical}
+\textbf{What did the routed implementation change?}
+
+The preceding \cref{fig:adaptive-gds} compares Reference C with its
+unselected compact trial. Both are historical 24-unit input layouts.
+The cold-headroom investigation (\cref{sec:final-headroom-refinement})
+led to a new schematic, floorplan and routing. Each PDIFF side went
+from 12 units of 7.4/1\,µm to 48 of 7.4/0.70\,µm (4 by 6 to 6 by 16
+across both sides). The load was resegmented for common-centroid
+placement and the Miller network changed from about 885\,fF /
+115\,k$\Omega$ to 1.8\,pF / 35\,k$\Omega$ with a larger MIM.
+Tail sizes were unchanged. The rollback floorplan stacks PTAIL,
+NLOAD and Miller on the right of the larger input bank. The historical
+NLOAD was at the bottom. The later OTA08 floorplan trials were
+evaluated for the new device and passive reservations.
+
+The matching array instantiates the 96 functional PDIFF units as six rows by 16 columns. The NMOS array uses the pattern
+\texttt{DDDD / CABC / CBAC / DDDD}.
+A and B are the two common-centroid mirror devices. C is the functional second-stage load. Its drain is Vout, gate is out\_s1, and source and bulk are GND. D is the grounded matching dummy. The effective NMOS sizing ratio is $0.30:0.30:3.60$. The 30 by 29.670\,\si{\micro\metre} MIM and 0.35\,\si{\micro\metre} high-poly resistor with 6.020\,\si{\micro\metre} effective model length realize the approved compensation. The layout preserves separate PDIFF and PTAIL n-well domains.
+
+
+\begin{figure}[htbp]\centering\small
+\begin{tabular}{ccc}
+PDIFF (VCM) & PTAIL (VDD) & NLOAD (GND)\\
+\texttt{NPNPNPNPNPNPNPNP} & \texttt{22} & \texttt{DDDD}\\
+\texttt{PNPNPNPNPNPNPNPN} & \texttt{21} & \texttt{CABC}\\
+\texttt{NPNPNPNPNPNPNPNP} & \texttt{02} & \texttt{CBAC}\\
+\texttt{PNPNPNPNPNPNPNPN} & \texttt{22} & \texttt{DDDD}\\
+\texttt{NPNPNPNPNPNPNPNP} &&\\
+\texttt{PNPNPNPNPNPNPNPN} &&\\
+\end{tabular}
+\caption{OTA08 site order from the placement manifest. N/P are the input
+branches, and 0/1/2 denote the reference, input and output tail devices.
+Each dummy group ties all terminals to the stated domain. The NMOS side
+loads C have separate active drain and gate nets. Site labels show placement
+order; the different channel lengths have different mask geometry.}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/closure/selected-layout.png}
+\caption{Historical OTA08-RB 6 by 16 GDS, 119.86 by 85.25 µm (10,218.07 µm$^2$). The input array, mirror and output grouping, well isolation and Miller elements define the routed footprint.}\label{fig:closure-selected-layout}
+\end{figure}
+
+The footprint is $119.86\times85.25$\,\si{\micro\metre}, or 10,218.07\,\si{\micro\metre\squared}, 69.06\% larger than Reference C. The larger PDIFF array, necessary tap and routing access, and larger MIM account for the principal growth. A second verified route was larger at 10,395.12\,\si{\micro\metre\squared}. The two later compaction trials occupied 10,170.94 and 10,638.50\,\si{\micro\metre\squared}. Both failed DRC and LVS, with incorrect extracted input connectivity. The smaller trial also had 26 reported VDD routing opens. The designer selected the already verified 6 by 16 route.
+
+Magic and independent KLayout DRC reported zero findings within their applied rule scope. Netgen LVS matched uniquely. The independent geometry audit checked 184 MOS channels, including 112 functional units and 72 tied dummies, plus two modeled passives. Matching extraction used a device-only view, a capacitance-only view and the distributed RC deck. Distributed resistance remains incomplete on \texttt{net1} and \texttt{Vout}.
+
+\begin{table}[htbp]\centering\small
+\caption{OTA08 input routing and extraction. Incident capacitance counts eligible capacitors touching a logical net; mutual coupling is one shared term. The resistance is the median solved pin-to-gate value.}
+\begin{tabular}{lrr}\toprule
+ & Vin\_P & Vin\_N\\\midrule
+M1 centerline (\si{\micro\metre}) & 104.24 & 104.79\\
+M2 centerline (\si{\micro\metre}) & 905.52 & 775.60\\
+VIA1 cuts & 64 & 64\\
+Incident capacitance (fF) & 227.22 & 214.76\\
+Median pin-to-gate resistance ($\Omega$) & 458.12 & 454.48\\\bottomrule
+\end{tabular}
+\end{table}
+
+The inputs share 62.90\,fF of mutual coupling and have a 129.92\,\si{\micro\metre} M2 length difference. Offset and follower tests include those extracted parasitics. The driven input in the follower test has an ideal voltage source. A receiving circuit with unequal source impedances can see a different response.
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{figures/closure/same-scale-layouts.png}
+\caption{Historical Reference C (left, 73.77 by 81.93 µm, 6,043.98 µm$^2$) and OTA08-RB (right, 119.86 by 85.25 µm, 10,218.07 µm$^2$) on common axes, with each lower-left boundary at the origin.
+Lower panels show active and tap outlines. Upper panels add wells and selected metal outlines.}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.82\linewidth]{figures/closure/corridor-map.png}
+\caption{OTA08-RB audit using actual GDS mask projections and frozen protected reservation rectangles.
+Orange marks analyzed corridors. Blank space is a geometric proxy.}
+\end{figure}
+
+The 5.05 µm horizontal reservation gap separates the PDIFF bank from the right-hand stack.
+The sections facing NLOAD and PTAIL show one and three M1 crossings, respectively. The Miller-facing
+cross-section is clear of projected metal, but shortening that segment alone leaves
+the outer footprint fixed. Deleting the entire horizontal gap would save only 4.21\%
+at fixed height, before providing any legal clearance or routing capacity.
+The two 3.75 µm vertical interfaces show two and four M2 crossings. These are observed straight-crossing counts. Spare legal routing capacity was not established. Lowering NLOAD alone does not move
+the top rail, the Miller boundary or the input routes. Lowering PTAIL requires supply,
+well and input-bus clearance and reconnection. Edge-aligning an already right-side NLOAD
+could move a pocket without reducing the boundary. All three proposals stopped at the
+placement audit. The old failed routes remain separate evidence.
+
+The disjoint GDS-box partition is 7,742.78 µm$^2$ in group reservations
+(including passive keepouts, guards and access), 376.77 µm$^2$ in the union
+of lower and supply metal projected outside them, and 2,098.52 µm$^2$ residual.
+Most residual space lies inside the edge rails. The connected boundary slivers
+total 23.54 µm$^2$ and contain no verified 0.25 by 0.25 µm grid-aligned free tile.
+These results do not establish parent-level placement legality. The geometry
+audit records masks, cross-sections and the reservation definition. The verified route was retained at that stage with unchanged area and routing.
+Those local placement trials set the baseline for the later routing redesign.
+
+\subsubsection{Routing redesign and selected actual masks}
+With local placement compaction exhausted, Candidate 3 replaced the old
+vertical input spines with horizontal row collection. Internal PDIFF ports
+face right into the PTAIL, NLOAD and Miller stack. Vin\_N and Vin\_P escape left
+independently. No inter-block signal conductor occupies the regions above or
+below PDIFF within its horizontal projection. Perimeter supply and the right
+stack extend 11.26 µm above and 1.75 µm below that local crop.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/closure/compact-three.pdf}
+\caption{Actual routed GDS boundaries and mask outlines, on common physical
+axes. Reference C, OTA08-RB and selected Candidate 3 are three distinct
+implementations. At the same scale, the routing redesign reduces width by
+15.46 µm and height by 7.08 µm versus OTA08-RB.}
+\label{fig:compact-actual}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{figures/closure/compact-c3-full.pdf}
+\caption{Selected Candidate 3 full-layout view derived from the frozen routed GDS.
+Mask coordinates are in µm. The outer bounds are 104.40 by 78.17 µm
+(8,160.95 µm$^2$). Callouts locate device groups, the Miller network, and
+external ports.}
+\label{fig:compact-c3-full}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Measured compact local mask extents. Local reductions compare their
+respective baseline crops and do not sum to the top-level area reduction.}
+\begin{tabular}{lrr}\toprule
+Group & Candidate extent (µm) & Local area reduction (approx.)\\\midrule
+PDIFF & 57.68 $\times$ 65.16 & 23\%\\
+PTAIL & 17.72 $\times$ 19.02 & 53\%\\
+NLOAD & 38.36 $\times$ 16.12 & 2.6\%\\
+Top-level GDS & 104.40 $\times$ 78.17 & 20.13\%\\
+\bottomrule\end{tabular}
+\end{table}
+
+The input and NLOAD pairs retain coincident centroids at (30.84, 34.58)
+and (82.86, 47.06) µm, respectively. Matching sites and dummy ties use the
+preceding motif. Independent mask tracing verified all 112 functional MOS
+units, 72 tied dummies and 24 interior VCM taps. Five guard rings connect to
+VCM, VDD or GND. Their LICON counts are 676 and 700 for PDIFF, 176 and 202
+for PTAIL, and 286 for NLOAD. The VCM and VDD well bounds are separated
+horizontally by 14.82 µm. Both inputs add the same 0.66 µm M2 extension with
+54 VIA1 components per input. The separate routes retain a median designed
+path difference of 0.58 µm. The measured M1 N/P areas are 71.85/64.06 µm$^2$
+and M2 areas are 81.97/82.84 µm$^2$.
+
+The 4.00 µm east-facing corridor staggers M1/M2 access and landings at
+$y\simeq55$--58 µm. Out\_s1 enters NLOAD on M1 at (66.33, 45.985) µm and
+vdiode\_n on M2 at (75.89, 46.03) µm. VCM adds 0.32 µm of routing and two
+VIA1 landings from PTAIL\_1. The M1 Vout bridge at $y=56.40$ µm joins the
+two split ports above the NLOAD precision zone. The vdiode\_n crossing at
+55.70 µm leaves 0.70 µm centerline separation in the 2.48 µm window.
+Vout escapes on M2 at $x=102.64$ µm beyond the MIM keepout.
+The first complete route exposed a GND/out\_s1 crossover short. Separating
+the bridge and reinstating the native resistor mask hint left a GND M1
+notch, which the second scoped repair closed. The preserved passive access
+has zero mask XOR against the translated rollback. The remaining geometric
+region of about 603.33 µm$^2$ above PDIFF has no established parent-level
+reuse legality.
+
+\begin{figure}[htbp]\centering
+\includegraphics[height=.72\textheight,width=.93\linewidth,keepaspectratio]{figures/closure/compact-actual-net-details.png}
+\caption{Candidate 3 mask details. Separate left inputs, right-facing
+PDIFF access, protected NLOAD bridge, PTAIL rail and guard access, and
+native MIM approaches. Dashed route outlines distinguish M1/M3 from M2/M4.}
+\end{figure}

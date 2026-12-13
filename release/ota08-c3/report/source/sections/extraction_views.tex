@@ -1,0 +1,16 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  view/.style={draw=AccentColor,rounded corners=2pt,text width=3.12cm,
+               minimum height=.88cm,align=center,font=\small\sffamily}]
+  \node[view] (a) at (0,0) {C-schematic};
+  \node[view] (b) at (4.2,0) {Extracted devices};
+  \node[view] (c) at (8.4,0) {Devices + coupled C};
+  \node[view] (d) at (12.6,0) {Unmodified Magic RC};
+  \node[view] (e) at (12.6,-1.4) {Separate estimated-R diagnostic};
+  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d);
+  \draw[->,dashed] (d)--(e);
+\end{tikzpicture}
+\caption{Electrical comparisons across matched testbenches. The dashed branch adds independent geometry-based resistance estimates for diagnosis.}
+\label{fig:measurement-views}
+\end{figure}

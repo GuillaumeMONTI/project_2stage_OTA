@@ -1,56 +1,44 @@
-# Two-stage CMOS OTA in SKY130A
+# Two-stage CMOS OTA in SKY130A · Revision 0.8
 
-A low-power, PMOS-input operational transconductance amplifier designed as a reference block for precision analog circuits, including PMIC and voltage-reference applications. The project follows the design from first-order estimates through extracted circuit characterization and an application-specific acceptance decision.
+**OTA08-C3 (Compact Candidate 3)** is the selected electrically qualified implementation of this low-power PMOS-input OTA. Released for public engineering review. Physical release remains on hold pending disposition of two supplemental MIM DRC markers.
 
-## PDF Report
+**[Engineering report](release/ota08-c3/report/OTA08-C3_public.pdf) · [Frozen Stage 2H checkpoint](release/ota08-c3/report/report_project_2stage_OTA.pdf)** · **[Design and qualification package](release/ota08-c3/README.md)** · **[Saved-data replay](release/ota08-c3/release/REPRODUCIBILITY.md)**
 
-### [Open the interactive PDF report — revision 0.7](https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf)
-
-[View the PDF file on GitHub](report/report_project_2stage_OTA.pdf)
-
-The interactive version is recommended for navigating internal section, figure, table, and reference links using your browser's PDF viewer.
-
-[Reproduce and inspect the released evidence](release/REPRODUCIBILITY.md) · [Revision B comparison input audit](release/targeted-review/NETLIST_IMPACT_AUDIT.md)
-
-| Reference C schematic | Accepted Reference C layout |
+| Frozen OTA08-C3 schematic | Selected Candidate 3 GDS |
 |---|---|
-| ![Reference C Xschem export](release/reference-c/figures/schematic.png) | ![Accepted Reference C GDS layout, rendered by layer](release/reference-c/figures/complete.png) |
+| [![Frozen OTA08-C3 schematic](release/ota08-c3/figures/frozen-schematic.png)](release/ota08-c3/figures/frozen-schematic.png) | [![Annotated Candidate 3 GDS overview](release/ota08-c3/figures/selected-c3-full-layout.png)](release/ota08-c3/figures/selected-c3-full-layout.pdf) |
 
-**Accepted standalone implementation:** `compensation-C-local1/route-spacing-repair`. The 73.77 × 81.93 µm layout occupies 6043.98 µm² and uses an 885.092 fF Miller capacitor in series with a 115.045 kΩ folded resistor (nominal model values).
+The GDS measures **104.40 × 78.17 µm (8,160.95 µm²)**. Moving the input bank’s internal connections to the side made Candidate 3 **20.13% smaller than OTA08-RB**, the qualified rollback. It is **35.03% larger than Reference C**, the v0.7 implementation.
 
-## Results
+## Electrical qualification
 
-The nominal results below use the unmodified distributed Magic RC deck at TT, 27 °C and 1.80 V. The deterministic limits cover 45 process, supply and temperature combinations at nine loads from 2 to 4 pF.
+Nominal results use TT, 27 °C, 1.8 V, 0.60 V input DC and an ideal 500 nA sink. The load range is 2–4 pF. Nominal frequency and phase margin in the table are at 2 pF.
 
-| Metric | Nominal, 2 pF / 4 pF | Deterministic minimum |
-|---|---:|---:|
-| DC open-loop gain | 90.13 / 90.13 dB | 87.944 dB |
-| Unity-gain frequency | 803 / 764 kHz | 621 kHz |
-| Phase margin | 82.17° / 71.23° | 61.678° |
-| Gain margin | 15.10 / 20.19 dB | 11.455 dB |
-| PSRR at 1 MHz | 45.82 / 44.89 dB | — |
-| Quiescent current and nominal supply power | 4.00 µA and 7.20 µW | — |
+| Metric | Nominal | Deterministic minimum | Monte Carlo minimum or bound |
+|---|---:|---:|---:|
+| DC gain | 89.131 dB | 85.647 dB | 86.781 dB |
+| Phase margin | 69.418° | 57.293° | 58.665° |
+| Gain margin | — | 16.861 dB | 14.097 dB |
+| Unity-gain frequency | 451.264 kHz | — | — |
+| Quiescent current | 4.004 µA | — | — |
+| Pooled signed offset bound, abs(mean) + 3σ | — | — | 2.729228 mV at each load |
 
-Magic and KLayout each reported zero findings in the configured checks. Netgen LVS matched uniquely. Independent audits matched 90 extracted devices and 88 GDS transistor channels, including the connected matching dummies. [Physical evidence](release/reference-c/verification/)
+The revised phase-margin floor is **54°** over the tested envelope, with **at least 60° at nominal 2 pF**. A separate comparison against the original 60° envelope records 33 deterministic and 14 MC misses. The 451.264 kHz nominal UGF is below the 500–750 kHz preference.
 
-Each final Monte Carlo view has 2,700 combined process-and-mismatch realizations, each observed at both endpoint loads. C-RC sampled minima were 88.945 dB gain, 67.451° phase margin and 8.850 dB gain margin. The original 10 dB gain-margin target had 133 statistical misses. The original approximately 1 MHz nominal UGF objective and 3 mV offset-spread objective at 3σ were also unmet. The designer accepted an application-dependent 8 dB archived gain-margin minimum and approximately 750 kHz **nominal** UGF. The 61 primary follower replays support that limited acceptance. The external feedback stress showed substantial overshoot under different loop conditions. [Acceptance decision](FINAL_ACCEPTANCE.md) · [Statistical results](release/reference-c/results/)
+The saved campaign covers 45 DC conditions, 405 deterministic AC cases, and 2,700 distinct Monte Carlo draws with 5,400 paired endpoint evaluations. There were zero mandatory electrical failures under the revised criteria. Each pooled offset calculation uses 2,700 signed draws, and the two loads share draw identities. See the [full-precision evidence and MC data dictionary](release/ota08-c3/results/DATA_DICTIONARY.md).
 
-## From design intent to verified layout
+## Scope and open findings
 
-1. **Specify and size.** Choose the topology and bias allocation, estimate gain and pole positions, and evaluate the ideal model. Size transistors with characterized SKY130A data and qualify the schematic.
-2. **Capture physical intent.** Record designer-defined matching groups, allowed orientations and routing layers, dummy strategy, bulk domains, keep-outs and port access.
-3. **Explore and implement.** Co-optimize passive electrical values, PCell geometry and placement. Place common-centroid PDIFF units, symmetric mirror groups and contacted dummies. Preserve independent VCM and VDD N-wells, substrate contacts and scoped capacitor keep-outs.
-4. **Verify and extract.** Run physical DRC, LVS and independent unit/policy checks. Compare device-only, capacitance-only and distributed-RC views at identical electrical conditions.
-5. **Iterate and qualify.** Use parasitic and compensation diagnostics to guide bounded revisions. Qualify the selected candidate across the full deterministic matrix and statistical populations. Review failures, follower behavior and application assumptions before freezing the implementation.
+Magic and the original KLayout qualification deck reported zero findings in scope, and Netgen LVS matched uniquely. The supplemental KLayout **m3.3ab and m4.5ab** MIM markers remain open. The selected PEX lacks distributed resistance on net1. The separate 100 Ω sensitivity changed peaking by less than 0.005 dB at the tested limits. Extracted input incident-capacitance imbalance was 14.0% against a 10% review objective.
 
-The designer defined the specifications, matching intent and acceptance criteria, selected the physical and electrical trade-offs and authorized the final baseline. AI-assisted implementation translated those decisions into scripts and constraints, orchestrated verification and simulation, and organized evidence for review. The adaptive compactness trial was separately verified and saved 5.34% area. It remains experimental because its electrical qualification was preliminary. [Decision log](ENGINEERING_DECISION_LOG.md) · [Layout methodology](LAYOUT_DESIGN_GUIDELINES.md)
+The studies use fixed extracted parasitics and ideal bias. Receiving-chip integration, fill, reliability, foundry-qualified tape-out and silicon validation are outside this evidence. [Open MIM record](release/ota08-c3/verification/drc/OPEN-MIM.md) · [Replay scope and dependencies](release/ota08-c3/release/REPRODUCIBILITY.md)
 
-## Tools and reproducibility
+## Design decisions and earlier implementations
 
-The project uses SKY130A with Xschem, ngspice, Magic, KLayout, Netgen and Python under IIC-OSIC-TOOLS. The [reproducibility guide](release/REPRODUCIBILITY.md) pins the tool and PDK versions, provides the commands, and distinguishes what the public files support from what needs the local engineering archive. The [release artifact index](release/reference-c/README.md) lists the schematic, layout, extraction views, verification evidence and numerical results.
+Guillaume MONTI defined the specifications, matching intent, and acceptance criteria, selected the physical and electrical trade-offs, and directed verification. AI-assisted implementation translated those decisions into scripts and constraints, carried out bounded implementation and verification tasks, and organized the evidence for review.
 
-Results are simulations and configured physical checks. Magic does not resolve distributed resistance on `net1` and Vout in these decks. The independent geometry-based estimates are separate. Monte Carlo assumes fixed extracted parasitics. Density, fill and reliability depend on receiving-chip integration. The project has no silicon validation, foundry-qualified sign-off or guarantee of statistical yield or optimal compactness.
+- **OTA08-RB** is the qualified 10,218.07 µm² rollback for the redesigned circuit. Its headroom, performance, and layout comparisons remain in the [Stage 2H report](release/ota08-c3/report/report_project_2stage_OTA.pdf).
+- **Reference C / v0.7** is the earlier accepted 6,043.98 µm² implementation. Its [historical Pages report](https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf), [repository PDF](report/report_project_2stage_OTA.pdf), [release evidence](release/reference-c/README.md), and [acceptance decision](FINAL_ACCEPTANCE.md) retain their historical scope.
+- [Revision 0.6 release](https://github.com/GuillaumeMONTI/project_2stage_OTA/releases/tag/v0.6.0) remains archived.
 
-## Licensing and citation
-
-See the [file-scope licensing map](LICENSE.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [citation metadata](CITATION.cff).
+[Licensing](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Citation](CITATION.cff)

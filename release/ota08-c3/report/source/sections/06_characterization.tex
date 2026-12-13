@@ -1,0 +1,416 @@
+% !TeX root = ../report_project_2stage_OTA.tex
+
+\section{Revision A Schematic Characterization}
+
+\label{sec:schematic-a}
+
+\subsection{Slew-Rate Verification}
+\engquestion{How quickly does the follower respond to a large step?}
+
+In Revision A, a unity follower drives 4\,pF. The input steps between
+0.45 and 0.75\,V. The archived 20--80\% convention measures average
+slope over the central 60\% of the completed output step,
+$\lvert\mathrm{SR}\rvert=0.6|\Delta V_o|/|t_{80}-t_{20}|$.
+Here $t_{20}$ and $t_{80}$ mark the 20\% and 80\% levels measured
+from the lower output level. The falling edge crosses 80\% first.
+The central interval reduces sensitivity to endpoint settling.
+This project reports an average slew magnitude. Peak $|dv/dt|$
+is instantaneous, and rise time measures a duration.
+Use first directional crossings for slew and the last departure from
+the final error band for settling when ringing causes repeated crossings
+(\cref{sec:measurement-fixtures}).
+
+The simulated rise/fall magnitudes are 0.549/0.469\,V/$\mu$s.
+The local midpoint derivatives are $+0.558$ and $-0.429$\,V/$\mu$s.
+The slope varies along the transition, especially on the way down.
+The first-stage current limit gives the estimate
+$\mathrm{SR}\approx I_{\mathrm{tail,1}}/C_{\mathrm{MILLER}}
+=0.5~\mu\mathrm{A}/736~\mathrm{fF}\approx0.68$\,V/$\mu$s
+when that current charges the Miller capacitor
+\cite[lecture 23, p.~23-7]{allen2016twostage}. The second stage,
+the load and current redistribution also affect the measured slope.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/final/revision-a-slew.pdf}
+\caption{Archived Revision A follower at TT, 1.8\,V, 27\,$^\circ$C and 4\,pF. Both axes show the same voltage range. The 10\,ns reporting trace gives 0.550/0.469\,V/$\mu$s. The original 2\,ns run gives 0.549/0.469\,V/$\mu$s.}
+\label{fig:revision-a-slew}
+\end{figure}
+
+\subsection{Saturation and Headroom Criterion}
+\label{sec:headroom-screen}
+\engquestion{What does the four-thermal-voltage screen tell us?}
+
+In the weak-inversion model, the finite-drain-voltage factor
+is $1-\exp(-|V_{DS}|/U_T)$, with $U_T=kT/q$
+\cite[weak-inversion asymptote]{enz1995ekv}. At 27\,$^\circ$C,
+$4U_T\approx104$\,mV leaves about 1.8\% reverse current.
+The saved input-device sweep drops from about 30 to
+20\,V$^{-1}$ near the nominal operating point, indicating departure
+from deep weak inversion. This is a screening heuristic. See
+\cref{tab:targeted-headroom} for device current and headroom.
+
+\input{generated/qualified_headroom}
+The fixed 0.60\,V DC input bias sets the PVT and Monte Carlo
+operating point. The AC and transient fixtures apply their own
+signal excursions around that bias. These measurements do not
+establish a DC input tolerance or a qualified swing range.
+
+\FloatBarrier
+\subsection{Input Common-Mode Range}
+\label{sec:input-headroom}
+\engquestion{What limits the usable input common-mode voltage?}
+These are illustrative topology-level estimates. They apply
+Kirchhoff's voltage law and assume the $4U_T$ drain headroom
+of \cref{sec:headroom-screen}. The input-pair data do not establish
+the inversion region of \texttt{PTAIL\_1}.
+
+The first stage uses the PMOS input pair \texttt{PDIFF\_N/P}, biased by
+\texttt{PTAIL\_1} and loaded by the diode-connected NMOS mirror
+\texttt{NLOAD\_0/1}.
+
+\subsubsection{Lower ICMR Limit}
+\begin{figure}[htbp]\centering
+\lowerdiagram
+\caption{Lower limit illustration. The diode-connected load fixes the branch drain near its gate voltage. External input is distinct from internal \texttt{VCM}. Red arrows point from $-$ to $+$ at the respective terminal voltage levels.}\label{fig:lower-icmr}
+\end{figure}
+
+
+Here $V_{\mathrm{ICM}}$ is the external input common-mode voltage. The internal net \texttt{VCM} is the PMOS pair source/bulk node. The PMOS pair requires sufficient source-to-drain headroom,
+\[
+V_{SD,\mathrm{PDIFF}}\gtrsim4U_T.
+\]
+Using the source voltage relation
+\[
+V_{S,\mathrm{PDIFF}}=V_{\mathrm{ICM}}+V_{SG,\mathrm{PDIFF}}
+\]
+and the diode-connected load approximately fixing one input-device
+drain voltage at $V_{GS,\mathrm{NLOAD0}}$, the lower limit is estimated as
+\[
+V_{\mathrm{ICM},\min}\approx
+V_{GS,\mathrm{NLOAD0}}+4U_T-V_{SG,\mathrm{PDIFF}}.
+\]
+For single-supply operation, the practical range is additionally
+bounded by ground:
+\[
+V_{\mathrm{ICM},\min,\mathrm{usable}}\gtrsim0~\mathrm{V}.
+\]
+
+\subsubsection{Upper ICMR Limit}
+\begin{figure}[htbp]\centering
+\upperdiagram
+\caption{Upper limit illustration. Rising input raises \texttt{VCM} and reduces the source-to-drain headroom of \texttt{PTAIL\_1}.}\label{fig:upper-icmr}
+\end{figure}
+
+
+At large $V_{\mathrm{ICM}}$, the first-stage PMOS source device
+\texttt{PTAIL\_1} becomes limiting:
+\[
+V_{SD,\mathrm{PTAIL1}}=
+V_{DD}-\left(V_{\mathrm{ICM}}+V_{SG,\mathrm{PDIFF}}\right)
+\gtrsim4U_T.
+\]
+Thus,
+\[
+\boxed{V_{\mathrm{ICM},\max}\approx
+V_{DD}-V_{SG,\mathrm{PDIFF}}-4U_T}.
+\]
+
+The PMOS drops are positive magnitudes. Rising input raises
+internal \texttt{VCM} and consumes tail-device headroom.
+The effective limit depends on PVT, threshold, current density,
+inversion regime and the required performance.
+
+\subsection{Illustrative Output Headroom}
+\label{sec:output-headroom}
+\begin{figure}[htbp]\centering
+\outputdiagram
+\caption{Output headroom. The arrows point from drain to source for PMOS $V_{SD}$ and source to drain for NMOS $V_{DS}$. Follower tests alone do not qualify output swing.}\label{fig:output-headroom}
+\end{figure}
+
+The output lies between the required NMOS $V_{DS}$ and
+$V_{DD}$ minus the required PMOS $V_{SD}$, from voltage balance
+at the two devices. If each drop were $4U_T$, the first-order
+illustration would give 0.10 to 1.70\,V at 1.8\,V supply.
+The input-pair bias does not establish either output device's
+inversion region. An independent output swing test would hold
+input common mode fixed and check drive, gain and distortion.
+
+\subsection{Positive-Supply Rejection}
+The reported rejection is $-20\log_{10}|v_o/v_{dd}|$ in the supply-injection fixture \cite{ngspice_analysis_manual}.
+
+% VERIFY BEFORE RELEASE: record the final PSRR testbench C_L here.
+The Revision A OTA is simulated as a unity-gain follower around a
+$0.6~\mathrm{V}$ reference, with $V_{DD}=1.8~\mathrm{V}$ and a
+normalized small-signal supply excitation of $1~\mathrm{V}$.
+The positive-supply rejection ratio is calculated as
+\[
+PSRR_+(f)=20\log_{10}\left|\frac{v_{DD}(f)}{v_{\mathrm{out}}(f)}\right|.
+\]
+
+\begin{table}[ht]
+    \centering
+    \caption{Revision A nominal positive-supply rejection from the
+    regenerated PSRR testbench.}
+    \label{tab:psrr_plus}
+    \begin{tabular}{lc}
+        \hline
+        Frequency & $PSRR_+$ \\
+        \hline
+        1 Hz     & 99.88 dB \\
+        1 kHz    & 99.86 dB \\
+        100 kHz  & 84.73 dB \\
+        1 MHz    & 59.02 dB \\
+        10 MHz   & 49.85 dB \\
+        \hline
+    \end{tabular}
+\end{table}
+
+At low frequency, the final nominal result is approximately
+\[
+\boxed{PSRR_+(1~\mathrm{kHz})=99.86~\mathrm{dB}}.
+\]
+As frequency increases, the declining feedback gain and parasitic
+supply-to-output coupling reduce rejection. The load-dependent
+$2$-pF/$4$-pF comparison from the original sizing is intentionally not
+reproduced here, as it was not rerun for the final circuit.
+
+\subsection{Noise}
+\engquestion{What noise does the low-current design deliver in the reported band?}
+Noise integration and input referral follow ngspice’s spectral-density convention \cite{ngspice_analysis_manual}. Independent noise sources add as variances.
+
+The Revision A OTA is characterized as a unity-gain follower at
+$V_{DD}=1.8~\mathrm{V}$, with the input reference at $0.6~\mathrm{V}$
+and $C_L=2~\mathrm{pF}$. The integrated noise interval is
+\[
+1~\mathrm{Hz}\le f\le1~\mathrm{MHz}.
+\]
+The final integrated results are
+\[
+\boxed{v_{n,\mathrm{out,rms}}=120.27~\mu\mathrm{V}},
+\qquad
+\boxed{v_{n,\mathrm{in,rms}}=134.66~\mu\mathrm{V}}.
+\]
+Compared with the initial sizing ($175.53~\mu\mathrm{V}$ output RMS
+and $191.09~\mu\mathrm{V}$ input RMS), the historical totals differ by
+approximately 31.5\% and 29.5\%, respectively. The initial
+fixture and raw spectra could not be fully recovered.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.83\linewidth]{figures/final/revision-a-noise.pdf}
+\caption{Selected Revision A noise density from the archived TT follower at 27\,$^\circ$C and 2\,pF. The plotted integration band is 1\,Hz--1\,MHz.}
+\label{fig:revision-a-noise}
+\end{figure}
+
+\input{generated/visual_noise_rows}
+
+\textbf{NLOAD\_0 and NLOAD\_1 dominate}, contributing 72.76\% of integrated output noise variance combined.
+The initial log retains the total RMS values but has only seven
+density points reported by the simulator and lacks a saved
+device-total breakdown or a verified matching deck. The archived
+totals support the historical comparison above. A matched
+spectral overlay and contributor comparison remain unavailable.
+
+\subsection{PVT Analysis}
+\engquestion{Does the original schematic meet its gain and phase requirements across corners?}
+
+The Revision A transistor-level OTA was evaluated over five process corners:
+SS, SNFP (slow NMOS/fast PMOS), TT, FNSP (fast NMOS/slow PMOS), and FF.
+Each was combined with
+\[
+V_{DD}\in\{1.62,\ 1.80,\ 1.98\}~\mathrm{V}
+\quad\text{and}\quad
+T\in\{-40,\ 27,\ 125\}~^\circ\mathrm{C},
+\]
+for 45 operating conditions in total. The sweep used the maximum
+specified load, $C_L=4~\mathrm{pF}$, and the selected physical
+compensation network,
+\[
+C_{\mathrm{MILLER}}\approx736~\mathrm{fF},\qquad R_{\mathrm{MILLER}}=180~\mathrm{k}\Omega.
+\]
+The reported metrics are low-frequency open-loop gain, unity-gain
+frequency, phase margin, gain margin, quiescent current, and PSRR at
+$1~\mathrm{kHz}$.
+
+At TT, $V_{DD}=1.8~\mathrm{V}$ and $T=27^\circ\mathrm{C}$, the
+$4$-pF results are
+\[
+A_0=89.73~\mathrm{dB},\qquad
+f_{\mathrm{UGF}}=1.0676~\mathrm{MHz},
+\]
+\[
+PM=74.98^\circ,\qquad GM=17.9~\mathrm{dB},
+\]
+with $I_Q=4.001~\mu\mathrm{A}$ and
+$PSRR_+(1~\mathrm{kHz})=99.86~\mathrm{dB}$.
+
+\input{generated/pvt_summary_table.tex}
+
+The minimum DC gain is $87.63~\mathrm{dB}$ (FNSP,
+$125^\circ\mathrm{C}$, $1.62~\mathrm{V}$). The minimum phase margin is
+$64.69^\circ$ (SS, $125^\circ\mathrm{C}$, $1.62~\mathrm{V}$), while
+the minimum gain margin is $13.76~\mathrm{dB}$ (SNFP,
+$-40^\circ\mathrm{C}$, $1.98~\mathrm{V}$).
+Thus, all 45 cases meet the hard criteria
+\[
+\boxed{A_0\ge80~\mathrm{dB},\quad
+PM\ge60^\circ,\quad GM>10~\mathrm{dB}}.
+\]
+The UGF ranges from $827.8~\mathrm{kHz}$ to
+$1.4652~\mathrm{MHz}$ across PVT at $C_L=4~\mathrm{pF}$. The
+nominal-bandwidth target of $1~\mathrm{MHz}$ was defined for
+$C_L=2~\mathrm{pF}$, for which the final TT simulation reaches
+$1.1838~\mathrm{MHz}$.
+
+The supply-current range is $3.787$--$4.050~\mu\mathrm{A}$, and the
+lowest simulated PSRR at $1~\mathrm{kHz}$ is $53.28~\mathrm{dB}$
+(SNFP, $-40^\circ\mathrm{C}$, $1.62~\mathrm{V}$). This significant
+corner sensitivity is reported separately from the gain and stability
+requirements rather than being described as invariant.
+
+At the cold SNFP limit the archived 0.60\,V recovery
+finds reduced tail current and headroom. The first stage
+remains biased and the measured gain exceeds 80\,dB
+(\cref{tab:targeted-headroom}). DC output tracking alone
+does not establish the gain or stability outcome.
+
+As defined in \cref{sec:bias-architecture}, the external $500~\mathrm{nA}$ bias source
+is ideal and fixed; the results therefore exclude variability of a
+physical bias-current generator.
+
+\subsection{Monte Carlo Analysis}
+\engquestion{How much mismatch offset remains after resizing the mirror?}
+
+Monte Carlo analysis was used to quantify the effects of the SKY130
+statistical process and local-mismatch models on the input-referred
+offset $V_{OS}$ and low-frequency open-loop gain $A_0$.
+Both variation mechanisms were enabled. The final campaign used
+300 independent samples per combination of
+\[
+V_{DD}\in\{1.62,\ 1.80,\ 1.98\}~\mathrm{V},\qquad
+T\in\{-40,\ 27,\ 125\}~^\circ\mathrm{C},
+\]
+for a total of 2700 simulations, at $C_L=4~\mathrm{pF}$.
+The offset is input-referred using the unity-follower DC solution,
+with a finite-gain correction using the sampled $A_0$; gain is
+extracted from the low-frequency AC response of the same randomized
+sample. These results describe the available open-source statistical
+models and are not claimed to be foundry-qualified sign-off data.
+
+\subsubsection{Offset-Driven Sizing Iterations}
+
+The initial input-referred offset standard deviation at
+$1.8~\mathrm{V}$ and $27^\circ\mathrm{C}$ was
+$6.125~\mathrm{mV}$. This motivated an iterative increase of the
+first-stage NMOS mirror-load area while approximately preserving its
+unit-device $W/L$ ratio. The two load transistors were initially much
+smaller in gate area than the PMOS input pair.
+
+\begin{table}[ht]
+    \centering
+    \caption{Offset optimization at $V_{DD}=1.8~\mathrm{V}$ and
+    $T=27^\circ\mathrm{C}$ ($N=300$ for each design). Transistor
+    $W/L$ is given in $\mu\mathrm{m}/\mu\mathrm{m}$; the final row
+    uses the retuned Miller network.}
+    \label{tab:mc_sizing_iterations}
+    \small
+    \begin{tabular}{lllrr}
+        \hline
+        Design & \texttt{NLOAD\_0/1} & \texttt{NLOAD\_2}
+        & $\sigma(V_{OS})$ & $3\sigma(V_{OS})$ \\
+        \hline
+        Initial & $0.6/2$, $m=1$ & $0.6/2$, $m=12$
+        & 6.125 mV & 18.37 mV \\
+        Iter. 1 & $2.4/8$, $m=1$ & $0.6/2$, $m=12$
+        & 1.448 mV & 4.34 mV \\
+        Iter. 2 & $3.6/12$, $m=1$ & $3.6/6$, $m=6$
+        & 1.195 mV & 3.58 mV \\
+        Iter. 3 & $3.6/12$, $m=1$ & $3.6/2$, $m=2$
+        & 1.163 mV & 3.49 mV \\
+        Iter. 4 & $4.2/14$, $m=1$ & $3.6/2$, $m=2$
+        & 1.177 mV & 3.53 mV \\
+        \selected{Selected A} & \selected{$3.6/12$, $m=1$} & \selected{$3.6/2$, $m=2$}
+        & \selected{1.109 mV} & \selected{3.33 mV} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Increasing the mirror-load area initially reduced the offset
+standard deviation by a factor of approximately four, broadly
+consistent with the first-order area trend for random local mismatch \cite{pelgrom1989matching}
+\[
+\sigma_{\mathrm{mismatch}}\propto\frac{1}{\sqrt{WL}}.
+\]
+Resizing \texttt{NLOAD\_2} recovered stability by reducing its gate load at \texttt{out\_s1}. This active NMOS drives the second stage. In the selected sizing,
+\[
+\frac{m_2(W/L)_2}{m_{0,1}(W/L)_{0,1}}=
+\frac{2(3.6/2)}{1(3.6/12)}=12.
+\]
+This is an effective geometric $W/L$ ratio, not a guarantee of an
+identical current-density relationship between devices of different
+channel length.
+
+The subsequent Iteration 4 produced no statistically significant
+reduction in offset dispersion and required more mirror area.
+Iteration 3 was therefore retained as the transistor-sizing baseline;
+Miller-compensation optimization subsequently produced the selected
+final circuit. The small difference between the Iteration-3 and final
+Monte Carlo estimates should not be ascribed solely to the compensation
+change because the results come from independent 300-sample datasets.
+
+\subsubsection{Revision A Statistical Performance}
+
+\input{generated/montecarlo_summary_table.tex}
+
+At nominal supply and temperature, the final offset distribution has
+\[
+\boxed{\mu(V_{OS})=+0.0396~\mathrm{mV},\qquad
+\sigma(V_{OS})=1.1089~\mathrm{mV}},
+\]
+so $3\sigma(V_{OS})=3.327~\mathrm{mV}$. This is an 81.9\%
+reduction in offset standard deviation relative to the initial design.
+The final mean offset is small compared with the spread and the
+distribution must not be summarized by its mean alone.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\linewidth]
+    {figures/final/editorial-historical-offset.pdf}
+    \caption{Revision A input-referred offset distribution at
+    $V_{DD}=1.8~\mathrm{V}$ and $T=27^\circ\mathrm{C}$ ($N=300$).}
+    \label{fig:mc_vos}
+\end{figure}
+
+The corresponding nominal gain distribution has
+\[
+\boxed{\mu(A_0)=90.04~\mathrm{dB},\qquad
+\sigma(A_0)=0.070~\mathrm{dB}}.
+\]
+The nominal lower $\mu-3\sigma$ estimate is approximately
+$89.83~\mathrm{dB}$, well above the $80~\mathrm{dB}$ target.
+The deterministic TT gain of $89.73~\mathrm{dB}$ need not coincide
+exactly with the mean of the randomized ensemble.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\linewidth]
+    {figures/montecarlo/mc_gain_nominal.pdf}
+    \caption{Revision A low-frequency open-loop gain distribution at
+    $V_{DD}=1.8~\mathrm{V}$ and $T=27^\circ\mathrm{C}$ ($N=300$).}
+    \label{fig:mc_gain}
+\end{figure}
+
+Across the nine conditions, the maximum observed offset standard
+deviation is $1.277~\mathrm{mV}$, corresponding to
+$3\sigma=3.831~\mathrm{mV}$ at $V_{DD}=1.62~\mathrm{V}$ and
+$T=27^\circ\mathrm{C}$. The largest absolute mean offset is
+$0.313~\mathrm{mV}$ at $1.62~\mathrm{V}$ and $-40^\circ\mathrm{C}$.
+For a two-sided absolute-offset estimate, the worst value of
+$|\mu|+3\sigma$ across these conditions is approximately
+$4.06~\mathrm{mV}$ at $1.98~\mathrm{V}$ and $-40^\circ\mathrm{C}$.
+
+The lowest gain mean is 89.04\,dB and the lowest $\mu-3\sigma$
+is about 88.65\,dB. The approximately 3\,mV offset objective
+at $3\sigma$ remains unmet, even at nominal conditions.
+
+\clearpage
+\input{sections/closure-refinement}

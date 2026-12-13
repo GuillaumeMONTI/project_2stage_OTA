@@ -1,0 +1,6455 @@
+{
+  "bbox_um": [
+    0.02,
+    0.25,
+    104.42,
+    78.42
+  ],
+  "ports": {
+    "Vout": [
+      2,
+      103.42,
+      49.5
+    ],
+    "ibias_500nA": [
+      2,
+      103.42,
+      77.0
+    ],
+    "Vin_N": [
+      2,
+      1.48,
+      58.06
+    ],
+    "Vin_P": [
+      2,
+      1.48,
+      58.64
+    ],
+    "GND": [
+      3,
+      0.7,
+      0.7
+    ],
+    "VDD": [
+      3,
+      103.74,
+      78.02
+    ]
+  },
+  "physical_net_shorts": [],
+  "site_failures": [],
+  "devices": [
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D01",
+      "center_um": [
+        6.19,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D09",
+      "center_um": [
+        9.09,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D11",
+      "center_um": [
+        11.99,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D13",
+      "center_um": [
+        14.89,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D15",
+      "center_um": [
+        17.79,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D17",
+      "center_um": [
+        20.69,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D19",
+      "center_um": [
+        23.59,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D21",
+      "center_um": [
+        26.49,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D23",
+      "center_um": [
+        29.39,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D25",
+      "center_um": [
+        32.29,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D27",
+      "center_um": [
+        35.19,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D29",
+      "center_um": [
+        38.09,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D31",
+      "center_um": [
+        40.99,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D33",
+      "center_um": [
+        43.89,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D35",
+      "center_um": [
+        46.79,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D37",
+      "center_um": [
+        49.69,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D39",
+      "center_um": [
+        52.59,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D41",
+      "center_um": [
+        55.49,
+        6.01
+      ],
+      "wl_um": [
+        0.42,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D02",
+      "center_um": [
+        6.19,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        9.09,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        11.99,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        14.89,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        17.79,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        20.69,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        23.59,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        26.49,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        29.39,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        32.29,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        35.19,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        38.09,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        40.99,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        43.89,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        46.79,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        49.69,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        52.59,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D42",
+      "center_um": [
+        55.49,
+        11.68
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D03",
+      "center_um": [
+        6.19,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        9.09,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        11.99,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        14.89,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        17.79,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        20.69,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        23.59,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        26.49,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        29.39,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        32.29,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        35.19,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        38.09,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        40.99,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        43.89,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        46.79,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        49.69,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        52.59,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D43",
+      "center_um": [
+        55.49,
+        20.84
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D04",
+      "center_um": [
+        6.19,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        9.09,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        11.99,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        14.89,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        17.79,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        20.69,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        23.59,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        26.49,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        29.39,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        32.29,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        35.19,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        38.09,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        40.99,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        43.89,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        46.79,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        49.69,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        52.59,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D44",
+      "center_um": [
+        55.49,
+        30.0
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D05",
+      "center_um": [
+        6.19,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        9.09,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        11.99,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        14.89,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        17.79,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        20.69,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        23.59,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        26.49,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        29.39,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        32.29,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        35.19,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        38.09,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        40.99,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        43.89,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        46.79,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        49.69,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        52.59,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D45",
+      "center_um": [
+        55.49,
+        39.16
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D06",
+      "center_um": [
+        6.19,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        9.09,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        11.99,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        14.89,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        17.79,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        20.69,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        23.59,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        26.49,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        29.39,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        32.29,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        35.19,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        38.09,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        40.99,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        43.89,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        46.79,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        49.69,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        52.59,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D46",
+      "center_um": [
+        55.49,
+        48.32
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D07",
+      "center_um": [
+        6.19,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        9.09,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        11.99,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        14.89,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        17.79,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        20.69,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        23.59,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        26.49,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        29.39,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        32.29,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        35.19,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        38.09,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        40.99,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        43.89,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        46.79,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_N",
+      "center_um": [
+        49.69,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "Vin_N",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "Vin_N"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "PDIFF_P",
+      "center_um": [
+        52.59,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.7
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "Vin_P",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "Vin_P"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D47",
+      "center_um": [
+        55.49,
+        57.48
+      ],
+      "wl_um": [
+        7.4,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D08",
+      "center_um": [
+        6.19,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D10",
+      "center_um": [
+        9.09,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D12",
+      "center_um": [
+        11.99,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D14",
+      "center_um": [
+        14.89,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D16",
+      "center_um": [
+        17.79,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D18",
+      "center_um": [
+        20.69,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D20",
+      "center_um": [
+        23.59,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D22",
+      "center_um": [
+        26.49,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D24",
+      "center_um": [
+        29.39,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D26",
+      "center_um": [
+        32.29,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D28",
+      "center_um": [
+        35.19,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D30",
+      "center_um": [
+        38.09,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D32",
+      "center_um": [
+        40.99,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D34",
+      "center_um": [
+        43.89,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D36",
+      "center_um": [
+        46.79,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D38",
+      "center_um": [
+        49.69,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D40",
+      "center_um": [
+        52.59,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.7
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PDIFF",
+      "instance": "DU_PDIFF_D48",
+      "center_um": [
+        55.49,
+        63.15
+      ],
+      "wl_um": [
+        0.42,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "VCM",
+        "VCM",
+        "VCM"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ],
+        [
+          "VCM"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D01",
+      "center_um": [
+        75.21,
+        60.86
+      ],
+      "wl_um": [
+        0.42,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D02",
+      "center_um": [
+        75.21,
+        63.36
+      ],
+      "wl_um": [
+        0.42,
+        1
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D03",
+      "center_um": [
+        75.21,
+        65.86
+      ],
+      "wl_um": [
+        0.42,
+        1
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D04",
+      "center_um": [
+        75.21,
+        68.36
+      ],
+      "wl_um": [
+        0.42,
+        1
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D05",
+      "center_um": [
+        75.21,
+        70.86
+      ],
+      "wl_um": [
+        0.42,
+        1
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D06",
+      "center_um": [
+        75.21,
+        73.36
+      ],
+      "wl_um": [
+        0.42,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D07",
+      "center_um": [
+        78.51,
+        60.86
+      ],
+      "wl_um": [
+        1.76,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "PTAIL_2",
+      "center_um": [
+        78.51,
+        63.36
+      ],
+      "wl_um": [
+        1.76,
+        1
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "ibias_500nA",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "ibias_500nA"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "PTAIL_0",
+      "center_um": [
+        78.51,
+        65.86
+      ],
+      "wl_um": [
+        1.76,
+        1
+      ],
+      "expected_dgsb": [
+        "ibias_500nA",
+        "ibias_500nA",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "ibias_500nA"
+        ],
+        [
+          "ibias_500nA"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "PTAIL_2",
+      "center_um": [
+        78.51,
+        68.36
+      ],
+      "wl_um": [
+        1.76,
+        1
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "ibias_500nA",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "ibias_500nA"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "PTAIL_2",
+      "center_um": [
+        78.51,
+        70.86
+      ],
+      "wl_um": [
+        1.76,
+        1
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "ibias_500nA",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "ibias_500nA"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D08",
+      "center_um": [
+        78.51,
+        73.36
+      ],
+      "wl_um": [
+        1.76,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D09",
+      "center_um": [
+        83.21,
+        60.86
+      ],
+      "wl_um": [
+        1.76,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "PTAIL_2",
+      "center_um": [
+        83.21,
+        63.36
+      ],
+      "wl_um": [
+        1.76,
+        1
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "ibias_500nA",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "ibias_500nA"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "PTAIL_2",
+      "center_um": [
+        83.21,
+        65.86
+      ],
+      "wl_um": [
+        1.76,
+        1
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "ibias_500nA",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "ibias_500nA"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "PTAIL_1",
+      "center_um": [
+        83.21,
+        68.36
+      ],
+      "wl_um": [
+        1.76,
+        1
+      ],
+      "expected_dgsb": [
+        "VCM",
+        "ibias_500nA",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VCM"
+        ],
+        [
+          "ibias_500nA"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "PTAIL_2",
+      "center_um": [
+        83.21,
+        70.86
+      ],
+      "wl_um": [
+        1.76,
+        1
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "ibias_500nA",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "ibias_500nA"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D10",
+      "center_um": [
+        83.21,
+        73.36
+      ],
+      "wl_um": [
+        1.76,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D11",
+      "center_um": [
+        86.51,
+        60.86
+      ],
+      "wl_um": [
+        0.42,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D12",
+      "center_um": [
+        86.51,
+        63.36
+      ],
+      "wl_um": [
+        0.42,
+        1
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D13",
+      "center_um": [
+        86.51,
+        65.86
+      ],
+      "wl_um": [
+        0.42,
+        1
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D14",
+      "center_um": [
+        86.51,
+        68.36
+      ],
+      "wl_um": [
+        0.42,
+        1
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D15",
+      "center_um": [
+        86.51,
+        70.86
+      ],
+      "wl_um": [
+        0.42,
+        1
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "PTAIL",
+      "instance": "DU_PTAIL_D16",
+      "center_um": [
+        86.51,
+        73.36
+      ],
+      "wl_um": [
+        0.42,
+        0.15
+      ],
+      "expected_dgsb": [
+        "VDD",
+        "VDD",
+        "VDD",
+        "VDD"
+      ],
+      "observed_dgs": [
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ],
+        [
+          "VDD"
+        ]
+      ],
+      "inside_nwell": true
+    },
+    {
+      "group": "NLOAD",
+      "instance": "DU_NLOAD_D01",
+      "center_um": [
+        66.57,
+        41.45
+      ],
+      "wl_um": [
+        0.42,
+        2
+      ],
+      "expected_dgsb": [
+        "GND",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "NLOAD_2",
+      "center_um": [
+        66.57,
+        44.76
+      ],
+      "wl_um": [
+        1.8,
+        2
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "out_s1",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "out_s1"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "NLOAD_2",
+      "center_um": [
+        66.57,
+        49.36
+      ],
+      "wl_um": [
+        1.8,
+        2
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "out_s1",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "out_s1"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "DU_NLOAD_D02",
+      "center_um": [
+        66.57,
+        52.67
+      ],
+      "wl_um": [
+        0.42,
+        2
+      ],
+      "expected_dgsb": [
+        "GND",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "DU_NLOAD_D03",
+      "center_um": [
+        75.97,
+        41.45
+      ],
+      "wl_um": [
+        0.42,
+        12
+      ],
+      "expected_dgsb": [
+        "GND",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "NLOAD_1",
+      "center_um": [
+        75.97,
+        44.76
+      ],
+      "wl_um": [
+        1.8,
+        12
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "vdiode_n",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "vdiode_n"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "NLOAD_0",
+      "center_um": [
+        75.97,
+        49.36
+      ],
+      "wl_um": [
+        1.8,
+        12
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "vdiode_n",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "vdiode_n"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "DU_NLOAD_D04",
+      "center_um": [
+        75.97,
+        52.67
+      ],
+      "wl_um": [
+        0.42,
+        12
+      ],
+      "expected_dgsb": [
+        "GND",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "DU_NLOAD_D05",
+      "center_um": [
+        89.75,
+        41.45
+      ],
+      "wl_um": [
+        0.42,
+        12
+      ],
+      "expected_dgsb": [
+        "GND",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "NLOAD_0",
+      "center_um": [
+        89.75,
+        44.76
+      ],
+      "wl_um": [
+        1.8,
+        12
+      ],
+      "expected_dgsb": [
+        "vdiode_n",
+        "vdiode_n",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "vdiode_n"
+        ],
+        [
+          "vdiode_n"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "NLOAD_1",
+      "center_um": [
+        89.75,
+        49.36
+      ],
+      "wl_um": [
+        1.8,
+        12
+      ],
+      "expected_dgsb": [
+        "out_s1",
+        "vdiode_n",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "out_s1"
+        ],
+        [
+          "vdiode_n"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "DU_NLOAD_D06",
+      "center_um": [
+        89.75,
+        52.67
+      ],
+      "wl_um": [
+        0.42,
+        12
+      ],
+      "expected_dgsb": [
+        "GND",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "DU_NLOAD_D07",
+      "center_um": [
+        99.15,
+        41.45
+      ],
+      "wl_um": [
+        0.42,
+        2
+      ],
+      "expected_dgsb": [
+        "GND",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "NLOAD_2",
+      "center_um": [
+        99.15,
+        44.76
+      ],
+      "wl_um": [
+        1.8,
+        2
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "out_s1",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "out_s1"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "NLOAD_2",
+      "center_um": [
+        99.15,
+        49.36
+      ],
+      "wl_um": [
+        1.8,
+        2
+      ],
+      "expected_dgsb": [
+        "Vout",
+        "out_s1",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "Vout"
+        ],
+        [
+          "out_s1"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    },
+    {
+      "group": "NLOAD",
+      "instance": "DU_NLOAD_D08",
+      "center_um": [
+        99.15,
+        52.67
+      ],
+      "wl_um": [
+        0.42,
+        2
+      ],
+      "expected_dgsb": [
+        "GND",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "observed_dgs": [
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ],
+        [
+          "GND"
+        ]
+      ],
+      "inside_nwell": false
+    }
+  ],
+  "centroids_um": {
+    "PTAIL_0": [
+      78.51,
+      65.86
+    ],
+    "NLOAD_2": [
+      82.86,
+      47.06
+    ],
+    "PDIFF_N": [
+      30.84,
+      34.58
+    ],
+    "PTAIL_2": [
+      80.86,
+      67.11
+    ],
+    "PTAIL_1": [
+      83.21,
+      68.36
+    ],
+    "PDIFF_P": [
+      30.84,
+      34.58
+    ],
+    "NLOAD_1": [
+      82.86,
+      47.06
+    ],
+    "NLOAD_0": [
+      82.86,
+      47.06
+    ]
+  },
+  "wells_um": [
+    [
+      3.59,
+      2.91,
+      58.09,
+      66.25
+    ],
+    [
+      72.91,
+      58.51,
+      88.81,
+      75.71
+    ]
+  ],
+  "guard_taps": [
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        13.165,
+        11.405,
+        13.715,
+        11.955
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        24.765,
+        11.405,
+        25.315,
+        11.955
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        36.365,
+        11.405,
+        36.915,
+        11.955
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        47.965,
+        11.405,
+        48.515,
+        11.955
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        13.165,
+        20.565,
+        13.715,
+        21.115
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        24.765,
+        20.565,
+        25.315,
+        21.115
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        36.365,
+        20.565,
+        36.915,
+        21.115
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        47.965,
+        20.565,
+        48.515,
+        21.115
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        13.165,
+        29.725,
+        13.715,
+        30.275
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        24.765,
+        29.725,
+        25.315,
+        30.275
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        36.365,
+        29.725,
+        36.915,
+        30.275
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        47.965,
+        29.725,
+        48.515,
+        30.275
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        13.165,
+        38.885,
+        13.715,
+        39.435
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        24.765,
+        38.885,
+        25.315,
+        39.435
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        36.365,
+        38.885,
+        36.915,
+        39.435
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        47.965,
+        38.885,
+        48.515,
+        39.435
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        13.165,
+        48.045,
+        13.715,
+        48.595
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        24.765,
+        48.045,
+        25.315,
+        48.595
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        36.365,
+        48.045,
+        36.915,
+        48.595
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        47.965,
+        48.045,
+        48.515,
+        48.595
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "GND"
+      ],
+      "box_um": [
+        64.595,
+        40.115,
+        101.125,
+        54.005
+      ],
+      "ring": true,
+      "licon_components": 286
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        13.165,
+        57.205,
+        13.715,
+        57.755
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        24.765,
+        57.205,
+        25.315,
+        57.755
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        36.365,
+        57.205,
+        36.915,
+        57.755
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        47.965,
+        57.205,
+        48.515,
+        57.755
+      ],
+      "ring": false,
+      "licon_components": 1
+    },
+    {
+      "owner": [
+        "VCM"
+      ],
+      "box_um": [
+        3.905,
+        3.225,
+        57.775,
+        65.935
+      ],
+      "ring": true,
+      "licon_components": 676
+    },
+    {
+      "owner": [
+        "GND"
+      ],
+      "box_um": [
+        2.805,
+        2.125,
+        58.875,
+        67.035
+      ],
+      "ring": true,
+      "licon_components": 700
+    },
+    {
+      "owner": [
+        "VDD"
+      ],
+      "box_um": [
+        73.225,
+        58.825,
+        88.495,
+        75.395
+      ],
+      "ring": true,
+      "licon_components": 176
+    },
+    {
+      "owner": [
+        "GND"
+      ],
+      "box_um": [
+        72.125,
+        57.725,
+        89.595,
+        76.495
+      ],
+      "ring": true,
+      "licon_components": 202
+    }
+  ],
+  "copy_checks": {
+    "PDIFF": [],
+    "PTAIL": [],
+    "NLOAD": []
+  },
+  "metal": {
+    "VCM": {
+      "LI": {
+        "components": 314,
+        "area_um2": 206.6476
+      },
+      "M1": {
+        "components": 220,
+        "area_um2": 278.732
+      },
+      "MCON": {
+        "components": 2600,
+        "area_um2": 75.14
+      },
+      "M2": {
+        "components": 10,
+        "area_um2": 132.9868
+      },
+      "VIA1": {
+        "components": 181,
+        "area_um2": 4.0725
+      },
+      "M3": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA2": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "M4": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA3": {
+        "components": 0,
+        "area_um2": 0.0
+      }
+    },
+    "vdiode_n": {
+      "LI": {
+        "components": 58,
+        "area_um2": 69.6048
+      },
+      "M1": {
+        "components": 58,
+        "area_um2": 122.8572
+      },
+      "MCON": {
+        "components": 1098,
+        "area_um2": 31.7322
+      },
+      "M2": {
+        "components": 9,
+        "area_um2": 88.7328
+      },
+      "VIA1": {
+        "components": 62,
+        "area_um2": 1.395
+      },
+      "M3": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA2": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "M4": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA3": {
+        "components": 0,
+        "area_um2": 0.0
+      }
+    },
+    "out_s1": {
+      "LI": {
+        "components": 58,
+        "area_um2": 62.8048
+      },
+      "M1": {
+        "components": 58,
+        "area_um2": 126.1446
+      },
+      "MCON": {
+        "components": 994,
+        "area_um2": 28.7266
+      },
+      "M2": {
+        "components": 12,
+        "area_um2": 92.2078
+      },
+      "VIA1": {
+        "components": 66,
+        "area_um2": 1.485
+      },
+      "M3": {
+        "components": 1,
+        "area_um2": 0.264
+      },
+      "VIA2": {
+        "components": 1,
+        "area_um2": 0.04
+      },
+      "M4": {
+        "components": 1,
+        "area_um2": 868.127
+      },
+      "VIA3": {
+        "components": 1,
+        "area_um2": 0.04
+      }
+    },
+    "ibias_500nA": {
+      "LI": {
+        "components": 17,
+        "area_um2": 1.8836
+      },
+      "M1": {
+        "components": 10,
+        "area_um2": 9.0022
+      },
+      "MCON": {
+        "components": 21,
+        "area_um2": 0.6069
+      },
+      "M2": {
+        "components": 2,
+        "area_um2": 14.9128
+      },
+      "VIA1": {
+        "components": 7,
+        "area_um2": 0.1575
+      },
+      "M3": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA2": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "M4": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA3": {
+        "components": 0,
+        "area_um2": 0.0
+      }
+    },
+    "Vout": {
+      "LI": {
+        "components": 11,
+        "area_um2": 3.8432
+      },
+      "M1": {
+        "components": 11,
+        "area_um2": 24.6418
+      },
+      "MCON": {
+        "components": 56,
+        "area_um2": 1.6184
+      },
+      "M2": {
+        "components": 4,
+        "area_um2": 21.9188
+      },
+      "VIA1": {
+        "components": 14,
+        "area_um2": 0.315
+      },
+      "M3": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA2": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "M4": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA3": {
+        "components": 0,
+        "area_um2": 0.0
+      }
+    },
+    "Vin_P": {
+      "LI": {
+        "components": 96,
+        "area_um2": 7.0176
+      },
+      "M1": {
+        "components": 97,
+        "area_um2": 64.056
+      },
+      "MCON": {
+        "components": 96,
+        "area_um2": 2.7744
+      },
+      "M2": {
+        "components": 6,
+        "area_um2": 82.84
+      },
+      "VIA1": {
+        "components": 54,
+        "area_um2": 1.215
+      },
+      "M3": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA2": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "M4": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA3": {
+        "components": 0,
+        "area_um2": 0.0
+      }
+    },
+    "Vin_N": {
+      "LI": {
+        "components": 96,
+        "area_um2": 7.0176
+      },
+      "M1": {
+        "components": 97,
+        "area_um2": 71.8512
+      },
+      "MCON": {
+        "components": 96,
+        "area_um2": 2.7744
+      },
+      "M2": {
+        "components": 6,
+        "area_um2": 81.972
+      },
+      "VIA1": {
+        "components": 54,
+        "area_um2": 1.215
+      },
+      "M3": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA2": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "M4": {
+        "components": 0,
+        "area_um2": 0.0
+      },
+      "VIA3": {
+        "components": 0,
+        "area_um2": 0.0
+      }
+    },
+    "net1": {
+      "LI": {
+        "components": 1,
+        "area_um2": 0.756
+      },
+      "M1": {
+        "components": 1,
+        "area_um2": 7.2382
+      },
+      "MCON": {
+        "components": 6,
+        "area_um2": 0.1734
+      },
+      "M2": {
+        "components": 1,
+        "area_um2": 5.067
+      },
+      "VIA1": {
+        "components": 1,
+        "area_um2": 0.0225
+      },
+      "M3": {
+        "components": 1,
+        "area_um2": 968.0236
+      },
+      "VIA2": {
+        "components": 1,
+        "area_um2": 0.04
+      },
+      "M4": {
+        "components": 1,
+        "area_um2": 14.376
+      },
+      "VIA3": {
+        "components": 74,
+        "area_um2": 2.96
+      }
+    },
+    "VDD": {
+      "LI": {
+        "components": 73,
+        "area_um2": 19.958
+      },
+      "M1": {
+        "components": 10,
+        "area_um2": 40.1862
+      },
+      "MCON": {
+        "components": 139,
+        "area_um2": 4.0171
+      },
+      "M2": {
+        "components": 6,
+        "area_um2": 7.1764
+      },
+      "VIA1": {
+        "components": 15,
+        "area_um2": 0.3375
+      },
+      "M3": {
+        "components": 1,
+        "area_um2": 83.52
+      },
+      "VIA2": {
+        "components": 1,
+        "area_um2": 0.04
+      },
+      "M4": {
+        "components": 1,
+        "area_um2": 62.5536
+      },
+      "VIA3": {
+        "components": 2,
+        "area_um2": 0.08
+      }
+    },
+    "GND": {
+      "LI": {
+        "components": 43,
+        "area_um2": 83.742
+      },
+      "M1": {
+        "components": 24,
+        "area_um2": 68.98
+      },
+      "MCON": {
+        "components": 220,
+        "area_um2": 6.358
+      },
+      "M2": {
+        "components": 14,
+        "area_um2": 17.051
+      },
+      "VIA1": {
+        "components": 30,
+        "area_um2": 0.675
+      },
+      "M3": {
+        "components": 1,
+        "area_um2": 83.52
+      },
+      "VIA2": {
+        "components": 2,
+        "area_um2": 0.08
+      },
+      "M4": {
+        "components": 1,
+        "area_um2": 62.5536
+      },
+      "VIA3": {
+        "components": 2,
+        "area_um2": 0.08
+      }
+    }
+  },
+  "floating_upper_metal_components": [],
+  "vout_mirror_zone_hits": [],
+  "unrelated_mim_keepout_hits": [],
+  "unauthorized_upper_signal_nets": [],
+  "above_below_pdiff_signal_hits": [],
+  "disallowed_mirror_zone_hits": [],
+  "physical_spice_equal": true,
+  "unmerged_mos_equal": true,
+  "mim_top_electrode_cuts": 5402,
+  "passive_spice": [
+    [
+      [
+        "sky130_fd_pr__res_xhigh_po_0p35",
+        [
+          "net1",
+          "vout",
+          "gnd"
+        ],
+        null,
+        6.02
+      ],
+      1
+    ],
+    [
+      [
+        "sky130_fd_pr__cap_mim_m3_1",
+        [
+          "out_s1",
+          "net1"
+        ],
+        30.0,
+        29.67
+      ],
+      1
+    ]
+  ],
+  "passive_ref": [
+    [
+      [
+        "sky130_fd_pr__cap_mim_m3_1",
+        [
+          "out_s1",
+          "net1"
+        ],
+        30.0,
+        29.67
+      ],
+      1
+    ],
+    [
+      [
+        "sky130_fd_pr__res_xhigh_po_0p35",
+        [
+          "net1",
+          "vout",
+          "gnd"
+        ],
+        null,
+        6.02
+      ],
+      1
+    ]
+  ],
+  "magic": 0,
+  "qualification_markers": [],
+  "supplemental_markers": [
+    {
+      "rule": "'m3.3ab'",
+      "geometry": "edge-pair: (97.18,19.495;97.18,18.255)/(97.18,18.655;97.18,19.095)"
+    },
+    {
+      "rule": "'m4.5ab'",
+      "geometry": "edge-pair: (65.415,18.255;65.415,19.495)/(65.415,19.095;65.415,18.655)"
+    }
+  ],
+  "unique_lvs": true,
+  "extraction_warnings": 72
+}

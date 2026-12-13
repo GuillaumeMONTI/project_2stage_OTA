@@ -1,0 +1,172 @@
+\section{Reference C: final physical verification and parasitic extraction}
+\label{sec:pex-final}
+
+\finalfigure{editorial-schematic.pdf}{Final C schematic exported from the approved Xschem revision. Matching instructions appear separately in \cref{fig:matching-final}. Rectangles retain the original group boundaries.}{fig:schematic-c}
+
+\engquestion{What must be verified before trusting an extracted simulation?}
+
+Revision C was selected after targeted compensation and routing
+changes. It passed Magic and KLayout design-rule checking (DRC),
+Netgen layout versus schematic (LVS), and independent device and
+routing audits on the exported GDS layout. Revision B provides the
+preceding physically verified comparison. The unmodified distributed
+RC views are B-RC and C-RC (\cref{sec:revision-key}). C-RC is the historical v0.7 extraction. OTA08-RB and C3-RC denote the rollback and selected compact extractions.
+
+\subsection{Differential input routing and loading}
+\engquestion{How closely do the two inputs see the same routing?}
+An earlier candidate used unequal gate routes and via counts. The
+final repeated M2 spines, short M1 gate branches and relocated
+input pins give 171.395 and 176.895\,\si{\micro\metre}, with 18
+M1-to-M2 via cuts on each net. Mean pin-to-gate resistances are
+362.45 and 362.81\,$\Omega$. Incident capacitances are 49.555 and
+49.095\,fF. Mutual coupling is 13.313\,fF versus 13.121\,fF in B-RC.
+Equal common-mode excursions create no voltage across an ideal mutual
+capacitor. Opposite excursions create twice the single-ended
+amplitude. With finite signal-source impedance, the resulting current
+can influence input settling and bandwidth. This comparison checks
+input balance. It does not identify the cause of the PSRR loss.
+
+\begin{table}[htbp]\centering
+\caption{Final physical verification on the exported layout.}
+\begin{tabularx}{\linewidth}{l X}\toprule
+Check & Observed result\\\midrule
+Magic DRC & Zero applicable findings\\
+KLayout GDS DRC & Zero applicable findings\\
+Netgen LVS & Unique match to dummy-aware C reference\\
+Independent raw properties & All 90 devices matched. 36 functional MOS units, 52 MOS dummies and two passives.\\
+Independent GDS audit & 88 transistor channels and passing well, guard-ring, matching/access, routing-layer and capacitor keep-out checks.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{What the extraction adds}
+\begin{figure}[htbp]\centering
+\input{figures/circuits/pex}
+\caption{Conceptual SKY130 interconnect section and equivalent elements. The section omits process detail and is not to scale. Intrinsic transistor capacitances remain within $X_M$. The intentional Miller capacitor is separate from the illustrated wiring capacitances.}
+\label{fig:pex-cross-section}
+\end{figure}
+Parasitic extraction (PEX) represents effects absent from the
+ideal schematic wiring. The three views keep the same pin order.
+Device-only retains the physical device dimensions and junction
+properties. C-only adds substrate shunts and inter-net capacitances.
+The unmodified RC view also includes interconnect and substrate
+resistance on split nodes. Comparing device-only with C-only
+isolates the additional capacitance in simulation. Comparing
+C-only with RC shows the effect of the added resistance network.
+Magic splits logical nets into local extraction nodes. The
+inventory maps them back using connection data and device anchors.
+Intentional CMILLER and intrinsic model capacitances are
+separate from the wiring inventory.
+
+\input{sections/extraction_views}
+
+Final C-RC contains 438 parasitic resistors and 348 parasitic capacitors,
+with 478.379\,fF of literal capacitance. Of that total,
+269.040\,fF is substrate capacitance and 209.339\,fF is explicit
+inter-net coupling counted once. B-RC contains 433 resistors and
+349 capacitors, with 467.925\,fF total. The largest couplings include
+\texttt{out\_s1}--\texttt{net1} (32.420 to 38.840\,fF),
+\texttt{vdiode\_n}--VCM (25.379 to 32.495\,fF) and
+\texttt{out\_s1}--VCM (25.905 to 21.710\,fF).
+GDS anchors trace physical regions where extraction provides
+coordinates. A lumped coupling may combine more than one polygon or
+local environment.
+
+The largest individual capacitor and resistor branches are ranked in \cref{app:g-pex-ranked,tab:pex-branches}.
+
+For example, the first row in \cref{tab:pex-branches} is R435
+between \texttt{GND.n0} and \texttt{GND.t0}. It represents a
+local substrate/body path of 1.18653\,M$\Omega$, rather than the
+metal ground return. A terminal-to-terminal resistance is a
+different quantity. Apply a unit test current between a selected
+pair and solve Kirchhoff's current law on the connected network.
+Its terminal voltage difference gives the equivalent resistance.
+Adding unrelated branch values cannot give that result.
+
+Magic leaves \texttt{net1} and Vout without distributed resistors
+despite earlier threshold and port experiments. The cause remains
+unresolved. Independent mesh diagnostics estimate 15.24\,$\Omega$
+to the MIM plate edge on \texttt{net1} and 33.36--74.39\,$\Omega$
+from Vout to transistor M1 landings. Device-contact and MIM plate
+interior spreading contributions are excluded. Nominal and limiting
+comparisons changed GM by at most 0.003\,dB, PM by
+0.0061\,degrees and UGF by 32.1\,Hz. These separately labeled
+estimates bound the observed effect in those comparisons. They are
+absent from the unmodified C-RC deck.
+
+\subsection{Coupling by net pair and loading by node}
+
+\Cref{tab:aggregate-coupling} answers where an explicit coupling
+lies. For instance, \texttt{out\_s1}--\texttt{net1} contributes
+38.840\,fF once as a pair. It contributes that amount to the
+incident total at each endpoint in \cref{tab:sensitive-loading}.
+At \texttt{out\_s1}, the 91.010\,fF explicit coupling subtotal
+and 8.427\,fF substrate subtotal give 99.437\,fF incident.
+Bias denotes \texttt{ibias\_500nA}, the mirror gate and bias feed.
+A substrate shunt retains its extraction classification even
+when its endpoints map to a GND-family label. The explicit
+coupling subtotal counts inter-net elements separately.
+Node totals cannot be summed as a global physical total. Incident
+capacitance also cannot be treated as a shunt to AC ground when
+the other terminal moves. The circuit effect depends on impedances,
+relative signal swing and phase, and feedback.
+
+See \cref{app:g-pex-inventory,tab:aggregate-coupling,tab:sensitive-loading} for the complete net-pair and incident-loading tables.
+
+\subsection{Selected schematic and extracted views}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.85\linewidth]{figures/closure/qualified-schematic.png}
+\caption{OTA08 schematic from the frozen Xschem export, rendered on a light background. The matching pattern is shown in the physical design section. The source and independently
+qualified netlist are retained together.}\label{fig:closure-schematic}
+\end{figure}
+Matching and well-domain implementation, Magic and KLayout DRC, dummy-aware Netgen LVS,
+and the three selected extraction views are summarized in \cref{sec:closure-physical}.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.77\linewidth]{figures/closure/ota08-route-crops.png}
+\caption{Enlarged archived OTA08 routing views. The input-array panel shows
+local access through the guarded bank. The two NLOAD crops isolate the
+lower-metal layers. Their viewing scales differ from the input panel.}
+\end{figure}
+
+\subsection{Candidate 3 deck scope and the selected resistance view}
+Both applied qualification decks report zero (Magic \texttt{drc(full)} and
+KLayout \texttt{sky130A\_mr.drc}). Netgen independently matches the six-port
+dummy-aware reference uniquely. The supplemental \texttt{sky130A.lydrc}
+reports two inherited MIM-access findings, m3.3ab at $x=97.180$ µm and
+m4.5ab at $x=65.415$ µm, both near $y=18.875$ µm. The rollback reproduces
+both edge pairs at $x+16.90$ µm. Internal wide/thin derived boundaries are a
+suspected mechanism. Applicability remains open pending rule-owner disposition.
+The physical release remains on hold. FEOL, BEOL, off-grid and floating-metal
+checks were requested in both KLayout runs. Seal was disabled in the standalone
+scope. All 72 Magic extraction warnings map to approved tied dummies.
+
+The exact same Candidate 3 geometry was extracted first with automatic
+resistance and then with an explicit Magic \texttt{extresist} pass. This was
+an extraction-method correction. The automatic path emitted three Vin\_P
+gate anchors on row access metal. Their 4.666, 7.202 and 9.738 $\Omega$
+values become 426.488, 429.024 and 431.561 $\Omega$ when the missing
+421.821 $\Omega$ gate branches are restored. With the installed sheet
+resistance and native contact path, the centerline estimate is
+$48.2\,\Omega/\square \times 4.02/0.70 +152\,\Omega+9.3\,\Omega
+\simeq438\,\Omega$ before parallel path accounting. Vout and bias gain
+21 and 17 distributed resistor segments, respectively. Passive-to-passive
+net1 still lacks an emitted resistance graph. The selected C3-RC deck has
+the same six pins, 112 functional MOS units, 72 tied dummies and both passives.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.87\linewidth]{figures/closure/compact-input-resistance-mapping.png}
+\caption{Automatic and explicit extraction at the same Candidate 3 gate sites.
+The inserted gate branches restore physically plausible path resistance.}
+\end{figure}
+Selected incident input capacitance is 132.748/152.725 fF P/N versus
+227.217/214.762 fF on OTA08-RB. Mutual coupling falls from 62.900 to
+35.835 fF. The 14.0\% pair-mean incident capacitance imbalance exceeds
+the 10\% review objective. Incident capacitance excludes intentional and
+intrinsic capacitance and differs from effective input loading under feedback.
+The corrected median pin-to-gate values are 453.81/454.07 $\Omega$.
+Candidate 3 VCM coupling is 58.920/79.886 fF P/N. Across the verified
+DC spot checks, the source-node spread is at most 4.33 µV per input branch
+and source-to-bulk difference at most 4.21 µV. The physical interior tap
+count is separate from the 193 reachable VCM resistance-graph anchors.
+A 100 $\Omega$ net1 stress is retained separately from the deck
+(\cref{sec:compact-electrical}).

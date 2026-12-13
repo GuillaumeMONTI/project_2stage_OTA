@@ -1,0 +1,35 @@
+% Reusable visual grammar. Circuit-local coordinates are in centimetres.
+\definecolor{EngineeringFail}{HTML}{953F3F}
+\definecolor{EngineeringSelected}{HTML}{306854}
+\newcommand{\stress}[1]{\textcolor{EngineeringFail}{\textbf{#1}}}
+\newcommand{\selected}[1]{\textcolor{EngineeringSelected}{\textbf{#1}}}
+\newcommand{\nominal}[1]{\selected{#1}}
+\newcommand{\worst}[1]{\stress{#1}}
+\newcommand{\failresult}[1]{\stress{#1}}
+% Use an inequality or additional precision when rounding would hide a nonzero result.
+\newcommand{\displayquantity}[2][2]{\num[round-mode=places,round-precision=#1]{#2}}
+\newenvironment{engineeringsteps}{%
+  \begin{list}{\color{AccentColor}$\rightarrow$}{%
+  \setlength{\leftmargin}{1.5em}\setlength{\itemsep}{.2em}\setlength{\parsep}{0pt}}%
+}{\end{list}}
+\tikzset{engwire/.style={line width=.55pt}, engnet/.style={font=\small\ttfamily},
+  engvoltage/.style={->,draw=EngineeringFail,text=EngineeringFail,semithick},
+  engfocus/.style={rounded corners,draw=EngineeringSelected,dashed}}
+% MOS symbol: gate left, explicit body on right, PMOS source above / NMOS below.
+\newcommand{\circuitmos}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \draw[engwire] (-.7,0)--(-.26,0) (-.26,-.32)--(-.26,.32);
+  \draw[engwire] (0,-.32)--(0,.32) (0,.26)--(.25,.26)--(.25,.79)
+      (0,-.26)--(.25,-.26)--(.25,-.79) (0,0)--(.74,0);
+  \ifnum#3=1\relax
+    \draw[->] (.07,0)--(.30,0);
+  \else
+    \draw[->] (.30,0)--(.07,0);
+  \fi
+  \node[engnet,anchor=south west] at (.31,.35) {#4};
+  \node[engnet,anchor=west] at (.76,0) {#5};
+  \end{scope}}
+\newcommand{\voltdrop}[4]{%
+  \draw[engvoltage] (#1,#2)--node[left,font=\small] {$#4$} (#1,#3);
+  \node[EngineeringFail,anchor=west,font=\scriptsize] at (#1,#2) {$+$};
+  \node[EngineeringFail,anchor=west,font=\scriptsize] at (#1,#3) {$-$};}

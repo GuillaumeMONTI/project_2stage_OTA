@@ -1,0 +1,35 @@
+\section*{Selected implementation at a glance}
+\addcontentsline{toc}{section}{Selected implementation at a glance}
+\textbf{Compact Candidate 3 (OTA08-C3)} is the engineering selection and
+\textbf{OTA08-RB} is the qualified predecessor and rollback. Reference C
+(v0.7) remains the earlier electrical comparison. At cold low supply, high
+required input-pair gate drive raised internal VCM and drove the Reference C
+tail below its model saturation boundary. Enlarging the input pair lowered
+VCM and recovered tail headroom without changing tail dimensions. The
+subsequent routing redesign brought the electrically qualified architecture
+from 10,218.07 to 8,160.95 µm$^2$ ($-20.13\%$), still 35.03\% above Reference C
+(6,043.98 µm$^2$). Candidate 3 measures 104.40 by 78.17 µm.
+
+\begin{table}[htbp]\centering\small
+\caption{Selected Candidate 3 distributed RC (C3-RC). Nominal is TT, 27 °C,
+1.80 V with 0.60 V input bias and the 500 nA ideal sink. MC pairs both loads
+with fixed interconnect parasitics.}
+\input{generated/compact-performance}
+\end{table}
+$^\ast$ Pooled MC offset bound $|\mu|+3\sigma$ (2,700 draws) is 2.729228 mV
+at both loads at the shown precision, against a strict 5 mV limit. Pooled
+$3\sigma$ spread is 2.605829 mV. Offset uses the equally weighted mixture
+of the nine tested voltage/temperature cells. Physical headroom is a signed
+drain drop (positive $V_{SD}$ for PMOS). Model margin
+$|V_{DS}|-|V_{DSAT}|$ compares the physical drop with the simulator boundary.
+
+All 45 settled DC conditions, 405 deterministic AC cases, and 2,700 paired
+combined draws (5,400 endpoint evaluations) pass the electrical gates.
+Four targeted follower replays settled on both edges under the measured
+fixtures. The original 60-degree envelope comparison has 33 misses.
+The accepted envelope is 54 degrees, with 60 degrees at nominal 2 pF.
+The measured nominal bandwidth remains below the 500--750 kHz preference.
+\textbf{Physical release and publication remain on hold.} Magic and the original
+KLayout qualification deck report zero findings and LVS matches uniquely.
+Two supplemental MIM markers remain open pending rule-owner disposition.
+See \cref{fig:compact-c3-full,fig:closure-schematic} for the selected layout and frozen schematic. \Cref{sec:final-headroom-refinement,tab:ota08-compliance} give the headroom rationale and electrical decision.

@@ -1,0 +1,46 @@
+\section{End-to-end project methodology}
+\label{sec:full-methodology}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,cell/.style={draw=AccentColor,rounded corners=2pt,
+ text width=4.05cm,minimum height=1.12cm,align=center,font=\small\sffamily}]
+ \node[cell] (a) at (0,0) {Requirements, first-order sizing and ideal model};
+ \node[cell] (b) at (5.0,0) {Transistor sizing and schematic qualification};
+ \node[cell] (c) at (10.0,0) {Designer matching intent and floorplan selection};
+ \node[cell] (d) at (10.0,-2.0) {Placement, routing and independent physical checks};
+ \node[cell] (e) at (5.0,-2.0) {Extraction, parasitic analysis and post-layout characterization};
+ \node[cell] (f) at (0,-2.0) {Bounded physical and electrical optimization};
+ \node[cell] (g) at (0,-4.0) {Deterministic and statistical qualification};
+ \node[cell] (h) at (5.0,-4.0) {Functional evidence and designer acceptance};
+ \node[cell] (i) at (10.0,-4.0) {Freeze implementation and document evidence};
+ \draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+ \draw[->] (d)--(e);\draw[->] (e)--(f);\draw[->] (f)--(g);
+ \draw[->] (g)--(h);\draw[->] (h)--(i);
+ \draw[->,dashed] (b.north) -- ++(0,.35) -| (a.north);
+ \draw[->,dashed] (f.north) -- ++(0,.42) -| (b.south);
+ \draw[->,dashed] (e.south) -- ++(0,-.45) -| (d.south);
+ \draw[->,dashed] (g.east) -- ++(.35,0) |- (f.east);
+\end{tikzpicture}
+\caption{Full-project workflow. Dashed arrows show review feedback for analytical sizing, circuit changes, physical correction and failed qualification. Any change to electrical intent or the selected physical implementation requires designer approval and requalification.}
+\label{fig:full-workflow}
+\end{figure}
+
+
+\begin{enumerate}\small
+\item \textbf{Specify and select the architecture.} The designer sets supply, load, gain, stability and power requirements.
+\item \textbf{Size analytically and test the ideal model.} Convert targets into stage currents, gain, poles and compensation. Return to the allocation if the ideal model fails.
+\item \textbf{Size the transistors.} Use the preceding SKY130A $g_m/I_D$ characterization. Test schematic PVT and Monte Carlo, then approve Revision A as the baseline.
+\item \textbf{Capture matching and layout intent.} The designer approves matching groups, bulk boundaries, access and layer constraints.
+\item \textbf{Floorplan, place and route.} Compare matching-aware candidates, guard rings and passive geometry. Return to placement when routing fails.
+\item \textbf{Verify physical implementation.} Run DRC, LVS and independent device and geometry checks. Repair and repeat any failed checks.
+\item \textbf{Extract and characterize.} Compare matched schematic and extracted fixtures. Use the parasitic inventory to target sensitive nets.
+\item \textbf{Co-optimize and reverify.} Screen circuit and physical alternatives, obtain the designer's approval and repeat verification and PEX on the new geometry.
+\item \textbf{Qualify deterministically and statistically.} Compare specifications and sample tails. Return a failure to design review.
+\item \textbf{Assess functional acceptance.} Replay marginal cases and bound the application waiver. The designer selects the accepted implementation and reviews the final evidence.
+\end{enumerate}
+
+AI-assisted scripts explored bounded alternatives, organized runs and
+collected evidence. The designer set the targets, chose candidate
+changes and accepted the remaining trade-offs. Detailed inputs,
+decisions and archival outputs remain in the engineering decision log.
+\FloatBarrier

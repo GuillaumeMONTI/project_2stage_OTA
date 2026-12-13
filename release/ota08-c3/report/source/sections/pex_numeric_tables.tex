@@ -1,0 +1,34 @@
+\begin{table}[htbp]\centering\small
+\caption{Where is the coupling? Ten largest logical-net pairs in C-RC. Elements is the count of explicit capacitors summed between the two nets. Substrate shunts are separate.}
+\label{tab:aggregate-coupling}
+\begin{tabular}{llrr}\toprule
+Net A & Net B & Capacitance (fF) & Elements\\\midrule
+\texttt{net1} & \texttt{out\_s1} & 38.840 & 1\\
+VCM & \texttt{vdiode\_n} & 32.495 & 1\\
+VCM & \texttt{out\_s1} & 21.710 & 1\\
+VCM & \texttt{Vin\_N} & 17.871 & 1\\
+VCM & \texttt{Vin\_P} & 16.720 & 1\\
+\texttt{Vin\_N} & \texttt{Vin\_P} & 13.313 & 1\\
+\texttt{Vin\_P} & \texttt{out\_s1} & 11.033 & 1\\
+\texttt{out\_s1} & \texttt{vdiode\_n} & 9.080 & 1\\
+\texttt{Vin\_N} & \texttt{vdiode\_n} & 8.917 & 1\\
+VDD & Bias & 8.045 & 1\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{How much parasitic capacitance touches each sensitive node in C-RC? Incident total is the sum of substrate and every coupling touching the node. Shared couplings appear at both endpoints, so do not sum this table as a chip capacitance. Intrinsic transistor capacitances and intentional CMILLER are excluded.}
+\label{tab:sensitive-loading}
+\begin{tabular}{lrrr}\toprule
+Net & Substrate (fF) & Explicit coupling (fF) & Incident (fF)\\\midrule
+VCM & 138.327 & 93.645 & 231.973\\
+VDD & 85.582 & 16.193 & 101.775\\
+\texttt{out\_s1} & 8.427 & 91.010 & 99.437\\
+\texttt{vdiode\_n} & 10.963 & 57.934 & 68.897\\
+\texttt{net1} & 11.595 & 40.203 & 51.798\\
+\texttt{Vin\_P} & 1.168 & 48.387 & 49.555\\
+\texttt{Vin\_N} & 1.238 & 47.857 & 49.095\\
+Vout & 8.455 & 11.292 & 19.746\\
+Bias & 3.287 & 12.156 & 15.443\\
+\bottomrule\end{tabular}
+\end{table}

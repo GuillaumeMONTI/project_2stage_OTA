@@ -1,0 +1,134 @@
+% !TeX root = ../report_project_2stage_OTA.tex
+
+\section{Specifications and Architecture}
+
+This section retains the original design requirements. Final standalone
+OTA08 compliance is summarized in \cref{tab:ota08-compliance}. The branch-current equations
+below follow KCL and ideal mirror unit ratios, with equal input branch
+current at zero differential voltage. Finite output resistance and
+mismatch alter those nominal relations \cite{razavi_design_2017}.
+
+\subsection{Initial Design Specifications}
+
+The OTA is intended for a low-power PMIC or voltage-reference application.
+The design therefore prioritizes DC gain, low current consumption, stability
+and supply rejection over maximum speed.
+
+The initial design targets are summarized in
+\cref{tab:initial_specs}.
+
+\begin{table}[ht]
+    \centering
+    \caption{Initial OTA design specifications at project definition.}
+    \label{tab:initial_specs}
+    \begin{tabular}{ll}
+        \hline
+        Parameter & Initial target \\
+        \hline
+        Supply voltage & 1.8 V \\
+        DC input common-mode bias & 0.60 V, fixed for PVT and MC qualification \\
+        DC gain & $\geq 80$ dB \\
+        GBW & $\geq 1$ MHz nominal at 2 pF \\
+        Phase margin & $\geq 60^\circ$ \\
+        Load capacitance & 2 pF nominal, 4 pF maximum \\
+        Quiescent current & Minimize within the other constraints \\
+        PSRR & High priority, characterized versus frequency \\
+        Slew rate & Secondary design objective \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The table preserves the original design targets. Selected Candidate 3
+is assessed against \cref{tab:ota08-compliance}, including the revised
+phase-margin envelope and pooled signed MC offset requirement.
+
+
+
+The table records the initial requirements. The Revision A
+transistor-level compensation and PVT assessment introduced the
+10\,dB gain-margin criterion, reported there as $GM>10$\,dB.
+The subsequent Revision A mismatch optimization evaluated an
+approximately 3\,mV input-referred offset spread objective at
+$3\sigma$. These later criteria are retained in the acceptance
+history in \cref{sec:accept-final}.
+
+The characterization uses 0.60\,V as the intended DC input
+common mode. The project did not specify a tolerance around
+that bias or a wide input common-mode range.
+
+Unity-gain frequency (UGF) is the falling crossing of unity open-loop
+gain. Gain--bandwidth product (GBW) is the low-frequency gain times
+the dominant-pole bandwidth for a one-pole model. It approximates
+UGF under that model. Phase margin (PM) is the phase distance to
+$-180^\circ$ at a unity crossing. Gain margin (GM) is the inverse
+loop magnitude at an odd-$180^\circ$ phase crossing, expressed in
+dB as negative open-loop gain. The archived AC bench evaluates the
+limiting applicable crossings. These fixture definitions and the
+separate voltage-return measurement are described in
+\cref{sec:measurement-fixtures}.
+
+\subsection{Selected Topology}
+
+A classical two-stage Miller-compensated CMOS OTA is selected.
+
+The first stage uses a PMOS differential pair with an NMOS
+current-mirror active load. Its single-ended output node,
+\texttt{out\_s1}, drives the second stage.
+
+The second stage consists of the NMOS common-source transistor
+\texttt{NLOAD\_2}, biased by the PMOS current source
+\texttt{PTAIL\_2}. The OTA output is denoted \texttt{Vout}.
+
+The compensation network is connected between \texttt{out\_s1}
+and \texttt{Vout}. It contains the Miller capacitor
+\texttt{CMILLER} and, when required, the series resistor
+\texttt{RMILLER}.
+
+
+\begin{figure}[ht]
+    \centering
+    \begin{circuitikz}[font=\small]
+      \node[op amp, noinv input up] (first) at (3,1) {};
+      \node[draw, minimum width=2.1cm, minimum height=1.0cm, align=center]
+        (second) at (8,1) {Inverting output\\stage};
+      \draw (first.+) -- ++(-1.3,0) node[left] {$V_{in,N}$};
+      \draw (first.-) -- ++(-1.3,0) node[left] {$V_{in,P}$};
+      \draw (first.out) -- (second.west) coordinate[pos=.45] (internal);
+      \draw (second.east) -- ++(1.4,0) coordinate (output) node[right] {$V_{out}$};
+      \draw (internal) node[circ]{} node[below] {\texttt{out\_s1}}
+        -- ++(0,1.8) coordinate (topLeft);
+      \draw (output) node[circ]{} -- ++(0,1.8) coordinate (topRight);
+      \draw (topLeft) to[C,l=$C_M$] (7,2.8) to[R,l=$R_M$] (topRight);
+      \node[align=center] at (3,-.25) {PMOS differential pair\\with NMOS mirror load};
+    \end{circuitikz}
+    \caption{Conceptual two-stage OTA. The first stage converts differential input voltage to a single-ended signal. The series Miller network ($C_M$ is CMILLER and $R_M$ is RMILLER) bridges the two stage outputs.}
+    \label{fig:ota_topology}
+\end{figure}
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth,trim=28bp 58bp 30bp 76bp,clip]{figures/transistor/schematics/ota_2stage_transistor.pdf}
+\caption{Archived Revision A Xschem export showing the target two-stage topology. The displayed sizes are the later Revision A realization (\cref{sec:transistor-a}).}
+\label{fig:ota-target-transistors}
+\label{fig:transistor_ota}
+\end{figure}
+
+\subsection{Device Naming}
+
+The naming convention shown in \cref{fig:ota-target-transistors} is used
+throughout the analytical design and simulation results.
+
+\begin{engineeringsteps}
+\item \texttt{PTAIL\_0} sets the PMOS mirror bias. \texttt{PTAIL\_1} biases the input pair and \texttt{PTAIL\_2} biases the output.
+\item \texttt{PDIFF\_N/P} drive the precision \texttt{NLOAD\_0/1} mirror. Its single-ended output \texttt{out\_s1} drives \texttt{NLOAD\_2}.
+\item \texttt{CMILLER} and \texttt{RMILLER} connect \texttt{out\_s1} to Vout through \texttt{net1}.
+\end{engineeringsteps}
+
+
+\subsection{Bias-Current Architecture}
+
+\label{sec:bias-architecture}
+
+An ideal 500\,nA sink fixes the reference current. The PMOS mirror
+still varies, supplying $I$ to the pair and $NI$ to the output
+branch. See \cref{sec:psrr-paths} for finite bias impedance.

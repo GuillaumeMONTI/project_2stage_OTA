@@ -1,0 +1,18 @@
+{
+  "deterministic_DC": 45,
+  "deterministic_AC": 405,
+  "MC_OP_rows": 302400,
+  "MC_distinct_draws": 2700,
+  "MC_paired_endpoint_evaluations": 5400,
+  "mandatory_failures": 0,
+  "original_60_degree_misses": {
+    "deterministic": 33,
+    "MC": 14
+  },
+  "pooled_bound_mV_by_load_pF": {
+    "2": 2.72922792093203,
+    "4": 2.729227962240393
+  },
+  "follower_configurations": 4,
+  "follower_edges": 16
+}

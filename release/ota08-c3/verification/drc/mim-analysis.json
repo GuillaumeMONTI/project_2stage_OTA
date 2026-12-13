@@ -1,0 +1,193 @@
+{
+  "source_gds": "../../design/layout/ota_2stage_transistor.gds",
+  "dbu_um": 0.001,
+  "canonical": {
+    "generator": "drc: script='/foss/pdks/sky130A/libs.tech/klayout/drc/sky130A_mr.drc'",
+    "items": []
+  },
+  "supplemental": {
+    "generator": "drc: script='/foss/pdks/sky130A/libs.tech/klayout/drc/sky130A.lydrc'",
+    "items": [
+      {
+        "rule": "'m3.3ab'",
+        "edges_um": [
+          [
+            97.18,
+            19.495
+          ],
+          [
+            97.18,
+            18.255
+          ],
+          [
+            97.18,
+            18.655
+          ],
+          [
+            97.18,
+            19.095
+          ]
+        ]
+      },
+      {
+        "rule": "'m4.5ab'",
+        "edges_um": [
+          [
+            65.415,
+            18.255
+          ],
+          [
+            65.415,
+            19.495
+          ],
+          [
+            65.415,
+            19.095
+          ],
+          [
+            65.415,
+            18.655
+          ]
+        ]
+      }
+    ]
+  },
+  "frozen_supplemental": {
+    "generator": "drc: script='/foss/pdks/sky130A/libs.tech/klayout/drc/sky130A.lydrc'",
+    "items": [
+      {
+        "rule": "'m3.3ab'",
+        "edges_um": [
+          [
+            114.08,
+            19.495
+          ],
+          [
+            114.08,
+            18.255
+          ],
+          [
+            114.08,
+            18.655
+          ],
+          [
+            114.08,
+            19.095
+          ]
+        ]
+      },
+      {
+        "rule": "'m4.5ab'",
+        "edges_um": [
+          [
+            82.315,
+            18.255
+          ],
+          [
+            82.315,
+            19.495
+          ],
+          [
+            82.315,
+            19.095
+          ],
+          [
+            82.315,
+            18.655
+          ]
+        ]
+      }
+    ]
+  },
+  "translation_x_um": -16.9,
+  "supplemental_markers_identical_after_translation": true,
+  "crops": [
+    {
+      "rule": "'m3.3ab'",
+      "name": "M3/net1",
+      "marker_edges_um": [
+        [
+          97.18,
+          19.495
+        ],
+        [
+          97.18,
+          18.255
+        ],
+        [
+          97.18,
+          18.655
+        ],
+        [
+          97.18,
+          19.095
+        ]
+      ],
+      "measured_open_gap_um": 0,
+      "same_polygon_on_both_sides": true,
+      "full_neck_band_inside_mask": true,
+      "no_other_same_layer_polygon_in_plot_scope": true,
+      "neck_width_um": 0.44,
+      "polygon_split_separation_markers": 1,
+      "wide_to_wide_markers": 0,
+      "original_edge_filtered_separation_markers": 0,
+      "original_wide_edge_space_markers": 0,
+      "transition_inside_mim_marker": false,
+      "via_cut_um": [
+        0.2,
+        0.2
+      ],
+      "via_min_enclosure_cardinal_um": {
+        "left": 0.6,
+        "right": 0.12,
+        "bottom": 0.12,
+        "top": 0.12
+      },
+      "patch_trial_count": 0
+    },
+    {
+      "rule": "'m4.5ab'",
+      "name": "M4/out_s1",
+      "marker_edges_um": [
+        [
+          65.415,
+          18.255
+        ],
+        [
+          65.415,
+          19.495
+        ],
+        [
+          65.415,
+          19.095
+        ],
+        [
+          65.415,
+          18.655
+        ]
+      ],
+      "measured_open_gap_um": 0,
+      "same_polygon_on_both_sides": true,
+      "full_neck_band_inside_mask": true,
+      "no_other_same_layer_polygon_in_plot_scope": true,
+      "neck_width_um": 0.44,
+      "polygon_split_separation_markers": 1,
+      "wide_to_wide_markers": 0,
+      "original_edge_filtered_separation_markers": 0,
+      "original_wide_edge_space_markers": 0,
+      "transition_inside_mim_marker": true,
+      "via_cut_um": [
+        0.2,
+        0.2
+      ],
+      "via_min_enclosure_cardinal_um": {
+        "left": 0.12,
+        "right": 0.6,
+        "bottom": 0.12,
+        "top": 0.12
+      },
+      "patch_trial_count": 0
+    }
+  ],
+  "geometry_written": false
+}

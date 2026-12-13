@@ -1,0 +1,239 @@
+\section{AI-assisted physical-design methodology}
+\label{sec:physical-final}
+
+The preceding sections preserve the original schematic study, denoted
+\textbf{A-schematic}. \textbf{B-schematic} is the approved first geometry
+revision. \textbf{C-schematic} is the final compensation revision.
+Suffixes \textbf{device}, \textbf{cap}, \textbf{RC} and
+\textbf{diagnostic} identify device-only, coupled capacitance, unmodified
+distributed RC and independently estimated resistance views respectively.
+The letter C always identifies a design revision in this report.
+
+The designer set the matching intent, approved changes in circuit
+geometry, reviewed rejected floorplans and selected the release
+criteria. AI-assisted implementation translated these decisions into
+constraints, generated candidates, ran tools and organized evidence for
+review. The maintained artifacts include frozen inputs, per-run logs,
+geometry and netlist checks, simulation checkpoints and convergence
+histories. Human review determined which candidate to retain.
+
+\subsection{Matching intent and topology recognition}
+\engquestion{How are the designer’s matching constraints carried into layout?}
+
+\begin{engineeringsteps}
+\item The designer annotates the matched devices and ratios in Xschem.
+\item The script checks the explicit groups against the exported circuit. Unexpected names, missing members or overlapping groups stop the check.
+\item Matrix and routing proposals go back to the designer for approval.
+\end{engineeringsteps}
+The annotation copy was checked for electrical identity
+\cite{xschem_format}. Topology-based suggestions are advisory
+\cite{dhar2021align,kunal2020symmetry}.
+
+\subsection{Physical design-space exploration}
+\engquestion{Which floorplans meet the matching, access and routing constraints?}
+
+The exploratory sweep used maximum heights of 25, 30, 35, 40 and
+50\,\si{\micro\metre}. The designer removed a provisional
+100\,\si{\micro\metre} width limit and the exploratory height cap.
+A wide, shallow PDIFF arrangement arose from the original search
+constraints. The targeted reranking considered 3-by-8, 4-by-6 and
+transposed matrices and evaluated rectangular compactness, vacant
+regions, sensitive-terminal proximity, edge matching and routing access.
+One preferred 4-by-6 R0 placement measured
+101.50 by 43.82\,\si{\micro\metre}. Contacted dummies and guards
+raised the subsequent estimate to 115.58 by 50.42\,\si{\micro\metre}.
+Co-optimization of passive shape and local placement gave a reviewed
+74.18 by 82.43\,\si{\micro\metre} proposal. These estimates had
+different physical reservations. The accepted Reference C implementation
+measures 73.77 by 81.93\,\si{\micro\metre}, or
+6043.98\,\si{\micro\metre\squared}.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{figures/final/editorial-floorplan-height.pdf}
+\caption{Height-constrained finalist. Dimensions and channels are placement estimates.}\label{fig:oldplan}
+\end{figure}
+\clearpage
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{figures/final/editorial-floorplan-cooptimized.pdf}
+\caption{Historical Reference C floorplan with a consolidated passive region.}\label{fig:cooptplan}
+\end{figure}
+\clearpage
+
+\subsection{Matching matrices, dummies and bulk domains}
+\engquestion{How can systematic gradients and edge effects be reduced?}
+
+\begin{engineeringsteps}
+\item PDIFF interdigitates 12 units per side on a $4\times6$ common-centroid grid. Coincident centroids cancel a first-order spatial gradient under equal weighting. Random mismatch remains \cite{pelgrom1989matching}.
+\item \texttt{NLOAD\_0/1} form the precision 1:1 pair. The separately sized output device stays outside that matching group. The tail mirror keeps its 1:1:6 ratio.
+\item Contacted same-type dummies maintain the local device edges and contacts \cite{hastings2006layout}. Their ties are 24 to VCM, 16 to VDD and 12 to GND.
+\item Shared N-wells and N+ rings hold PDIFF at VCM and PTAIL at VDD. NLOAD uses grounded substrate protection. Tap coverage and connectivity were checked on the export.
+\end{engineeringsteps}
+Higher spatial gradients, interconnect imbalance and effects beyond
+the model still matter.
+
+\finalfigure{editorial-matching.pdf}{Reference C matching-site patterns. The labeled cells show relative site order. They do not represent physical device dimensions.}{fig:matching-final}
+
+\subsection{Layer allocation, supplies and capacitor protection}
+\engquestion{How can supply access and plate protection coexist with signal routing?}
+
+Local interconnect serves device access. M1 and M2 carry internal
+signals, M3 carries horizontal power rails, and M4 carries vertical
+supply distribution where required. The MIM uses its M3 bottom plate,
+dedicated capacitor layer and M4 terminal landing as explicit device
+exceptions. The protected projection derives from the actual plate and
+access geometry. Unrelated traces avoid it on applicable layers.
+Layer and keep-out constraints were used for this route. Future
+automatic routing could add scoped blockages around precision arrays
+and established local routes. Such blockages would need fresh access,
+coupling, DRC and LVS checks.
+
+Fixed-height integration is optional and requires coordinated rail
+positions, boundary clearances, ring termination and pin access.
+
+Supply screening used branch currents, via counts, sheet resistance
+and temperature bounds through 125\,\si{\degreeCelsius}. For a uniform
+strip, $R=R_{\square}L/W$ follows from the uniform current-density
+approximation, and $\Delta V=IR$. The mean conductor current density
+is $I/(Wt)$ for metal thickness $t$ \cite{openstax2016physics2}.
+Current crowding, via sharing, duty cycle and lifetime limits across temperature require separate checks. Peak and RMS currents and
+foundry EM data remain integration inputs. The analytical screening
+does not establish EM or lifetime qualification.
+
+\begin{figure}[p]\centering
+\begin{minipage}{.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/final/metal1.png}\\[2pt]
+\small M1 device access and interconnect
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/final/metal2.png}\\[2pt]
+\small M2 signal routes and gate spines
+\end{minipage}\par\medskip
+\begin{minipage}{.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/final/supply-metals.png}\\[2pt]
+\small M3 and M4 supply and MIM access
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/final/input-routes.png}\\[2pt]
+\small Differential input routes, enlarged crop
+\end{minipage}
+\caption{Reference C routing by layer and input function. Matched M2 spines and short M1 gate escapes follow the active matrix.}
+\label{fig:route-panels}
+\end{figure}
+
+\subsection{Electrical and physical co-optimization}
+\engquestion{Can passive geometry change without moving the electrical target?}
+
+Intentional device values and terminal order stay explicit while legal
+geometry can change after approval. The installed model uses
+$C=C_Axy+2C_P(x+y)$ with effective dimensions
+$x=W+\Delta_{M3}$ and $y=L+\Delta_{M3}$. At the installed typical corner
+$C_A=2.00$\,fF/\si{\micro\metre\squared},
+$C_P=0.19$\,fF/\si{\micro\metre}, and
+$\Delta_{M3}=-0.025$\,\si{\micro\metre}. The 19-by-19 symbol displays
+736.44\,fF using nominal dimensions. The typical corrected model gives
+about 734.52\,fF for that geometry.
+Constant area alone does not preserve capacitance. The implemented
+model coefficients and geometry conventions are recorded in the
+equation register \cite{skywater_sky130}. Plate spreading, contacts
+and substrate coupling constrain usable aspect ratios. For the
+resistor, the first-order sheet term is $R_\square L_{\mathrm{eff}}/W$.
+Contacts, ends and folding require the native PCell and model geometry.
+The two-leg folded device remains one logical resistor. Extra segments add contacts, routing and capacitive loading. Equal nominal resistance does not guarantee the same extracted response.
+
+\begin{table}[htbp]\centering
+\caption{Approved passive geometries. Dimensions are in \si{\micro\metre}.}
+\label{tab:passive-geometry}
+\begin{tabular}{lrrl}\toprule
+Revision & MIM $W$ & MIM $L$ & Folded or straight poly $W/L_{\rm eff}$\\
+\midrule
+A & 19.00 & 19.00 & 0.35/31.50, baseline design\\
+B & 21.00 & 17.19 & 0.35/31.49, native two-leg fold\\
+C & 24.00 & 18.15 & 0.35/20.03, native two-leg fold\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,line cap=round]
+\draw[EngineeringSelected,line width=3pt] (0,1.1)--(4.5,1.1);
+\foreach \x/\lab in {0/A,4.5/B}{
+  \filldraw[fill=white,draw=TextColor] (\x,1.1) circle (2.5pt);
+  \node[above] at (\x,1.2) {\lab};
+}
+\node at (2.25,.25){Straight};
+\draw[EngineeringSelected,line width=3pt] (6.2,1.6)--(9.4,1.6)--(9.4,.85)--(6.2,.85);
+\filldraw[fill=white,draw=TextColor] (6.2,1.6) circle (2.5pt) node[left=3pt]{A};
+\filldraw[fill=white,draw=TextColor] (6.2,.85) circle (2.5pt) node[left=3pt]{B};
+\node at (7.9,.25){Two-leg fold};
+\end{tikzpicture}
+\caption{Conceptual resistor paths and terminal access, not to scale.
+Folding trades linear reach for width and can place both contacts on
+one side. Effective length, end/contact terms and the model determine
+resistance. See \cref{tab:passive-geometry} for the qualified geometries.}
+\label{fig:straight-fold}
+\end{figure}
+
+The early B geometry change preserved about 736\,fF and 180\,k$\Omega$.
+It showed negligible differences in the paired schematic study. C
+changes the electrical targets, yielding model estimates of approximately 885\,fF
+and 115\,k$\Omega$. Local repacking moved the capacitor by
+0.75\,\si{\micro\metre} and the resistor by 1.31\,\si{\micro\metre}
+east within the unchanged B bounding box. Fresh verification and
+extraction followed the change.
+
+\subsection{Compactness and manufacturing density}
+\engquestion{Which empty regions could improve compactness, and how does that differ from process density?}
+
+The area audit partitions overlaps by priority within the IP boundary.
+Functional and dummy diffusion occupy 412.01 and
+173.87\,\si{\micro\metre\squared}, respectively. Taps and guards occupy
+107.86, passive reservation 511.63, exclusive keep-out 127.01 and
+exclusive routing projection 473.22\,\si{\micro\metre\squared}.
+Clearance, other reservation, screened recoverable area and residual
+area occupy 669.49, 2260.66, 1040.18 and
+268.05\,\si{\micro\metre\squared}, respectively. Functional
+diffusion occupies 6.82\% of the bounding box. The 17.21\%
+recoverable-screen fraction contains patches that still require place
+and route feasibility checks. The B screen was
+1142.98\,\si{\micro\metre\squared}. Device sharing was constrained
+by terminal identity, placement symmetry and access. Experimental
+repacking at that stage produced no qualifying improvement. The final bounded experiment appears in \cref{sec:adaptive-compactness}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.73\linewidth]{figures/final/unused-area.png}
+\caption{Reference C occupancy and unused-area screen. Highlighted regions are geometric candidates for investigation.}\label{fig:unused}
+\end{figure}
+
+Connected matching MOS dummies are electrical devices present in
+LVS. No manufacturing fill was added to this standalone OTA.
+Fill serves a process-density purpose. In the installed Magic
+density style, the FOM check measures \texttt{fom\_all}, the union
+of \texttt{alldiff} (active geometry including tap contributions)
+and \texttt{fomfill}. SkyWater names FOM the field oxide mask \cite{sky130_masks}. The checker reports active-side geometry coverage for its constructed union. Local interconnect (LI) connects device
+contacts to the higher-metal stack through local landing and
+contact structures. The LI check uses local conductor and LI fill.
+
+Density is covered mask area divided by the evaluation-window
+area. The installed checker groups 70\,\si{\micro\metre} tiles
+into 700 by 700\,\si{\micro\metre} windows with a
+70\,\si{\micro\metre} step. The thresholds are 33--57\% for the
+FOM union, 35--60\% for LI through M4, and 45--76\% for M5.
+Different masks have separate process requirements. A separate
+KLayout deck checks chip-boundary global maxima. The OTA cannot
+supply a full window and its ordinary DRC result does not
+establish chip-level density compliance
+\cite{skywater_sky130,openpdks_sky130_fill}.
+
+At receiving-chip integration, check applicable windows and
+exclusions before adding qualified fill. Floating fill can
+couple several nets electrostatically, while grounded fill can
+add shunt loading or intercept coupling. Either can change a
+matched pair's electrical environment. This project did not
+simulate these fill effects. Future OTA, DAC and ADC integration
+should evaluate symmetric fill near matched devices, then repeat
+applicable physical checks, PEX and electrical validation.
+
+\input{sections/adaptive_compactness}
+\clearpage
+
+\clearpage
+\input{sections/closure-physical}

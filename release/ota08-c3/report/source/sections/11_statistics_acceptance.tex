@@ -1,0 +1,80 @@
+\section{From Reference C to compact Candidate 3}
+Reference C's combined process and mismatch study showed that a nominal
+response did not bound gain-margin behavior at cold supply. Its historical
+8 dB allowance and approximately 750 kHz bandwidth objective applied to
+that release. The nominal 4 pF C-RC offset had a signed mean of
+$-0.067$\,mV and $3\sigma=3.403$\,mV. That condition-level spread differs
+from the pooled signed metric used for Candidate 3. See
+\cref{sec:stat-c,app:g-historical-accept} for the original populations,
+gain-margin misses, and acceptance context.
+
+\section{Specification trade-offs and design acceptance}
+\label{sec:accept-final}
+
+
+\textbf{Candidate 3 passes the electrical gates for the tested scope.}
+The verification covers the frozen geometry, selected partial distributed-RC
+view, deterministic PVT/load sweep and paired combined campaign.
+The two supplemental MIM markers remain open. No physical release or
+publication decision follows from the electrical result.
+\begin{table}[htbp]\centering\small
+\caption{Selected Candidate 3 electrical compliance. Pooled MC offset bound
+$|\mu|+3\sigma$ uses 2,700 signed draws at each paired load. Pooled
+$3\sigma$ spread is 2.605829 mV.}
+\label{tab:ota08-compliance}
+\input{generated/compact-compliance}
+\end{table}
+The earlier OTA08-RB route passed its electrical gates with a
+$54.537^\circ$ PVT minimum and a $55.957^\circ$ MC minimum. Reference C
+replay found no sustained oscillation in the simulated follower dwell,
+including archived sub-9\,dB draws. An external feedback stress with
+$\beta\simeq3.984$ gave $39.3^\circ$ PM and about 72\% small-step
+overshoot. The distinct return measurement under that fixture illustrates
+why the earlier allowance cannot be transferred across feedback networks.
+The historical acceptance table, offset statistics, fixture conditions
+and opposed responses are in \cref{app:g-historical-accept,tab:ota08-rb-compliance,fig:follower}.
+
+\subsection{Historical rejected alternatives and residual qualification}
+
+The designer froze further changes after evaluating independent
+resistance sweeps, joint capacitance/resistance exploration and
+statistical validation. The 1000\,fF/100\,k$\Omega$ candidate
+still had two failures on independent draws. A bounded
+1100\,fF/95\,k$\Omega$ trial reached a 10.087\,dB sampled
+minimum, but nominal UGF fell to about 632\,kHz, estimated
+passive-area reservation rose from 791 to 933\,\si{\micro\metre\squared}
+and slew degraded. The historically accepted 885\,fF/115\,k$\Omega$ design
+balances bandwidth, deterministic stability, passive area and
+functionality within the existing allocation. A system that requires
+the original bandwidth and statistical stability targets without
+waivers would require an architecture or current-allocation review.
+
+\paragraph{Possible improvements beyond this project (not evaluated).}
+A better-isolated current source or a simple cascode could improve
+rejection of conducted supply disturbances and raise output resistance,
+while changing pole locations and consuming voltage headroom. A
+folded or half-folded first stage can offer more flexibility in
+common-mode range and swing, at the cost of extra bias branches,
+potentially higher current, and additional noise and stability
+checks. Where the signal range permits, a telescopic alternative
+can offer favorable gain and speed per unit current because it reuses
+branch current. Its stacked devices are particularly restrictive
+for swing and headroom
+\cite[lecture 24, pp.~24-3--24-5, 24-11--24-17]{allen2017cascode}\cite[ch.~9, single-stage cascode op amps]{razavi_design_2017}.
+Feasibility at 1.62\,V is unverified. These architectures do not
+guarantee high-frequency PSRR or remove direct capacitive feedthrough.
+
+Layout-only options include reducing bias exposure and direct
+VDD--Vout overlap, checking shield loading, and improving group
+pitch or diffusion sharing. A current-allocation or compensation
+change instead affects transconductance, poles, bandwidth and
+power. Those changes would require their own qualification.
+The designer chose to retain the characterized standalone design
+with its documented limits rather than extend this study to a
+second architecture.
+
+Receiving-chip density, fill, reliability and post-fill review
+remain open, alongside the extraction coverage limitation.
+The qualification is simulation-based.
+\FloatBarrier
+\input{sections/closure-final}

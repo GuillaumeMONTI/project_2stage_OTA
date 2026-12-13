@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-stage OTA in SKY130A | OTA08-C3</title>
+<style>
+:root { color-scheme: light; color:#213141; background:#fff; font: 16px/1.6 system-ui,sans-serif; }
+body { margin:0 auto; max-width:67rem; padding:2.4rem clamp(1rem,4vw,3rem); }
+a { color:#174f70; text-underline-offset:.2em; } h1,h2 {line-height:1.2;} h1 {font-size:clamp(2rem,4vw,3.2rem); margin:.35em 0;}
+small {color:#465c68;} nav a {display:inline-block;margin:0 1.15rem .5rem 0;}
+.views {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.4rem;margin:1.4rem 0;}
+figure {margin:0;border:1px solid #d6e0e5;padding:1rem;} img {display:block;width:100%;height:auto;}
+figcaption {font-size:.875rem;margin-top:.45rem;} section {border-top:1px solid #d6e0e5;margin-top:1.6rem;padding-top:1rem;}
+table {border-collapse:collapse; width:100%;} th,td {padding:.45rem .55rem;border-bottom:1px solid #d6e0e5;text-align:right;} th:first-child,td:first-child {text-align:left;}
+</style>
+</head>
+<body>
+<header>
+<small>Open analog IC design · v0.8.0</small>
+<h1>Two-stage OTA in SKY130A</h1>
+<p><strong>Revision 0.8 · Compact Candidate 3</strong> passed the recorded electrical qualification. Released for public engineering review. Physical release remains on hold pending disposition of two supplemental MIM DRC markers.</p>
+<nav aria-label="Project evidence">
+<a href="release/ota08-c3/report/OTA08-C3_public.pdf">Engineering report</a>
+<a href="release/ota08-c3/report/report_project_2stage_OTA.pdf">Frozen Stage 2H checkpoint</a>
+<a href="release/ota08-c3/index.html">Design and results</a>
+<a href="release/ota08-c3/release/REPRODUCIBILITY.md">Saved-data replay</a>
+<a href="#archives">Historical releases</a>
+</nav>
+</header>
+<main>
+<div class="views">
+<figure><a href="release/ota08-c3/figures/frozen-schematic.png"><img src="release/ota08-c3/figures/frozen-schematic.png" alt="Frozen OTA08-C3 schematic"></a><figcaption>Frozen OTA08-C3 schematic</figcaption></figure>
+<figure><a href="release/ota08-c3/figures/selected-c3-full-layout.pdf"><img src="release/ota08-c3/figures/selected-c3-full-layout.png" alt="Frozen Candidate 3 routed GDS annotated with device groups and ports"></a><figcaption>Selected GDS · 104.40 × 78.17 µm · 8,160.95 µm²</figcaption></figure>
+</div>
+<section aria-labelledby="results"><h2 id="results">Electrical results</h2>
+<p>Nominal TT, 27 °C, 1.8 V, 0.60 V input DC and ideal 500 nA sink. The envelope covers 2–4 pF.</p>
+<table><thead><tr><th>Metric</th><th>Nominal</th><th>Deterministic minimum</th><th>MC minimum or bound</th></tr></thead>
+<tbody><tr><td>Gain</td><td>89.131 dB</td><td>85.647 dB</td><td>86.781 dB</td></tr>
+<tr><td>Phase margin</td><td>69.418° at 2 pF</td><td>57.293°</td><td>58.665°</td></tr>
+<tr><td>Gain margin</td><td>—</td><td>16.861 dB</td><td>14.097 dB</td></tr>
+<tr><td>Pooled signed offset bound</td><td>—</td><td>—</td><td>2.729228 mV at each load</td></tr>
+<tr><td>UGF / quiescent current</td><td>451.264 kHz at 2 pF / 4.004 µA</td><td>—</td><td>—</td></tr></tbody></table>
+<p>45 DC conditions, 405 AC cases and 2,700 distinct paired Monte Carlo draws (5,400 endpoints) produced zero mandatory failures. The 54° envelope retains the 60° nominal 2 pF requirement. The original 60° comparison counts 33 deterministic and 14 MC misses. Nominal UGF is below the 500–750 kHz preference.</p>
+</section>
+<section aria-labelledby="scope"><h2 id="scope">Physical scope</h2>
+<p>Magic and the original KLayout qualification deck reported zero findings in scope, and LVS matched uniquely. Two supplemental MIM markers remain open. Distributed net1 resistance is incomplete. A 100 Ω added-resistance sensitivity is limited to the tested fixtures. Input incident capacitance differs by 14.0% against a 10% objective. Fixed extracted parasitics and ideal bias limit inference outside these tests. Integration, fill, reliability, foundry-qualified tape-out and silicon validation are outside this evidence. <a href="release/ota08-c3/verification/drc/OPEN-MIM.md">Read the open marker record</a>.</p>
+</section>
+<section aria-labelledby="archives"><h2 id="archives">Historical releases</h2>
+<p>Candidate 3 is 20.13% smaller than the qualified OTA08-RB rollback and 35.03% larger than Reference C. The Candidate 3 report retains comparisons to both.</p>
+<ul>
+<li><a href="report/report_project_2stage_OTA.pdf">Revision 0.7 report, original relative path</a> · <a href="release/reference-c/README.md">Reference C evidence</a></li>
+<li><a href="https://github.com/GuillaumeMONTI/project_2stage_OTA/releases/tag/v0.6.0">Archived revision 0.6</a></li>
+</ul>
+</section>
+</main>
+<footer><small>Guillaume MONTI · designer direction and acceptance · AI-assisted implementation and evidence organization</small></footer>
+</body></html>

@@ -1,0 +1,97 @@
+[
+  {
+    "file": "reproduce/fixtures/deterministic-TT-27C-1p80V.spice.in",
+    "archived_bench_sha256": "05925d8906f6055922367d9196efe609f20bbde08f3b7fc52d9e7ce3bc17a4d4",
+    "template_sha256": "204b3af57e64bf89123d2efdf91761f4f5b16d703c9c4d8a33ec5ae17442bb46",
+    "external_includes": [
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__tt.pm3.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__tt.corner.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__mismatch.corner.spice",
+      "libs.tech/ngspice/all.spice",
+      "libs.tech/ngspice/r+c/res_typical__cap_typical.spice",
+      "libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice"
+    ],
+    "scope": "Interior loads remaining after frozen nominal endpoints were reused"
+  },
+  {
+    "file": "reproduce/fixtures/combined-817168.spice.in",
+    "archived_bench_sha256": "4cecf9ec5c4b405a5d452d41fa2355775c98e93bfa0a7e713be4ee6ce2a39c96",
+    "template_sha256": "d81e2edd67bb87883fe83338898f6d162ce4953706375c4193f835b92d60d080",
+    "external_includes": [
+      "libs.tech/combined/continuous/parameters_fet_tt.spice",
+      "libs.tech/combined/continuous/parameters_res_nom.spice",
+      "libs.tech/combined/continuous/parameters_cap_nom.spice",
+      "libs.tech/combined/continuous/models_global.spice",
+      "libs.tech/combined/continuous/models_fet/sky130_fd_pr__nfet_01v8.spice",
+      "libs.tech/combined/continuous/models_fet/sky130_fd_pr__pfet_01v8.spice",
+      "libs.tech/combined/continuous/models_resistors.spice",
+      "libs.tech/combined/continuous/models_capacitors.spice",
+      "libs.tech/combined/parameters/critical.spice",
+      "libs.tech/combined/parameters/montecarlo.spice"
+    ]
+  },
+  {
+    "file": "reproduce/fixtures/combined-810212.spice.in",
+    "archived_bench_sha256": "a4f32775a2b980165bfdc6c001741c49219cd5960b9abe283aa8a5be8daa7ddd",
+    "template_sha256": "e530a258145ee475180fab2a0d1c03c0128bdcbea3c92de37a19bfe1dc0b5439",
+    "external_includes": [
+      "libs.tech/combined/continuous/parameters_fet_tt.spice",
+      "libs.tech/combined/continuous/parameters_res_nom.spice",
+      "libs.tech/combined/continuous/parameters_cap_nom.spice",
+      "libs.tech/combined/continuous/models_global.spice",
+      "libs.tech/combined/continuous/models_fet/sky130_fd_pr__nfet_01v8.spice",
+      "libs.tech/combined/continuous/models_fet/sky130_fd_pr__pfet_01v8.spice",
+      "libs.tech/combined/continuous/models_resistors.spice",
+      "libs.tech/combined/continuous/models_capacitors.spice",
+      "libs.tech/combined/parameters/critical.spice",
+      "libs.tech/combined/parameters/montecarlo.spice"
+    ]
+  },
+  {
+    "file": "reproduce/fixtures/follower-det-SS_125_1.98-4p.spice.in",
+    "archived_bench_sha256": "01916e0749574684637b0adfd2bd969c47193651d0bd4edcb7f90dac34f384b8",
+    "template_sha256": "ac17067e7585721e3f3044871c762fbf94d58252cd0bbb8b7f902b60ab0cfb6d",
+    "external_includes": [
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__ss.pm3.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__ss.corner.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__mismatch.corner.spice",
+      "libs.tech/ngspice/all.spice",
+      "libs.tech/ngspice/r+c/res_typical__cap_typical.spice",
+      "libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice"
+    ]
+  },
+  {
+    "file": "reproduce/fixtures/follower-mc-817168-4p.spice.in",
+    "archived_bench_sha256": "a03cd5656bcee8d257eb0d8feed90b91d39bb40ccf93c103076503ab52836afd",
+    "template_sha256": "5b3e34ac7d152ba912e0cc621c5ad9dd2d0bb42faa3c3672cb9f68abe993c557",
+    "external_includes": [
+      "libs.tech/combined/continuous/parameters_fet_tt.spice",
+      "libs.tech/combined/continuous/parameters_res_nom.spice",
+      "libs.tech/combined/continuous/parameters_cap_nom.spice",
+      "libs.tech/combined/continuous/models_global.spice",
+      "libs.tech/combined/continuous/models_fet/sky130_fd_pr__nfet_01v8.spice",
+      "libs.tech/combined/continuous/models_fet/sky130_fd_pr__pfet_01v8.spice",
+      "libs.tech/combined/continuous/models_resistors.spice",
+      "libs.tech/combined/continuous/models_capacitors.spice",
+      "libs.tech/combined/parameters/critical.spice",
+      "libs.tech/combined/parameters/montecarlo.spice"
+    ]
+  },
+  {
+    "file": "reproduce/fixtures/nominal-TT-27C-1p80V-endpoints.spice.in",
+    "archived_bench_sha256": "5c0c3190624abe0e01bb1d4a80bbfea73729dbcf3faa7a77e8193b28835b2c50",
+    "template_sha256": "3aeca5f875a83760f4e240d919328f3004125ec71a19728f45244823030477b6",
+    "external_includes": [
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__tt.pm3.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__tt.corner.spice",
+      "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__mismatch.corner.spice",
+      "libs.tech/ngspice/all.spice",
+      "libs.tech/ngspice/r+c/res_typical__cap_typical.spice",
+      "libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice"
+    ],
+    "scope": "Exact nominal 2 and 4 pF endpoint fixture"
+  }
+]

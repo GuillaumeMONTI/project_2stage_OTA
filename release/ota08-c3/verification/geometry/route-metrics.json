@@ -1,0 +1,55 @@
+{
+  "VCM": {
+    "M2_drawn_centerline_um": 25.43,
+    "VIA1_landing_sites": 2.0,
+    "M1_drawn_centerline_um": 18.43
+  },
+  "vdiode_n": {
+    "M2_drawn_centerline_um": 10.810000000000002,
+    "VIA1_landing_sites": 2.0,
+    "M1_drawn_centerline_um": 15.829999999999998
+  },
+  "out_s1": {
+    "M2_drawn_centerline_um": 4.450000000000003,
+    "VIA1_landing_sites": 2.0,
+    "M1_drawn_centerline_um": 42.135
+  },
+  "Vout": {
+    "M2_drawn_centerline_um": 49.720000000000006,
+    "VIA1_landing_sites": 5.0,
+    "M1_drawn_centerline_um": 55.949999999999996
+  },
+  "net1": {
+    "M2_drawn_centerline_um": 17.304999999999993,
+    "VIA1_landing_sites": 1.0,
+    "M1_drawn_centerline_um": 23.709999999999994
+  },
+  "ibias_500nA": {
+    "M2_drawn_centerline_um": 40.58000000000001,
+    "VIA1_landing_sites": 2.0,
+    "M1_drawn_centerline_um": 4.489999999999995
+  },
+  "Vin_N": {
+    "M2_drawn_centerline_um": 0.6600000000000001
+  },
+  "Vin_P": {
+    "M2_drawn_centerline_um": 0.6600000000000001
+  },
+  "GND": {
+    "M3_drawn_centerline_um": 103.6,
+    "M4_drawn_centerline_um": 77.36999999999999,
+    "VIA3_landing_sites": 2.0,
+    "M1_drawn_centerline_um": 72.83,
+    "VIA1_landing_sites": 6.0,
+    "VIA2_landing_sites": 2.0,
+    "M2_drawn_centerline_um": 5.530000000000001
+  },
+  "VDD": {
+    "M3_drawn_centerline_um": 103.6,
+    "M4_drawn_centerline_um": 77.36999999999999,
+    "VIA3_landing_sites": 2.0,
+    "M1_drawn_centerline_um": 2.7099999999999937,
+    "VIA1_landing_sites": 1.0,
+    "VIA2_landing_sites": 1.0
+  }
+}

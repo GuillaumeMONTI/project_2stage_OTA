@@ -1,0 +1,76 @@
+
+\subsection{From qualified OTA08-RB to compact Candidate 3}
+\label{sec:final-segmented-qualification}
+At SS, 125\,°C, 1.98\,V and 4\,pF, OTA08-RB phase margins of
+$60.144^\circ$ (devices), $54.556^\circ$ (capacitance added), and
+$54.537^\circ$ (distributed RC) identify added capacitance as the major
+loss at this point. The original 60-degree envelope missed 90 of 405
+OTA08-RB cases, including 12 room-temperature points. The continuous load
+range and intermediate-load results motivated the 54-degree envelope
+while preserving 60 degrees at nominal 2\,pF. OTA08-RB achieved
+$66.709^\circ$ there. Its worst-PM follower replay settled within
+4.720\,µs with up to 16.80\% overshoot. UGF moved from 803/764\,kHz
+on Reference C to 443/433\,kHz on OTA08-RB at nominal 2/4\,pF.
+See \cref{app:g-rb-electrical,tab:g-rb-op} for matched open-loop,
+load-sweep, follower, noise and PSRR results.
+
+\subsubsection{Selected compact Candidate 3 extracted performance}
+\label{sec:compact-electrical}
+All 45 signed DC conditions and 405 deterministic AC cases pass the
+current envelope. Minimum gain is 85.647 dB and minimum UGF is 363.590 kHz.
+Nominal 2/4 pF gives 451.264/441.621 kHz, with phase margins of
+69.418°/62.902°. Nominal total supply current is 4.004 µA.
+The cold SNFP tail defines both deterministic headroom extrema. Its
+109.586 mV physical drop and +18.779 mV model margin meet the two
+independent rules. The 75 mV exception is unused. Phase margin is
+at least 57.293° over the tested envelope. The original 60-degree
+envelope has 33 misses in Candidate 3, compared with 90 in OTA08-RB.
+
+\begin{table}[htbp]\centering
+\scriptsize\setlength{\tabcolsep}{2.8pt}
+\caption{C3-RC nominal functional groups. Current sums physical units.
+Voltages and model margin give unit ranges. Drop, $|V_{DSAT}|$ and margin
+are in mV. $g_m/I_D$ is in V$^{-1}$. Threshold uses the printed model convention.}
+\input{generated/compact-nominal}
+\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Candidate 3 tested extrema. The MC condition and load for each seed
+are retained with the paired campaign statistics.}
+\input{generated/compact-extrema}
+\end{table}
+\begin{figure}[htbp]\centering
+\begin{minipage}{.54\linewidth}\includegraphics[width=\linewidth]{figures/closure/compact-bode.pdf}\end{minipage}
+\begin{minipage}{.44\linewidth}\includegraphics[width=\linewidth]{figures/closure/compact-pm.pdf}\end{minipage}
+\caption{C3-RC nominal open-loop response and all 45 deterministic
+phase-margin curves over the load sweep. The 60-degree value applies
+as a gate at nominal 2 pF and remains a historical envelope comparison.}
+\end{figure}
+
+PSRR uses $-20\log_{10}|V_\mathrm{out}/V_{DD}|$ and the ideal 500 nA sink.
+In the matched nominal 4 pF, 100 k$\Omega$ drive / 100 $\Omega$ feedback case,
+C3-RC measured 71.40 dB at 100 kHz versus 66.72 dB on OTA08-RB.
+At hot SS the corresponding result was 68.29 versus 64.23 dB, and at cold SNFP
+49.69 versus 48.15 dB. The same three fixtures show smaller C3-RC peaking
+(0.662, 1.508 and 0.476 dB versus 1.323, 2.310 and 1.085 dB).
+Hot 10 mV rising settling falls from 5.809 to 4.639 µs.
+At cold SNFP, large rising settling takes 9.559 µs about the estimated
+plateau. OTA08-RB remained outside the band during the corresponding
+observed plateau. The separate 100 $\Omega$ net1 stress changed peaking
+by less than 0.005 dB at the tested limits and 100 kHz PSRR by less than
+0.001 dB. These bounded sensitivity comparisons retain finite source
+impedance and a separate stress deck. They do not measure the missing
+distributed net1 graph or cover all loads, bias implementations and receivers.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{figures/closure/compact-matched-asymmetric-follower.png}
+\caption{Matched asymmetric drive/feedback tests on C3-RC and OTA08-RB.
+The fixtures expose dynamic input sensitivity without assigning a universal
+capacitive loading from the incident capacitance inventory.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.76\linewidth]{figures/closure/compact-psrr.pdf}
+\caption{Matched nominal 4 pF PSRR with 100 k$\Omega$ drive, 100 $\Omega$
+feedback path and ideal bias sink. The extracted layouts are compared at
+the same external fixture; the explicit resistance correction within
+Candidate 3 is assessed separately.}
+\end{figure}

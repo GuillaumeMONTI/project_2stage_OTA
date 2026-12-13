@@ -1,0 +1,8 @@
+# v0.8.0 · OTA08-C3 engineering disclosure
+
+- Selected Candidate 3 is the 104.40 × 78.17 µm, 8,160.95 µm² implementation, 20.13% below OTA08-RB and 35.03% above Reference C.
+- Nominal TT/27 °C/1.8 V at 0.60 V input DC and ideal 500 nA sink gives 89.131 dB gain, 4.004 µA current, and 451.264 kHz UGF and 69.418° PM at 2 pF. UGF is below the 500–750 kHz preference.
+- Deterministic minima are 85.647 dB gain, 57.293° PM and 16.861 dB GM. MC minima are 86.781 dB, 58.665° and 14.097 dB, respectively. Pooled signed abs(mean) + 3σ is 2.729228 mV per load from 2,700 paired draws.
+- The 45 DC, 405 deterministic AC and 5,400 paired MC endpoint evaluations show zero mandatory failures. The gate uses at least 60° at nominal 2 pF and at least 54° across the tested envelope. The separate original 60° comparison counts 33 deterministic and 14 MC misses.
+- Magic and the original KLayout qualification deck reported zero in-scope findings, and LVS matched uniquely. Two supplemental MIM findings remain open. Distributed net1 resistance remains incomplete. The 100 Ω sensitivity applies to the tested fixtures. Input incident capacitance imbalance is 14.0% against a 10% objective. Fixed interconnect and ideal bias limit inference from these tests. No receiving-chip, fill, reliability, foundry-qualified tape-out or silicon sign-off is claimed.
+- The exact Stage 2H report and all historical releases remain preserved. The package supports verified offline saved-data analysis and representative external-PDK fixture inspection. Released for public engineering review. Physical release remains on hold pending disposition of two supplemental MIM DRC markers.

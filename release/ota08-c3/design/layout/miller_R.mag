@@ -1,0 +1,23 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797021820
+<< xpolycontact >>
+rect -1018 -35 -586 35
+rect 586 -35 1018 35
+<< xpolyres >>
+rect -586 -35 586 35
+<< viali >>
+rect -1000 -19 -603 19
+rect 603 -19 1000 19
+<< metal1 >>
+rect -1012 -25 -1000 25
+rect -1000 -25 -603 -19
+rect -1000 19 -603 25
+rect -603 -25 -591 25
+rect 591 -25 603 25
+rect 603 -25 1000 -19
+rect 603 19 1000 25
+rect 1000 -25 1012 25
+<< properties >>
+<< end >>

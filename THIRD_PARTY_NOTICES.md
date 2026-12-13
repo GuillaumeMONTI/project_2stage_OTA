@@ -11,3 +11,7 @@ Copyright 2020 SkyWater PDK Authors. [SKY130 Open Source PDK](https://github.com
 - Computer Modern and AMS glyph programs in the report are supplied by [AMSFonts](https://ctan.org/pkg/amsfonts) under the SIL Open Font License. Font terms remain separate from the document terms.
 - [DejaVu](https://dejavu-fonts.github.io/License.html) glyph programs in plots retain the Bitstream Vera and applicable upstream notices.
 - The report embeds Pazo Math and Pazo Math Italic by Diego Puga. [The upstream package](https://ctan.org/tex-archive/fonts/mathpazo) lists the GPL for the Type 1 font programs. The upstream README grants a specific exception for including the font programs in PDF and PostScript documents. The font programs retain their upstream terms.
+
+## Revision 0.8 Candidate 3
+
+See the [versioned Candidate 3 notices](release/ota08-c3/THIRD_PARTY_NOTICES.md) for the pinned upstream terms, embedded font notices and supplemental DRC evidence boundary. Historical release notices above remain applicable to their respective files.

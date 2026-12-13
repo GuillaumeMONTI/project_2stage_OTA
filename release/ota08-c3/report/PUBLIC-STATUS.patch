@@ -1,0 +1,23 @@
+--- a/release/ota08-c3/report/source/frontmatter/final_performance.tex
++++ b/release/ota08-c3/report/source/frontmatter/final_performance.tex
+@@ -29,7 +29,7 @@
+ fixtures. The original 60-degree envelope comparison has 33 misses.
+ The accepted envelope is 54 degrees, with 60 degrees at nominal 2 pF.
+ The measured nominal bandwidth remains below the 500--750 kHz preference.
+-\textbf{Physical release and publication remain on hold.} Magic and the original
++\textbf{Released for public engineering review. Physical release remains on hold pending disposition of two supplemental MIM DRC markers.} Magic and the original
+ KLayout qualification deck report zero findings and LVS matches uniquely.
+ Two supplemental MIM markers remain open pending rule-owner disposition.
+ See \cref{fig:compact-c3-full,fig:closure-schematic} for the selected layout and frozen schematic. \Cref{sec:final-headroom-refinement,tab:ota08-compliance} give the headroom rationale and electrical decision.
+--- a/release/ota08-c3/report/source/sections/07_conclusion.tex
++++ b/release/ota08-c3/report/source/sections/07_conclusion.tex
+@@ -15,8 +15,7 @@
+ 2.729228 mV and pooled $3\sigma$ spread is 2.605829 mV at both loads.
+ The designer's 54-degree envelope retains the 60-degree nominal reference.
+ Four worst-case replays support the tested fixture, and bandwidth remains
+-below preference. Two supplemental MIM markers remain open. Physical
+-release and publication are held.
++below preference. Released for public engineering review. Physical release remains on hold pending disposition of two supplemental MIM DRC markers.
+     
+ \medskip
+ \noindent The result remains scoped to the applied DRC and extraction decks, a 0.60\,V DC input bias,

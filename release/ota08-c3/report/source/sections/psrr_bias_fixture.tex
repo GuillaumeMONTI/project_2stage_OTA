@@ -1,0 +1,18 @@
+\begin{figure}[htbp]\centering
+\begin{circuitikz}[font=\small]
+\foreach \x/\title/\ref in {0/Ideal sink/none,4.0/Finite fixed/$v_{ref,ac}=0$,9.45/Finite tracking/$v_{ref,ac}=v_{DD,ac}$}{
+ \draw (\x,1.6) node[above]{Bias pin}
+  to[american current source,l_=$500\,\mathrm{nA}$] (\x,0) node[ground]{};
+ \node[font=\small\bfseries] at (\x+.65,2.4){\title};
+ \ifdim\x pt>0pt
+  \draw (\x,1.6) node[circ]{} to[R,l=$1\,\mathrm{M}\Omega$]
+      (\x+2.35,1.6) to[V,l=$V_{ref}$] (\x+2.35,0) node[ground]{};
+  \node at (\x+1.15,-.85){\ref};
+ \else
+  \node at (\x+.1,-.85){$r_{out,ac}=\infty$};
+ \fi
+}
+\end{circuitikz}
+\caption{PSRR bias fixtures. The finite references are both DC-matched to the solved bias pin voltage. Their AC drive is fixed or unity supply-tracking. The ideal sink is common to all three cases.}
+\label{fig:psrr-bias-fixtures}
+\end{figure}

@@ -1,0 +1,31 @@
+\section{Conclusion}
+The low-power two-stage OTA provided a bounded test of analytical sizing,
+matching-aware layout and open-source verification for a standalone analog building block.
+
+\medskip
+\noindent Nominal sizing agreed closely with the device lookup. Extended cold-corner
+characterization showed that the Reference C tail was below its saturation boundary. A wider input pair reduces the required gate drive, lowers internal VCM and restores tail current-source behavior with unchanged tail geometry. The NMOS segmentation and revised compensation were qualified in OTA08.
+
+\medskip
+\noindent The routing redesign moved inter-block signal collection to the right,
+reduced the physical footprint by 20.13\% versus OTA08-RB and retained the
+recovered tail headroom. Candidate 3 is 35.03\% larger than Reference C.
+All 405 deterministic cases and 2,700 paired combined draws pass electrical
+qualification. Pooled MC offset bound $|\mu|+3\sigma$ (2,700 draws) is
+2.729228 mV and pooled $3\sigma$ spread is 2.605829 mV at both loads.
+The designer's 54-degree envelope retains the 60-degree nominal reference.
+Four worst-case replays support the tested fixture, and bandwidth remains
+below preference. Two supplemental MIM markers remain open. Physical
+release and publication are held.
+    
+\medskip
+\noindent The result remains scoped to the applied DRC and extraction decks, a 0.60\,V DC input bias,
+the specified loads and the tested feedback and bias fixtures. The routing asymmetry and
+distributed-resistance gaps still matter for integration. Real bias, chip fill,
+reliability and silicon measurements remain outside this study.
+
+\medskip
+\noindent The refinement connected transconductance efficiency to actual terminal headroom and
+showed why inversion level and drain saturation need separate interpretations. Automation helped
+compare matched cases and preserve evidence. The designer decided which trade-offs the
+standalone application could accept.

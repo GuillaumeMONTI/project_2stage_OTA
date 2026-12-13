@@ -1,0 +1,61 @@
+% !TeX root = ../report_project_2stage_OTA.tex
+
+\section{Project Overview}
+
+\label{sec:revision-key}
+\noindent\textbf{Design revisions and simulation views.}
+Revision A is the original transistor-level schematic design.
+Revision B retains the active-device sizing and revises passive geometry
+for implementation. Revision C revises the Miller compensation and
+selected routes after the extracted Revision B study. Its modeled
+passive values are approximately 885\,fF and 115\,k$\Omega$.
+The design revisions use the same two-stage topology. Qualification
+uses 0.60\,V DC input common mode and 2--4\,pF loads.
+
+\noindent A suffix identifies what was simulated. \texttt{-schematic}
+uses the schematic models. \texttt{-device} uses extracted device
+dimensions, segmentation and junction properties. \texttt{-cap} adds
+substrate and coupling capacitance. \texttt{-RC} denotes the unmodified
+distributed resistance and capacitance extraction. The Revision B RC-extracted netlist (B-RC in tables and plots) uses the previous verified layout. C-RC denotes the corresponding extracted netlist from the historically accepted Revision C layout. The selected 6 by 16 successor and its revised qualification criteria are covered in \cref{sec:final-segmented-qualification}.
+A separate diagnostic view adds geometry-based resistance estimates
+where extraction did not resolve distributed resistance.
+
+
+Extended characterization identified a cold tail-transistor headroom limit after nominal sizing agreed with the lookup. The redesign and its physical costs are documented in \cref{sec:final-headroom-refinement,sec:final-segmented-qualification}. This project develops a classical two-stage CMOS OTA using the SKY130A
+open-source PDK.
+
+The intended application is a low-power analog block representative of
+PMIC and voltage-reference circuits, where DC gain, low current
+consumption, stability and supply rejection are prioritized over
+maximum speed.
+
+The design follows a specification-driven methodology. First-order
+analytical calculations are used to establish a coherent initial design
+before transistor sizing. An ideal architectural model is then used to
+study the fundamental two-stage behavior and compensation strategy
+before implementing the complete transistor-level circuit.
+
+Transistor sizing reuses the SKY130A device characterization obtained in
+the preceding \texttt{project\_\allowbreak carac\_\allowbreak sky130A} project, including
+$g_m/I_D$, $I_D/W$, intrinsic gain, threshold-voltage and saturation-voltage
+data.
+
+The overview below locates the main stages. \Cref{sec:full-methodology} shows the decisions and feedback loops.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  stage/.style={draw=AccentColor,rounded corners=2pt,text width=3.45cm,
+                minimum height=1.05cm,align=center,font=\small\sffamily}]
+  \node[stage] (a) at (0,0) {Specifications and sizing};
+  \node[stage] (b) at (4.8,0) {Schematic verification and matching intent};
+  \node[stage] (c) at (9.6,0) {Geometry, floorplan and routing};
+  \node[stage] (d) at (9.6,-1.7) {DRC, LVS and independent checks};
+  \node[stage] (e) at (4.8,-1.7) {Extraction and electrical characterization};
+  \node[stage] (f) at (0,-1.7) {Application evidence and designer acceptance};
+  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d);
+  \draw[->] (d)--(e); \draw[->] (e)--(f);
+\end{tikzpicture}
+\caption{End-to-end project workflow. Designer reviews govern changes in intent, candidate selection and application acceptance.}
+\label{fig:design-workflow}
+\end{figure}

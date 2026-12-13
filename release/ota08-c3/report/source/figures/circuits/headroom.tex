@@ -1,0 +1,26 @@
+% Vector crops from the archived Revision A Xschem export. Coordinates use the 1450 px page map.
+% Arrow starts at the negative terminal level and ends at the positive level.
+\newcommand{\scoperise}[5]{%
+  \draw[engvoltage] (#1,#2)--node[midway,#5,font=\footnotesize] {$#4$} (#1,#3);
+  \node[right,EngineeringFail,font=\scriptsize] at (#1,#2) {$-$};
+  \node[right,EngineeringFail,font=\scriptsize] at (#1,#3) {$+$};}
+\newcommand{\lowerdiagram}{%
+\begin{tikzpicture}[x=0.010cm,y=-0.010cm]
+\node[anchor=north west,inner sep=0] at (235,401) {\includegraphics[trim=136.462bp 58.629bp 482.553bp 232.776bp,clip,width=3.840cm]{figures/transistor/schematics/ota_2stage_transistor.pdf}};
+\scoperise{244}{571}{489}{V_{SD,\mathrm{PDIFF}}}{left}
+\scoperise{347}{818}{776}{V_{GS,\mathrm{NLOAD0}}}{left}
+\end{tikzpicture}}
+\newcommand{\upperdiagram}{%
+\begin{tikzpicture}[x=0.010cm,y=-0.010cm]
+\node[anchor=north west,inner sep=0] at (245,151) {\includegraphics[trim=142.269bp 247.868bp 311.250bp 87.654bp,clip,width=6.690cm]{figures/transistor/schematics/ota_2stage_transistor.pdf}};
+\node[font=\scriptsize,anchor=south] at (588,187) {VDD};
+\scoperise{745}{325}{242}{V_{SD,\mathrm{PTAIL1}}}{right}
+\end{tikzpicture}}
+\newcommand{\outputdiagram}{%
+\begin{tikzpicture}[x=0.0085cm,y=-0.0085cm]
+\node[anchor=north west,inner sep=0] at (751,150) {\includegraphics[trim=436.098bp 60.951bp 29.034bp 87.073bp,clip,width=5.5165cm]{figures/transistor/schematics/ota_2stage_transistor.pdf}};
+\node[font=\scriptsize,anchor=south] at (1212,187) {VDD};
+\node[font=\scriptsize,anchor=north] at (1212,901) {GND};
+\scoperise{1375}{325}{242}{V_{SD,\mathrm{PTAIL2}}}{right}
+\scoperise{1375}{818}{735}{V_{DS,\mathrm{NLOAD2}}}{right}
+\end{tikzpicture}}

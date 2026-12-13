@@ -1,0 +1,334 @@
+[
+  {
+    "site": {
+      "instance": "X14",
+      "physical_group": "PDIFF_P",
+      "net": "Vin_P",
+      "x_um": 11.99,
+      "y_um": 57.48,
+      "original_anchor": "Vin_P.t5",
+      "original_anchor_x_um": 11.99,
+      "original_anchor_y_um": 58.64,
+      "explicit_anchor": "Vin_P.t5",
+      "explicit_anchor_x_um": 11.99,
+      "explicit_anchor_y_um": 57.480000000000004,
+      "old_R_ohm": "4.665596536166683",
+      "explicit_R_ohm": "426.4881800000003",
+      "LICON_xy_um": "[[11.99, 53.46], [11.99, 61.5]]",
+      "MCON_xy_um": "[[11.99, 53.46], [11.99, 61.5]]",
+      "VIA1_xy_um": "[[11.99, 58.64]]"
+    },
+    "original_incident": [
+      {
+        "element": "R231",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.t5",
+        "node_b": "Vin_P.t11",
+        "value_SI": 2.53621,
+        "value_fF": null,
+        "value_ohm": 2.53621,
+        "anchor_a": {
+          "x_um": 11.99,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 17.79,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      },
+      {
+        "element": "R300",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.t5",
+        "node_b": "Vin_P",
+        "value_SI": 5.16581,
+        "value_fF": null,
+        "value_ohm": 5.16581,
+        "anchor_a": {
+          "x_um": 11.99,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 1.36,
+          "y_um": 58.52,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      },
+      {
+        "element": "R301",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.t5",
+        "node_b": "Vin_P.n20",
+        "value_SI": 35.2722,
+        "value_fF": null,
+        "value_ohm": 35.2722,
+        "anchor_a": {
+          "x_um": 11.99,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 4.22,
+          "y_um": 49.480000000000004,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      }
+    ],
+    "explicit_incident": [
+      {
+        "element": "R1061",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.n40",
+        "node_b": "Vin_P.t5",
+        "value_SI": 421.822,
+        "value_fF": null,
+        "value_ohm": 421.822,
+        "anchor_a": {
+          "x_um": 11.99,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 11.99,
+          "y_um": 57.480000000000004,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "site": {
+      "instance": "X57",
+      "physical_group": "PDIFF_P",
+      "net": "Vin_P",
+      "x_um": 23.59,
+      "y_um": 57.48,
+      "original_anchor": "Vin_P.t17",
+      "original_anchor_x_um": 23.59,
+      "original_anchor_y_um": 58.64,
+      "explicit_anchor": "Vin_P.t17",
+      "explicit_anchor_x_um": 23.59,
+      "explicit_anchor_y_um": 57.480000000000004,
+      "old_R_ohm": "9.738016536166686",
+      "explicit_R_ohm": "431.5606",
+      "LICON_xy_um": "[[23.59, 53.46], [23.59, 61.5]]",
+      "MCON_xy_um": "[[23.59, 53.46], [23.59, 61.5]]",
+      "VIA1_xy_um": "[[23.59, 58.64]]"
+    },
+    "original_incident": [
+      {
+        "element": "R232",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.t11",
+        "node_b": "Vin_P.t17",
+        "value_SI": 2.53621,
+        "value_fF": null,
+        "value_ohm": 2.53621,
+        "anchor_a": {
+          "x_um": 17.79,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 23.59,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      },
+      {
+        "element": "R233",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.t17",
+        "node_b": "Vin_P.n1",
+        "value_SI": 2.53621,
+        "value_fF": null,
+        "value_ohm": 2.53621,
+        "anchor_a": {
+          "x_um": 23.59,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 29.39,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      }
+    ],
+    "explicit_incident": [
+      {
+        "element": "R1059",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.n42",
+        "node_b": "Vin_P.t17",
+        "value_SI": 421.822,
+        "value_fF": null,
+        "value_ohm": 421.822,
+        "anchor_a": {
+          "x_um": 23.59,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 23.59,
+          "y_um": 57.480000000000004,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "site": {
+      "instance": "X105",
+      "physical_group": "PDIFF_P",
+      "net": "Vin_P",
+      "x_um": 17.79,
+      "y_um": 57.48,
+      "original_anchor": "Vin_P.t11",
+      "original_anchor_x_um": 17.79,
+      "original_anchor_y_um": 58.64,
+      "explicit_anchor": "Vin_P.t11",
+      "explicit_anchor_x_um": 17.79,
+      "explicit_anchor_y_um": 57.480000000000004,
+      "old_R_ohm": "7.201806536166685",
+      "explicit_R_ohm": "429.02439000000027",
+      "LICON_xy_um": "[[17.79, 53.46], [17.79, 61.5]]",
+      "MCON_xy_um": "[[17.79, 53.46], [17.79, 61.5]]",
+      "VIA1_xy_um": "[[17.79, 58.64]]"
+    },
+    "original_incident": [
+      {
+        "element": "R231",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.t5",
+        "node_b": "Vin_P.t11",
+        "value_SI": 2.53621,
+        "value_fF": null,
+        "value_ohm": 2.53621,
+        "anchor_a": {
+          "x_um": 11.99,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 17.79,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      },
+      {
+        "element": "R232",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.t11",
+        "node_b": "Vin_P.t17",
+        "value_SI": 2.53621,
+        "value_fF": null,
+        "value_ohm": 2.53621,
+        "anchor_a": {
+          "x_um": 17.79,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 23.59,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      }
+    ],
+    "explicit_incident": [
+      {
+        "element": "R1060",
+        "kind": "resistance",
+        "net_a": "Vin_P",
+        "net_b": "Vin_P",
+        "node_a": "Vin_P.n41",
+        "node_b": "Vin_P.t11",
+        "value_SI": 421.822,
+        "value_fF": null,
+        "value_ohm": 421.822,
+        "anchor_a": {
+          "x_um": 17.79,
+          "y_um": 58.64,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "anchor_b": {
+          "x_um": 17.79,
+          "y_um": 57.480000000000004,
+          "type": "0",
+          "source": "ota_2stage_transistor.res.ext"
+        },
+        "function_a": "",
+        "function_b": "",
+        "count": 1
+      }
+    ]
+  }
+]

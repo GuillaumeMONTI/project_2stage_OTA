@@ -1,0 +1,13 @@
+\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}p{.19\linewidth}p{.14\linewidth}XX@{}}
+\toprule
+Metric & Target / scope & Nominal 2 / 4 pF & Deterministic / fixture & MC / verification\\\midrule
+DC gain (dB) & 80 min. & 89.105 / 89.105 & 85.629 (FNSP / 125 / 1.62 / 4 pF) & 86.804 (seed 816145)\\
+UGF (kHz) & 500--750 preferred & 442.63 / 432.55 & 355.9 (FNSP / 125 / 1.62 / 4 pF) & 294.40 (125 °C, 1.98 V, 4 pF, seed 818145)\\
+PM (deg.) & 60 nominal / 54 PVT, MC & 66.709 / 60.092 & 54.537 (SS / 125 / 1.98 / 4 pF) & 55.957 (seed 816028)\\
+GM (dB) & 10 min. & 18.606 / 19.768 & 15.796 (SNFP / -40 / 1.98 / 2 pF) & 13.553 (seed 810175)\\
+Offset bound (mV) & $|\mu|+3\sigma\le5$ & 2.684 (both, MC) & Statistical criterion & 2.962 (cold, 1.80 V)\\
+$|V_{DS}|$ (mV) & 100 min. & 491.889 (both) & 109.418 (cold SNFP, 1.62 V) & 144.535 (seed 810175)\\
+$V_{DSAT}$ margin (mV) & Strictly positive & +391.685 (both) & +18.656 (same tail/corner) & +46.207 (seed 810175)\\
+Supply current (µA) & 500 nA reference & 4.002 / 4.002 & 3.936--4.050 across PVT & See draw data\\
+Power (µW) & VDD supply only & 7.204 / 7.204 & VDD times supply current & Excludes generator\\
+\bottomrule\end{tabularx}

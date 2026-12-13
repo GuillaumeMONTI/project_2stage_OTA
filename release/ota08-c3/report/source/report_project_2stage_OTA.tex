@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\pdfminorversion=7
+
+
+% ============================================================
+% CONFIGURATION
+% ============================================================
+
+\input{config/project_info}
+\input{config/packages}
+\input{config/colors}
+\input{config/typography}
+\input{config/engineering_visuals}
+\input{figures/circuits/headroom}
+\input{figures/circuits/sizing}
+\input{config/layout}
+\input{config/toc_style}
+\input{config/boxes}
+\input{config/captions}
+\input{config/code_style}
+\input{config/bibliography}
+
+
+% ============================================================
+% PDF METADATA
+% ============================================================
+
+\hypersetup{
+    pdftitle={\projecttitle},
+    pdfauthor={\projectauthor},
+    pdfsubject={Analog IC Design},
+    pdfkeywords={Analog IC Design, SKY130A, Xschem, ngspice},
+    colorlinks=true,
+    linkcolor=AccentColor,
+    urlcolor=AccentColor,
+    citecolor=AccentColor
+}
+
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+
+\newcommand{\finalfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{figures/final/#1}
+    \caption{#2}\label{#3}
+  \end{figure}
+}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+
+\pagecolor{PageBackground}
+\color{TextColor}
+
+
+% ============================================================
+% FRONT MATTER
+% ============================================================
+
+\hypersetup{pageanchor=false}
+
+\input{frontmatter/titlepage}
+
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+
+\input{frontmatter/toc}
+
+% Optional for large reports:
+% \input{frontmatter/lists}
+
+
+% ============================================================
+% MAIN CONTENT
+% ============================================================
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{portfolio}
+\setlength{\parindent}{.65em}
+\setlength{\parskip}{.16em plus .06em minus .04em}
+
+\input{frontmatter/final_performance}
+\input{sections/01_project_overview}
+
+\FloatBarrier
+\input{sections/02_specifications_and_architecture}
+
+\FloatBarrier
+\input{sections/03_first_order_design}
+
+\FloatBarrier
+\input{sections/04_ideal_model}
+\FloatBarrier
+\input{sections/measurement_fixtures}
+
+\FloatBarrier
+\input{sections/05_transistor_design}
+
+\FloatBarrier
+\input{sections/06_characterization}
+
+\FloatBarrier
+\input{sections/08_physical_design}
+\FloatBarrier
+\input{sections/09_verification_extraction}
+\FloatBarrier
+\input{sections/10_electrical_qualification}
+\FloatBarrier
+\input{sections/11_statistics_acceptance}
+\FloatBarrier
+\input{sections/project_methodology}
+\FloatBarrier
+\input{sections/07_conclusion}
+
+% ============================================================
+% BACK MATTER
+% ============================================================
+
+% Optional:
+\clearpage
+\input{backmatter/evidence}
+\clearpage
+\input{backmatter/stage2g-support}
+
+\input{backmatter/glossary}
+\input{backmatter/references}
+
+
+\end{document}

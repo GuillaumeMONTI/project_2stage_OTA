@@ -1,0 +1,19 @@
+% Vector crops from the archived Revision A Xschem export. Coordinates use the 1450 px page map.
+\newcommand{\mirrorcrop}{%
+\begin{tikzpicture}[x=0.012cm,y=-0.012cm]
+\node[anchor=north west,inner sep=0] at (245,400) {\includegraphics[trim=142.269bp 60.951bp 310.669bp 232.195bp,clip,width=8.040cm]{figures/transistor/schematics/ota_2stage_transistor.pdf}};
+\draw[engfocus,very thick] (363,723) rectangle (539,831);
+\draw[engfocus,very thick] (608,723) rectangle (806,831);
+\end{tikzpicture}}
+\newcommand{\loadcrop}{%
+\begin{tikzpicture}[x=0.012cm,y=-0.012cm]
+\node[anchor=north west,inner sep=0] at (748,553) {\includegraphics[trim=434.356bp 59.210bp 26.131bp 321.010bp,clip,width=7.884cm]{figures/transistor/schematics/ota_2stage_transistor.pdf}};
+\node[font=\scriptsize,anchor=north] at (1212,901) {GND};
+\node[font=\scriptsize,anchor=west] at (1220,603) {Vout};
+\draw[EngineeringFail,thick,dashed] (1157,776)
+  .. controls (1060,725) and (1120,700) .. (1212,735);
+\draw[EngineeringFail,thick,dashed] (1157,776)
+  .. controls (1060,835) and (1120,860) .. (1212,818);
+\node[EngineeringFail,fill=white,inner sep=1pt] at (1092,713) {$C_{gd}$};
+\node[EngineeringFail,fill=white,inner sep=1pt] at (1092,842) {$C_{gs}$};
+\end{tikzpicture}}

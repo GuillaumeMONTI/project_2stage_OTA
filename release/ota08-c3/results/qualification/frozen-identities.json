@@ -1,0 +1,14 @@
+{
+  "design/layout/ota_2stage_transistor.gds": "6f10db5581f37f08ccd129b7187f78a1338b1ee0e42bcdb2ed2f619abcbcb4f4",
+  "design/extraction/distributed_rc.spice": "3687e2e01a4fe92a410d16cc71b098436e4bfdfeadd240cd0f193e0d02a79fcc",
+  "report/report_project_2stage_OTA.pdf": "9d69a3247f0f8e8f90022f821b00f8e07f7a02bd6afaf1de0e5d279cf2b6ebce",
+  "distinct_draws": 2700,
+  "endpoint_evaluations": 5400,
+  "deterministic_dc": 45,
+  "deterministic_cases": 405,
+  "mandatory_failures": 0,
+  "original_envelope_misses": {
+    "deterministic": 33,
+    "mc": 14
+  }
+}

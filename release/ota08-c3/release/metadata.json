@@ -1,0 +1,16 @@
+{
+  "revision": "0.8.0",
+  "implementation": "OTA08-C3",
+  "scope": "public engineering review",
+  "physical_release": "HOLD",
+  "supplemental_MIM_markers": {
+    "m3.3ab": "OPEN",
+    "m4.5ab": "OPEN"
+  },
+  "public_report": "report/OTA08-C3_public.pdf",
+  "public_report_sha256": "476cf992877bd71bad3353fbc3be9f07a4b83b1336beb3d81d24da45685d3956",
+  "checkpoint": "report/report_project_2stage_OTA.pdf",
+  "checkpoint_sha256": "9d69a3247f0f8e8f90022f821b00f8e07f7a02bd6afaf1de0e5d279cf2b6ebce",
+  "verified_publication_base": "bf235bc84542faeb5e88fd01a714ceb91fa3c617",
+  "source_status_patch": "report/PUBLIC-STATUS.patch"
+}

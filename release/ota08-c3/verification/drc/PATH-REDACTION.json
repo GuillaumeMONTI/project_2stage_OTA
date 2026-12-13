@@ -1,0 +1,10 @@
+[
+  {
+    "file": "verification/drc/mim-analysis.json",
+    "change": "Normalize source_gds to a package-relative link. Measurements and remaining fields unchanged.",
+    "original_archive": "OTA08_stage3a_review.zip",
+    "original_member": "public-proposal/verification/drc/mim-analysis.json",
+    "original_sha256": "4e1b3ec0f2f167a450d8ddec7814d3609b31d292825585e801c9a10d434d48b6",
+    "public_sha256": "a42235f7ce8e95c26519778acb770f0f11f10e325cae4af1e0bd7cab88b25ffe"
+  }
+]

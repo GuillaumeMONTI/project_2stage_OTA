@@ -1,0 +1,128 @@
+\appendix
+\section{Evidence and reproducibility}
+\label{sec:evidence}
+\enlargethispage{2\baselineskip}
+
+The archived OTA08-RB package is staged under
+\path{release/revision-0.8-closure/}. All paths in the table are relative to that
+directory, except the repository acceptance record.
+
+\begin{table}[htbp]\centering\small
+\caption{Archived OTA08-RB evidence index. Files are listed as paths, pending publication.}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+Evidence & Path\\\midrule
+Manifest and checksums & \path{README.md}, \path{SHA256SUMS}\\
+Schematic and exact netlist & \path{design/ota_2stage_transistor.sch}, \path{design/qualified-schematic.spice}\\
+Rollback geometry & \path{design/ota_2stage_transistor.gds}, \path{design/ota_2stage_transistor.mag}\\
+Extraction & \path{design/distributed_rc.spice}, \path{design/devices_only.spice}, \path{design/coupling_only.spice}, \path{verification/pex-coverage.json}\\
+DRC, LVS, placement & \path{verification/layout.log}, \path{verification/klayout-drc.log}, \path{verification/lvs.log}, \path{verification/placement.json}\\
+Qualification & \path{results/deterministic-gate.csv}, \path{results/mc-gate-summary.json}, \path{results/all-mc-evaluations.csv.gz}\\
+Acceptance & \path{results/acceptance.json}, repository root \path{FINAL_ACCEPTANCE.md}, \cref{tab:ota08-compliance}\\
+Replay & \path{REPLAY.md}, \path{replay/drive_mc.py}, \path{replay/verify_mc.py}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+
+\subsection{Selected compact Candidate 3 local evidence}
+The exact compact GDS and MAG are staged in
+\path{stage2-assembly/candidate-3/}, under the local OTA qualification
+archive \path{work/release-closure/segmented-nload/}. The directory
+contains the original verification logs and mask audit. Supplemental
+reproducer and edge-pair evidence remain in \path{stage2b-mim/} and the
+Stage 2B review ZIP.
+The selected deck is listed on a separate line for replay:
+\begin{quote}\footnotesize
+\path{stage2d-closure/explicit-view/distributed_rc.spice}\\
+SHA-256 \texttt{3687e2e01a4fe92a}\allowbreak\texttt{410d16cc71b09843}\allowbreak
+\texttt{6e4bfdfeadd240cd}\allowbreak\texttt{0f193e0d02a79fcc}
+\end{quote}
+The closure directory contains the exact deterministic matrix,
+\path{mc-qualification-gate.json}, \path{mc-pooled-offset.json},
+\path{critical-follower.csv} and \path{REPLAY.md}. The audit and report
+generators reuse saved evidence without launching the simulator.
+The review ZIP is local and unpublished. Frozen historical artifacts
+retain their original paths and checksums.
+
+\paragraph{Reproduction entry points.}
+From the repository worktree run \texttt{bash report/build-review.sh}, with
+pdfLaTeX, Biber and the repository fonts installed. To verify the package,
+run \texttt{sha256sum -c SHA256SUMS} from the package directory.
+Electrical replay uses the original checkout and local prepared decks
+with \path{run_headroom_batch.py} for the deterministic matrix and
+\path{drive_mc.py} for the combined campaign, under the environment in
+\path{REPLAY.md}. It requires the installed SKY130A models and IIC-OSIC
+toolchain. The raw \path{work/} archive and the helper worktree referenced
+by the replay are local. The staged CSV data do not require the simulator.
+
+\paragraph{Historical evidence.}
+\path{release/reference-c/} is the previously published Reference C bundle.
+Revision B preflight and visual-review evidence remain under
+\path{release/targeted-review/} and \path{release/visual-review/}.
+
+The recorded SKY130A Ciel revision is
+\texttt{1689ac3f2dc763876eaf967227c7dfe831b031ae}.
+The qualified toolchain used Magic 8.3.706, KLayout 0.30.14,
+Netgen 1.5.332, Xschem 3.4.8RC and ngspice 47.
+\paragraph{Local archive.}
+\texttt{work/} retains raw traces, full checkpoints, qualification
+inputs and experimental routes. Replaying all experiments requires
+that archive and separately installed PDK models and decks.
+
+The Revision A Bode plotting source is \path{report/plot_revision_a_ac.py}.
+The last published report, revision 0.7, is available as the
+\href{https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf}{interactive Pages PDF}.
+Revision 0.6 remains available in the
+\href{https://github.com/GuillaumeMONTI/project_2stage_OTA/releases/tag/v0.6.0}{versioned release}.
+
+\clearpage
+\subsection{Historical Reference C release results}
+\input{backmatter/closure-historical-summary}
+\clearpage
+\section{OTA08-RB and selected Candidate 3 operating points}
+\label{sec:closure-evidence}
+The exact GDS, schematic and RC deck are listed in the closure release manifest.
+It includes precise per-unit deterministic values, independent per-device statistical minima,
+and full simultaneous snapshots at each unique critical seed. The full operating-point and
+waveform archive remains in the replay directory. Some otherwise complete gate and bulk voltage print lines were split by simulator status messages. The preserved logs contain the complete numeric values and the recovery record identifies every parsed probe. Each statistical draw pairs the two load
+measurements at one settled DC bias.
+\subsection{Schematic operating points across all 45 PVT conditions}
+Positive physical drops mean NMOS $V_{DS}$ and PMOS $V_{SD}$. The independent physical floor and
+strict model saturation test apply at 0.60\,V input bias. Model threshold is reported in the
+simulator convention. Pass indicates conducting devices on the saturation side.
+{\scriptsize\setlength{\tabcolsep}{3pt}\input{backmatter/closure-schematic-op}}
+\subsection{OTA08-RB qualification summary}
+The prior report's summary is retained for comparison. Its historical offset
+criterion is condition-level and uses the rollback draws.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\input{generated/closure-summary}\end{center}
+\subsection{OTA08-RB extracted nominal physical units}
+The settled TT, 27\,$^\circ$C, 1.80\,V operating point uses the DC-stabilized 2\,pF AC fixture.
+The passive load does not change the settled DC solution.
+{\scriptsize\setlength{\tabcolsep}{3pt}\input{backmatter/closure-extracted-nominal}}
+\subsection{OTA08-RB independent extracted PVT extremes by physical unit}
+Minimum physical headroom and minimum model saturation margin are separate extrema.
+{\scriptsize\setlength{\tabcolsep}{3pt}\input{backmatter/closure-extracted-pvt-minima}}
+\subsection{OTA08-RB coherent statistical extreme snapshots}
+The two criteria are ranked independently. Each table lists all devices from the same
+realization. Both load responses share the same DC bias.
+\input{backmatter/closure-extracted-mc-critical}
+\input{backmatter/closure-extracted-mc-minima}
+
+\subsection{Candidate 3 nominal extracted physical units}
+The TT, 27 °C, 1.80 V DC-stabilized solution is shared by the 2 and 4 pF
+enumerations. Both independent gates pass for every row. Positive physical
+drop means NMOS $V_{DS}$ or PMOS $V_{SD}$. The schematic tables above apply
+unchanged to the frozen circuit.
+{\scriptsize\setlength{\tabcolsep}{3pt}\input{generated/compact-nominal-units}}
+
+\subsection{Candidate 3 per-unit deterministic and statistical extrema}
+Each unit's minimum physical drop and minimum model margin are independent
+extrema. Values are in mV. DC cases show process, temperature and supply.
+MC seeds map to V/T cells under the same seed convention as in the
+signed-offset and stability evidence.
+{\scriptsize\setlength{\tabcolsep}{2.8pt}\input{generated/compact-unit-minima}}
+
+\subsection{Candidate 3 coherent extreme operating-point snapshots}
+Each snapshot preserves the simultaneous OP for the 112 functional
+devices. Both load responses share that DC bias. The critical seed set
+contains minimum gain/UGF, PM, GM, signed physical headroom and model margin.
+{\scriptsize\setlength{\tabcolsep}{3pt}\input{generated/compact-critical-index}}

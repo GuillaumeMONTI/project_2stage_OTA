@@ -1,0 +1,71 @@
+% !TeX root = ../report_project_2stage_OTA.tex
+
+% ============================================================
+% GENERAL TEXT
+% ============================================================
+
+% Slightly increased line spacing for screen readability
+\linespread{1.10}
+
+% No paragraph indentation
+
+% Small vertical separation between paragraphs
+
+
+% ============================================================
+% SECTION TITLES
+% ============================================================
+
+\titleformat{\section}
+    {\sffamily\Large\bfseries\color{TextColor}}
+    {\color{AccentColor}\thesection}
+    {0.8em}
+    {}
+
+\titleformat{\subsection}
+    {\sffamily\large\bfseries\color{TextColor}}
+    {\color{AccentColor}\thesubsection}
+    {0.7em}
+    {}
+
+\titleformat{\subsubsection}
+    {\sffamily\normalsize\bfseries\color{TextColor}}
+    {\color{AccentColor}\thesubsubsection}
+    {0.6em}
+    {}
+
+
+% ============================================================
+% SECTION SPACING
+% ============================================================
+
+\titlespacing{\section}
+    {0pt}
+    {1.8em}
+    {0.8em}
+
+\titlespacing{\subsection}
+    {0pt}
+    {1.4em}
+    {0.6em}
+
+\titlespacing{\subsubsection}
+    {0pt}
+    {1.2em}
+    {0.5em}
+    
+% ============================================================
+% TECHNICAL TEXT COMMANDS
+% ============================================================
+
+\newcommand{\signal}[1]{\texttt{#1}}
+\newcommand{\device}[1]{\texttt{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Use the report accent for short engineering questions.
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newcommand{\engquestion}[1]{%
+  \par\addvspace{.55\baselineskip}%
+  \noindent{\sffamily\bfseries\color{AccentColor}#1}\par\nobreak\smallskip}

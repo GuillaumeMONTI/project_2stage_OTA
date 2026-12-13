@@ -1,0 +1,64 @@
+% Common symbol and load for the archived fixtures.
+\newcommand{\fixtureOTA}{%
+  \node[op amp, noinv input up] (ota) at (3.4,1.3) {};
+  \draw (ota.out) -- ++(1.05,0) coordinate (out) node[above] {$V_o$};
+  \draw (out) node[circ]{} to[C,l=$C_L$] ++(0,-1.55) node[ground]{};
+  \coordinate (fb) at ([xshift=.95cm]out);
+  \draw (out) -- (fb);
+}
+\newcommand{\fixtureAC}{%
+  \fixtureOTA
+  \draw (ota.+) -- (.50,0 |- ota.+) to[V,l_=$V_{in}$] ++(0,-1.60) node[ground]{};
+  \draw (ota.-) -- (2,0 |- ota.-) coordinate (minus)
+    -- (2,-1.42) to[L,l_=$1\,\mathrm{GH}$] (4.4,-1.42) -| (fb);
+  \draw (minus) node[circ]{} -- ++(-.5,0)
+    to[C,l_=$1\,\mathrm{F}$] ++(0,-.96) node[ground]{};
+}
+\newcommand{\fixtureFollower}{%
+  \fixtureOTA
+  \draw (ota.+) -- (1,0 |- ota.+) to[V,l_=$V_{sig}$] ++(0,-1.85) node[ground]{};
+  \draw (ota.-) -- (2,0 |- ota.-) |- (4.4,-1.42) -| (fb);
+}
+\begin{figure}[p]\centering
+\begin{minipage}{.49\linewidth}\centering
+\begin{circuitikz}[scale=.90,font=\small]
+\fixtureAC
+\end{circuitikz}\par
+\textbf{(a) Open-loop AC}\par
+\small $V_{in}=0.6$ V DC, 1 V AC. The inductor closes DC feedback.
+The capacitor holds the negative input near AC ground.
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\begin{circuitikz}[scale=.90,font=\small]
+\fixtureFollower
+\end{circuitikz}\par
+\textbf{(b) Unity follower transient}\par
+\small The negative input follows the output at DC and during the
+step. The programmed input moves 0.45 to 0.75 V for slew and 0.595 to 0.605 V for settling.
+\end{minipage}\par\bigskip
+\begin{minipage}{.49\linewidth}\centering
+\begin{circuitikz}[scale=.90,font=\small]
+\fixtureFollower
+\draw (2.8,2.50) to[V,l=$V_{DD}$] (4.4,2.50) -- (4.55,2.50) node[ground,rotate=90]{};
+\draw (2.8,2.4) node[left] {OTA supply};
+\end{circuitikz}\par
+\textbf{(c) PSRR}\par
+\small Follower input fixed at 0.6 V with zero AC drive. Supply
+source is 1.8 V DC and 1 V AC at nominal.
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\begin{circuitikz}[scale=.90,font=\small]
+\fixtureFollower
+\end{circuitikz}\par
+\textbf{(d) Integrated noise}\par
+\small The same follower is biased at 0.6 V. ngspice refers output
+noise to the signal source and integrates each spectrum from 1 Hz to 1 MHz.
+\end{minipage}
+\par\medskip
+\begin{circuitikz}[font=\small]
+\draw (0,1.35) node[above]{\texttt{ibias\_500nA}}
+  to[american current source,l=$500\,\mathrm{nA}$] (0,0) node[ground]{};
+\end{circuitikz}
+\caption{Archived nominal fixtures. All four use the 500 nA sink and the selected 2 pF or 4 pF output load. The ideal signal sources have no added series impedance. Supplies omitted from panels (a), (b) and (d) are at 1.8 V nominal.}
+\label{fig:bench-basic}
+\end{figure}

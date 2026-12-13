@@ -1,0 +1,423 @@
+% !TeX root = ../report_project_2stage_OTA.tex
+
+\section{First-Order Design}
+\label{sec:first-order}
+\engquestion{How can the OTA achieve high gain and stable bandwidth at low current?}
+
+The gain, load and margin targets set the current and
+transconductance budgets. A two-stage model guides compensation
+\cite[ch.~10]{razavi_design_2017}\cite{allen2016twostage}.
+Characterized device data then set the starting widths for
+transistor-level verification.
+
+\subsection{Bias-Current Selection}
+
+The following current budget uses Kirchhoff’s current law and unit-mirror scaling at equal bias \cite[lecture 23, pp.~23-7--23-8]{allen2016twostage}. The diode-connected PMOS \texttt{PTAIL\_0} defines the reference bias
+current
+
+\[
+I = 500~\mathrm{nA}.
+\]
+
+The first-stage PMOS current source is initially mirrored with a ratio of
+one:
+
+\[
+I_{\mathrm{PTAIL\_1}} = I = 500~\mathrm{nA}.
+\]
+
+At zero differential input, the differential-pair current therefore splits
+equally:
+
+\[
+I_{\mathrm{PDIFF\_P}}
+=
+I_{\mathrm{PDIFF\_N}}
+=
+\frac{I}{2}
+=
+250~\mathrm{nA}.
+\]
+
+The second-stage bias current is expressed as a multiple of the reference
+current:
+
+\[
+I_{\mathrm{PTAIL\_2}} = N I.
+\]
+
+The value of $N$ is derived from the required second-stage transconductance
+and stability constraints.
+
+
+\subsection{Input-Stage Transconductance}
+
+Choose current efficiency from the device characterization \cite{silveira1996gmid}. For the low-power input differential pair, an initial transconductance
+efficiency of
+
+\[
+\frac{g_m}{I_D}
+\approx
+20~\mathrm{V}^{-1}
+\]
+
+is selected.
+
+With
+
+\[
+I_D = 250~\mathrm{nA},
+\]
+
+the expected input-device transconductance is
+
+\[
+g_{m1}
+=
+\frac{g_m}{I_D}I_D
+=
+20 \times 250~\mathrm{nA}
+=
+5~\mu\mathrm{S}.
+\]
+
+
+\subsection{Miller Compensation Capacitor}
+
+With a dominant pole and a well-separated crossover, the
+two-stage Miller model gives the unity-gain frequency
+$f_u\approx g_{m1}/(2\pi C_{\mathrm{MILLER}})$
+\cite[lecture 23, p.~23-7]{allen2016twostage}. UGF is the actual
+frequency where the gain magnitude equals one. Gain-bandwidth product
+(GBW) is the low-frequency gain times the dominant-pole frequency in
+the single-pole approximation and only then coincides approximately
+with UGF. The $2\pi$ converts radians per second to hertz.
+
+Using the target
+
+\[
+f_u = 1~\mathrm{MHz},
+\]
+
+the required compensation capacitance is
+
+\[
+C_{\mathrm{MILLER}}
+=
+\frac{5~\mu\mathrm{S}}
+     {2\pi \times 1~\mathrm{MHz}}
+\approx
+0.80~\mathrm{pF}.
+\]
+
+The initial compensation value is therefore
+
+\[
+\boxed{
+C_{\mathrm{MILLER}}
+\approx
+0.8~\mathrm{pF}
+}.
+\]
+
+The installed SKY130A metal--insulator--metal (MIM) device has a
+simulation model, a parameterized layout cell and an Xschem symbol
+that displays the nominal capacitance computed from its dimensions.
+That display is convenient for selecting a geometry. Process
+variation, device parasitics and extracted wiring are evaluated
+separately. See \cref{sec:mim-selection}.
+
+
+\subsection{Second-Stage Transconductance}
+
+\engquestion{How much second-stage transconductance is needed at 4 pF?}
+
+Allen's separated-pole model gives $\omega_{p2}\approx g_{m2}/C_L$
+for a load-dominated output. Here $\omega_{p2}$ is the positive
+magnitude of the pole at $s=-\omega_{p2}$ \cite[lecture 23,
+pp.~23-7, 23-20]{allen2016twostage}. If the dominant pole contributes
+about $-90^\circ$ at unity crossover and one other pole contributes
+the remaining lag, with zeros and other poles neglected, then
+\[
+\mathrm{PM}\approx90^\circ-\tan^{-1}(\omega_u/\omega_{p2}).
+\]
+At $60^\circ$, the allowed extra lag is $30^\circ$. Therefore
+$\omega_u/\omega_{p2}\le\tan 30^\circ=1/\sqrt{3}$, or
+$\omega_{p2}/\omega_u\ge\sqrt{3}$. Ratios of 2 and 2.2 are
+engineering choices above this boundary. At 2.2 the two-pole
+model gives $90^\circ-\tan^{-1}(1/2.2)\approx65.6^\circ$
+before additional lag. Allen's approximate 2.2 rule assumes
+that the remaining roots have magnitudes at least ten times
+the angular gain-bandwidth frequency
+\cite[lecture 23, p.~23-7]{allen2016twostage}. That separation
+is a design assumption. The actual OTA has a Miller zero,
+additional poles and load-dependent parasitics, so its margin
+must be checked directly. The $\omega$ values are in radians
+per second. Divide by $2\pi$ to obtain hertz.
+
+Using $\omega_u\approx g_{m1}/C_{\mathrm{MILLER}}$ gives the sizing
+relation used in Allen's design steps
+\cite[lecture 23, pp.~23-9--23-10]{allen2016twostage}:
+\[
+g_{m2}\gtrsim 2.2g_{m1}\frac{C_L}{C_{\mathrm{MILLER}}}.
+\]
+
+At the maximum initial load $C_L=4~\mathrm{pF}$, the required transconductance is
+\[
+g_{m2}
+\gtrsim
+2.2
+\times
+5~\mu\mathrm{S}
+\times
+\frac{4~\mathrm{pF}}
+     {0.8~\mathrm{pF}}
+=
+55~\mu\mathrm{S}.
+\]
+
+The initial target is therefore
+
+\[
+\boxed{
+g_{m2}
+\approx
+55\text{--}60~\mu\mathrm{S}
+}.
+\]
+
+
+\subsection{Second-Stage Bias Ratio}
+
+An initial second-stage current of
+
+\[
+4I = 2~\mu\mathrm{A}
+\]
+
+would require
+
+\[
+\frac{g_m}{I_D}
+\approx
+\frac{55~\mu\mathrm{S}}
+     {2~\mu\mathrm{A}}
+=
+27.5~\mathrm{V}^{-1}.
+\]
+
+This operating point is unnecessarily aggressive for the initial design.
+
+Increasing the mirror ratio to
+
+\[
+N = 6
+\]
+
+gives
+
+\[
+I_{\mathrm{PTAIL\_2}}
+=
+6I
+=
+3~\mu\mathrm{A}.
+\]
+
+The corresponding required transconductance efficiency becomes
+
+\[
+\frac{g_m}{I_D}
+\approx
+\frac{55~\mu\mathrm{S}}
+     {3~\mu\mathrm{A}}
+\approx
+18.3~\mathrm{V}^{-1},
+\]
+
+which is a more suitable initial operating region.
+
+The initial bias-current ratio is therefore selected as
+
+\[
+\boxed{
+I_{\mathrm{PTAIL\_0}}
+:
+I_{\mathrm{PTAIL\_1}}
+:
+I_{\mathrm{PTAIL\_2}}
+=
+1:1:6
+}.
+\]
+
+
+\subsection{First-Order Slew-Rate Estimate}
+
+Although slew rate is not a primary design objective, it provides a useful
+large-signal sanity check.
+
+Assuming first-stage current limits capacitor charging, use $i=C\,dv/dt$ \cite[lecture 23, p.~23-7]{allen2016twostage}.
+
+\[
+SR
+\approx
+\frac{I_{\mathrm{PTAIL\_1}}}
+     {C_{\mathrm{MILLER}}}.
+\]
+
+Therefore,
+
+\[
+SR
+\approx
+\frac{500~\mathrm{nA}}
+     {0.8~\mathrm{pF}}
+\approx
+0.63~\mathrm{V}/\mu\mathrm{s}.
+\]
+
+This value is considered sufficient as an initial estimate for the intended
+low-power precision application.
+
+\subsection{Initial Transistor Sizing}
+
+The transistor dimensions are obtained from the SKY130A device
+characterization performed in the preceding project.
+
+For each device group, the drain current, target $g_m/I_D$ and channel
+length are first selected from the circuit-level requirements. The
+characterized current density $I_D/W$ is then used to determine the
+required width.
+
+\subsubsection{Input Differential Pair}
+
+The \href{https://github.com/GuillaumeMONTI/project_carac_sky130A}{companion SKY130A characterization}
+provides the lookup (\texttt{tb\_pfet\_01v8\_length.dat}
+and \texttt{tb\_nfet\_01v8\_length.dat}). The saved sweeps use
+a $10\,\mu$m reference width, 0.9\,V drain-bias
+magnitude, TT and 27\,$^\circ$C. At the selected
+$L=1\,\mu$m sample, $g_m/|I_D|=19.91$\,V$^{-1}$ and
+$|I_D|/W=2.8096$\,nA/$\mu$m. The current-density method
+\cite{silveira1996gmid} gives
+\[
+W=\frac{|I_D|}{|I_D|/W}=\frac{250\,\mathrm{nA}}
+ {2.8096\,\mathrm{nA}/\mu\mathrm{m}}=88.98\,\mu\mathrm{m}.
+\]
+The historical target was 89\,$\mu$m. The selected schematic
+uses $12\times7.4=88.8\,\mu$m per side, on the geometry grid.
+The saved 2\,$\mu$m sample near the same efficiency gives
+$0.956$\,nA/$\mu$m, or about 262\,$\mu$m width for 250\,nA.
+Its intrinsic gain rises from 478 to 924. The lookup demonstrates
+the device-area trade-off. It does not isolate a circuit-level gain benefit.
+
+\subsubsection{First-Stage NMOS Mirror Load}
+
+\engquestion{How should the first-stage NMOS mirror be sized at 250 nA?}
+
+Each load was budgeted for $I_D=250$\,nA. Use the
+characterized current per width $J=I_D/W$ at the chosen length
+and transconductance efficiency, then compute $W=I_D/J$
+\cite{silveira1996gmid}. The companion SKY130A characterization
+swept the 1.8\,V NFET at $W=10~\mu\mathrm{m}$, $V_{DS}=0.9$\,V,
+TT and 27\,\si{\degreeCelsius}. At $L=1~\mu\mathrm{m}$ the saved
+point closest to $g_m/I_D=15$\,V$^{-1}$ gives
+$J\approx1.764~\mu\mathrm{A}/\mu\mathrm{m}$, hence
+$W\approx0.142~\mu\mathrm{m}$. The installed Magic
+\texttt{nfet\_01v8} generator sets a $0.42~\mu\mathrm{m}$
+minimum width in the installed \texttt{sky130A.tcl}. Applying that floor
+requires $J=0.595~\mu\mathrm{A}/\mu\mathrm{m}$. Interpolating
+the saved widest-device sweep gives $g_m/I_D\approx19.35$\,V$^{-1}$
+and $g_m/g_{ds}\approx210$, consistent with the earlier rounded
+sizing estimate.
+
+This lookup sets a starting geometry. It assumes current scales
+with width at the characterization bias. The much narrower OTA
+devices see a different drain bias and width-dependent model
+parameters, so the circuit-level comparison uses actual operating
+points (\cref{tab:targeted-sizing}).
+
+\subsubsection{Second-Stage Gain Device}
+
+For $3\,\mu$A and a target efficiency around
+18.2--18.3\,V$^{-1}$, the nearby saved $L=1\,\mu$m,
+$V_{GS}=0.635$\,V sample gives $g_m/|I_D|=18.15$\,V$^{-1}$
+and $J=0.83721\,\mu$A/$\mu$m. Using the same current-density
+approximation \cite{silveira1996gmid},
+$W=3/0.83721=3.583\,\mu$m, reported as 3.58\,$\mu$m.
+A nearby $L=2\,\mu$m sample at 18.38\,V$^{-1}$ gives
+$J=0.41684\,\mu$A/$\mu$m and $W\approx7.20\,\mu$m.
+Intrinsic gain changes from 213.5 to 217.8 at these sample points.
+The final schematic uses two $3.6/2$ units, a circuit-level choice
+documented in \cref{fig:nload-intrinsic,tab:final_transistor_sizing}.
+
+\subsubsection{PMOS Bias Mirror}
+
+The saved $L=1\,\mu$m point near the 15\,V$^{-1}$ target has
+$g_m/|I_D|=14.93$\,V$^{-1}$ and
+$J=0.28450\,\mu$A/$\mu$m. The current-density estimate
+\cite{silveira1996gmid} gives $W=0.500/0.28450=1.757\,\mu$m,
+rounded to the 1.76\,$\mu$m grid geometry. Use one unit for
+each of \texttt{PTAIL\_0/1} and six units for \texttt{PTAIL\_2},
+giving $6\times1.76=10.56\,\mu$m of effective width.
+The 6:1 nominal current budget assumes comparable unit bias.
+The lookup is a reconstruction from saved points.
+
+\subsubsection{Initial Sizing Summary}
+
+\begin{table}[ht]
+    \centering
+    \caption{Initial transistor sizing obtained from first-order design and
+    SKY130A characterized device data.}
+    \label{tab:initial_sizing}
+    \begin{tabular}{lcccc}
+        \hline
+        Device & $I_D$ & $g_m/I_D$ & $W$ ($\mu$m) & $L$ ($\mu$m) \\
+        \hline
+        \texttt{PTAIL\_0} & 500 nA & 14.9 & 1.76 & 1.0 \\
+        \texttt{PTAIL\_1} & 500 nA & 14.9 & 1.76 & 1.0 \\
+        \texttt{PDIFF\_N/P} & 250 nA & 20.0 & 89.0 & 1.0 \\
+        \texttt{NLOAD\_0/1} & 250 nA & 19.5 & 0.42 & 1.0 \\
+        \texttt{PTAIL\_2} & 3 $\mu$A & 14.9 & 10.56 & 1.0 \\
+        \texttt{NLOAD\_2} & 3 $\mu$A & 18.2 & 3.58 & 1.0 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+\subsection{First-Order Gain Estimate}
+\engquestion{Do the lookup conductances support the initial gain target?}
+
+In the low-frequency two-stage approximation, each stage drives
+the two small-signal drain conductances at its output
+\cite[lecture 23, p.~23-7]{allen2016twostage}.
+Use $|A_{vi}|\approx g_{mi}/(g_{ds,n}+g_{ds,p})$.
+The table reconstructs the inputs from the companion 10\,$\mu$m
+length sweeps at $L=1\,\mu$m and $|V_{DS}|=0.9$\,V.
+Scale each tabulated conductance by $W/(10\,\mu\mathrm{m})$.
+The exact historical scratch calculation was unavailable.
+
+\begin{table}[htbp]\centering\small
+\caption{Reconstructed first-order gain inputs. PDIFF, NLOAD\_2 and PTAIL\_2 use the saved gate-sweep samples in Section 3.7. NLOAD\_1 uses interpolation in current at 0.5952\,$\mu$A/$\mu$m.}
+\label{tab:initial-gain-lookup}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrr}\toprule
+Device & $W$ ($\mu$m) & Lookup $g_{ds}$ (nS) & Scaled $g_{ds}$ (nS) & $r_o$ (M$\Omega$)\\\midrule
+PDIFF & 89.00 & 1.170 & 10.412 & 96.05\\
+NLOAD\_1 & 0.42 & 548.031 & 23.017 & 43.45\\
+NLOAD\_2 & 3.58 & 711.701 & 254.789 & 3.925\\
+PTAIL\_2 & 10.56 & 95.489 & 100.837 & 9.917\\
+\bottomrule\end{tabular}
+\end{table}
+
+The same width scaling gives $g_{m1}=4.980$ and
+$g_{m2}=54.395$\,$\mu$S. Using nS in both ratios,
+\[
+ |A_{v1}|\approx\frac{4980}{10.412+23.017}=149.0,
+ \qquad
+ |A_{v2}|\approx\frac{54395}{254.789+100.837}=153.0.
+\]
+The two voltage gains are 43.46 and 43.69\,dB, or 87.15\,dB
+in series. Width scaling neglects narrow-device model effects and
+uses a fixed characterization drain bias. The circuit simulations
+test the resulting geometry at its actual operating point.

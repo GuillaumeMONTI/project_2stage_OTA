@@ -5,9 +5,9 @@ type: software
 authors:
   - family-names: MONTI
     given-names: Guillaume
-version: "0.7.0"
+version: "0.8.0"
 repository-code: "https://github.com/GuillaumeMONTI/project_2stage_OTA"
-url: "https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf"
+url: "https://guillaumemonti.github.io/project_2stage_OTA/"
 preferred-citation:
   type: report
   title: "Two-Stage OTA Design in SKY130A"
@@ -15,5 +15,5 @@ preferred-citation:
     - family-names: MONTI
       given-names: Guillaume
   year: 2026
-  version: "0.7"
-  url: "https://guillaumemonti.github.io/project_2stage_OTA/report/report_project_2stage_OTA.pdf"
+  version: "0.8"
+  url: "https://guillaumemonti.github.io/project_2stage_OTA/release/ota08-c3/report/OTA08-C3_public.pdf"

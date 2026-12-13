@@ -1,0 +1,10 @@
+# Frozen release inputs and verification logs are tracked in this payload only.
+!/design/schematic/qualified-schematic.spice
+!/design/extraction/distributed_rc.spice
+!/design/extraction/devices_only.spice
+!/design/extraction/coupling_only.spice
+!/verification/lvs/reference_with_dummies.spice
+!/verification/lvs/extracted.spice
+!/verification/lvs/layout.log
+!/verification/lvs/lvs.log
+!/verification/lvs/netgen.log

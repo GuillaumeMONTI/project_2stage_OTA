@@ -1,0 +1,49 @@
+\begin{table}[htbp]\centering\small
+\caption{Final C-RC nominal 4\,pF operating point, TT, 1.80\,V and 27\,\si{\degreeCelsius}. Currents are magnitudes. $g_m$ and $g_{ds}$ are sums of the archived unit-device values, rather than loaded stage parameters. Transconductance efficiency divides the summed $g_m$ by the summed current magnitudes.}
+\label{tab:final-op}
+\begin{tabular}{lrrrrr}\toprule
+Group & Units & $|I_D|$ (\si{\micro\ampere}) & $g_m$ (\si{\micro\siemens}) & $g_{ds}$ (\si{\nano\siemens}) & $g_m/|I_D|$ (V$^{-1}$)\\\midrule
+\texttt{PDIFF\_P} & 12 & 0.2432 & 4.855 & 10.95 & 19.96\\
+\texttt{PDIFF\_N} & 12 & 0.2432 & 4.854 & 10.74 & 19.96\\
+\texttt{NLOAD\_0} & 1 & 0.2432 & 4.365 & 11.50 & 17.95\\
+\texttt{NLOAD\_1} & 1 & 0.2432 & 4.365 & 11.44 & 17.94\\
+\texttt{NLOAD\_2} & 2 & 3.0135 & 54.679 & 302.27 & 18.14\\
+\texttt{PTAIL\_0} & 1 & 0.5000 & 7.500 & 15.32 & 15.00\\
+\texttt{PTAIL\_1} & 1 & 0.4864 & 7.302 & 31.52 & 15.01\\
+\texttt{PTAIL\_2} & 6 & 3.0134 & 45.191 & 83.56 & 15.00\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{samepage}
+For a first-order low-frequency reconstruction, approximate each
+stage gain magnitude by its effective signal transconductance divided
+by the two parallel device output conductances. Converting the
+ratios to dB gives
+\[
+\begin{aligned}
+20\log_{10}|A_1| &\simeq 20\log_{10}\!\left(
+  \frac{4.855\,\si{\micro\siemens}}{(10.95+11.44)\,\si{\nano\siemens}}
+  \right)=46.72\,\mathrm{dB},\\
+20\log_{10}|A_2| &\simeq 20\log_{10}\!\left(
+  \frac{54.679\,\si{\micro\siemens}}{(302.27+83.56)\,\si{\nano\siemens}}
+  \right)=43.03\,\mathrm{dB}.
+\end{aligned}
+\]
+\end{samepage}
+The linear gains multiply, so their dB values add to
+$89.75\,\mathrm{dB}$, about $0.38\,\mathrm{dB}$ below the
+simulated $90.13\,\mathrm{dB}$. This estimate assumes an ideal
+first-stage mirror contribution, neglects body-effect and
+finite supply and bias impedances, and reduces each node to its
+parallel transistor conductances. The archived simulation includes
+distributed resistance, finite mirror behavior and the full device
+models. This calculation does not resolve the individual
+contributions to the difference.
+
+The nominal RC summary does not contain scalar voltages for bias,
+\texttt{out\_s1}, \texttt{vdiode\_n}, VCM or \texttt{net1} at the
+requested internal aliases. Distributed nodes require explicit terminal
+selection. The preceding device-only values are shown separately.
+The saved nominal and selected-corner transistor operating points
+include unit bias voltages and model headroom screens. No
+full-envelope transistor-region table is available.

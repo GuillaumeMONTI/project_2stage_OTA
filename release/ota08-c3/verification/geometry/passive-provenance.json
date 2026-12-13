@@ -1,0 +1,137 @@
+{
+  "translation_x_um": -16.9,
+  "translation_y_um": 0,
+  "mim": {
+    "70/20": {
+      "frozen_area_um2": 968.2876,
+      "mask_xor_area_um2": 0.0
+    },
+    "71/20": {
+      "frozen_area_um2": 882.503,
+      "mask_xor_area_um2": 0.0
+    },
+    "69/44": {
+      "frozen_area_um2": 0.08,
+      "mask_xor_area_um2": 0.0
+    },
+    "70/44": {
+      "frozen_area_um2": 219.08,
+      "mask_xor_area_um2": 0.0
+    },
+    "89/44": {
+      "frozen_area_um2": 890.1,
+      "mask_xor_area_um2": 0.0
+    }
+  },
+  "resistor": {
+    "66/13": {
+      "frozen_area_um2": 2.107,
+      "mask_xor_area_um2": 0.0
+    },
+    "66/20": {
+      "frozen_area_um2": 3.563,
+      "mask_xor_area_um2": 0.0
+    },
+    "79/20": {
+      "frozen_area_um2": 13.754,
+      "mask_xor_area_um2": 0.0
+    },
+    "66/44": {
+      "frozen_area_um2": 0.76,
+      "mask_xor_area_um2": 0.0
+    },
+    "67/44": {
+      "frozen_area_um2": 0.3468,
+      "mask_xor_area_um2": 0.0
+    }
+  },
+  "supplemental_markers_equal": true,
+  "frozen_markers_translated": [
+    [
+      "'m3.3ab'",
+      [
+        [
+          97.18,
+          19.495
+        ],
+        [
+          97.18,
+          18.255
+        ],
+        [
+          97.18,
+          18.655
+        ],
+        [
+          97.18,
+          19.095
+        ]
+      ]
+    ],
+    [
+      "'m4.5ab'",
+      [
+        [
+          65.415,
+          18.255
+        ],
+        [
+          65.415,
+          19.495
+        ],
+        [
+          65.415,
+          19.095
+        ],
+        [
+          65.415,
+          18.655
+        ]
+      ]
+    ]
+  ],
+  "candidate_markers": [
+    [
+      "'m3.3ab'",
+      [
+        [
+          97.18,
+          19.495
+        ],
+        [
+          97.18,
+          18.255
+        ],
+        [
+          97.18,
+          18.655
+        ],
+        [
+          97.18,
+          19.095
+        ]
+      ]
+    ],
+    [
+      "'m4.5ab'",
+      [
+        [
+          65.415,
+          18.255
+        ],
+        [
+          65.415,
+          19.495
+        ],
+        [
+          65.415,
+          19.095
+        ],
+        [
+          65.415,
+          18.655
+        ]
+      ]
+    ]
+  ]
+}

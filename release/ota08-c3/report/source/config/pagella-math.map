@@ -1,0 +1,38 @@
+% Keep Pazo virtual math metrics and use Pagella for their base glyphs.
+pplb8g TeXGyrePagella-Bold " groffencoding ReEncodeFont " <groff.enc <qplb.pfb
+pplb8r TeXGyrePagella-Bold " TeXBase1Encoding ReEncodeFont " <8r.enc <qplb.pfb
+pplb8y TeXGyrePagella-Bold " TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplb.pfb
+pplb8z TeXGyrePagella-Bold " XL2encoding ReEncodeFont " <xl2.enc <qplb.pfb
+pplbi8g TeXGyrePagella-BoldItalic " groffencoding ReEncodeFont " <groff.enc <qplbi.pfb
+pplbi8r TeXGyrePagella-BoldItalic " TeXBase1Encoding ReEncodeFont " <8r.enc <qplbi.pfb
+pplbi8y TeXGyrePagella-BoldItalic " TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplbi.pfb
+pplbi8z TeXGyrePagella-BoldItalic " XL2encoding ReEncodeFont " <xl2.enc <qplbi.pfb
+pplbo8r TeXGyrePagella-Bold " .167 SlantFont TeXBase1Encoding ReEncodeFont " <8r.enc <qplb.pfb
+pplbo8y TeXGyrePagella-Bold " .167 SlantFont TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplb.pfb
+pplbu8r TeXGyrePagella-BoldItalic " -.1763 SlantFont TeXBase1Encoding ReEncodeFont " <8r.enc <qplbi.pfb
+pplbu8y TeXGyrePagella-BoldItalic " -.1763 SlantFont TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplbi.pfb
+pplr8g TeXGyrePagella-Regular " groffencoding ReEncodeFont " <groff.enc <qplr.pfb
+pplr8r TeXGyrePagella-Regular " TeXBase1Encoding ReEncodeFont " <8r.enc <qplr.pfb
+pplr8rn TeXGyrePagella-Regular " .82 ExtendFont TeXBase1Encoding ReEncodeFont " <8r.enc <qplr.pfb
+pplr8y TeXGyrePagella-Regular " TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplr.pfb
+pplr8yn TeXGyrePagella-Regular " .82 ExtendFont TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplr.pfb
+pplr8z TeXGyrePagella-Regular " XL2encoding ReEncodeFont " <xl2.enc <qplr.pfb
+pplri8g TeXGyrePagella-Italic " groffencoding ReEncodeFont " <groff.enc <qplri.pfb
+pplri8r TeXGyrePagella-Italic " TeXBase1Encoding ReEncodeFont " <8r.enc <qplri.pfb
+pplri8y TeXGyrePagella-Italic " TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplri.pfb
+pplri8z TeXGyrePagella-Italic " XL2encoding ReEncodeFont " <xl2.enc <qplri.pfb
+pplro8r TeXGyrePagella-Regular " .167 SlantFont TeXBase1Encoding ReEncodeFont " <8r.enc <qplr.pfb
+pplro8y TeXGyrePagella-Regular " .167 SlantFont TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplr.pfb
+pplrr8re TeXGyrePagella-Regular " 1.2 ExtendFont TeXBase1Encoding ReEncodeFont " <8r.enc <qplr.pfb
+pplrr8ye TeXGyrePagella-Regular " 1.2 ExtendFont TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplr.pfb
+pplru8r TeXGyrePagella-Italic " -.1763 SlantFont TeXBase1Encoding ReEncodeFont " <8r.enc <qplri.pfb
+pplru8y TeXGyrePagella-Italic " -.1763 SlantFont TeXnANSIEncoding ReEncodeFont " <texnansi.enc <qplri.pfb
+rpplb TeXGyrePagella-Bold " StandardEncoding ReEncodeFont " <8a.enc <qplb.pfb
+rpplbi TeXGyrePagella-BoldItalic " StandardEncoding ReEncodeFont " <8a.enc <qplbi.pfb
+rpplbu TeXGyrePagella-BoldItalic " -.1763 SlantFont StandardEncoding ReEncodeFont " <8a.enc <qplbi.pfb
+rpplr TeXGyrePagella-Regular " StandardEncoding ReEncodeFont " <8a.enc <qplr.pfb
+rpplri TeXGyrePagella-Italic " StandardEncoding ReEncodeFont " <8a.enc <qplri.pfb
+rpplro TeXGyrePagella-Regular " .167 SlantFont StandardEncoding ReEncodeFont " <8a.enc <qplr.pfb
+rpplrre TeXGyrePagella-Regular " 1.2 ExtendFont StandardEncoding ReEncodeFont " <8a.enc <qplr.pfb
+rpplrrn TeXGyrePagella-Regular " .82 ExtendFont StandardEncoding ReEncodeFont " <8a.enc <qplr.pfb
+rpplru TeXGyrePagella-Italic " -.1763 SlantFont StandardEncoding ReEncodeFont " <8a.enc <qplri.pfb

@@ -1,0 +1,309 @@
+\section{Supporting characterization and verification}
+\label{app:g-support}
+\subsection{Ranked Reference C extraction branches}\label{app:g-pex-ranked}
+\begin{table}[htbp]\centering\small
+\begin{minipage}[t]{.49\linewidth}\centering
+\caption{Largest extracted capacitors. Each row is an individual branch.}
+\begin{tabular}{rllr}\toprule
+Rank & SPICE & Net pair & fF\\\midrule
+\input{generated/final_top_cap}\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\caption{Largest individual resistance branches, ranked by value.}
+\label{tab:pex-branches}
+\begin{tabular}{rllr}\toprule
+Rank & SPICE & Net family & $\Omega$\\\midrule
+\input{generated/final_top_res}\end{tabular}
+\end{minipage}
+\end{table}
+\FloatBarrier
+
+\subsection{Reference C coupling totals and node inventory}\label{app:g-pex-inventory}
+\input{sections/pex_numeric_tables}
+\clearpage
+\FloatBarrier
+
+\subsection{OTA08-RB nominal performance and electrical comparisons}\label{app:g-rb-electrical}
+\paragraph{Qualified OTA08-RB performance and compact Candidate 3 comparison}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.86\linewidth]{figures/closure/nominal-bode.pdf}
+\caption{Matched nominal schematic and OTA08-RB distributed-RC open-loop traces at 2 and 4 pF.
+Markers show measured unity crossings.}
+\end{figure}
+\begin{table}[htbp]\centering
+\caption{Nominal OTA08-RB operating point by functional group. Geometry is
+unit width and length in µm and group multiplicity. Total width and effective
+$W/L$ share one column. $I_D$ sums physical units. Voltages and saturation
+margin are the minimum to maximum local ranges in V. Gate drive means NMOS
+$V_{GS}$ or PMOS $V_{SG}$. The threshold uses the model's printed convention.
+All physical units conduct on the saturation side.}
+\label{tab:g-rb-op}{\scriptsize\setlength{\tabcolsep}{2pt}\input{generated/closure-nominal}}
+\end{table}
+At SS, 125\,$^\circ$C, 1.98\,V and 4\,pF the device-only, capacitance-only and RC phase margins are $60.144^\circ$, $54.556^\circ$ and $54.537^\circ$. The comparison identifies added capacitance as the major loss at this operating point. The original 60-degree envelope criterion was missed in 90 of 405 RC cases, including 12 room-temperature points. Since the specification covers a continuous load range and the observed reduction also occurs at intermediate loads, the designer revised the envelope floor to 54 degrees. The TT, 27\,$^\circ$C, 1.80\,V, 2\,pF reference still requires 60 degrees and achieved $66.709^\circ$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\linewidth]{figures/closure/selected-rc-pm-load.pdf}
+\caption{Distributed-RC phase margin using every recorded unity crossing. The original and revised limits are shown against measured PVT/load points.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/closure/selected-rc-hot-settling.pdf}
+\caption{Measured 10\,mV follower step at the three hot intermediate-load cases and the worst-PM 4\,pF case. Sign normalization overlays rising and falling edge errors relative to the final value.}
+\end{figure}
+
+All eight recorded follower configurations settled in the measured window. The worst-PM case showed up to 16.80\% overshoot and 4.720\,\si{\micro\second} settling to $\pm10$\,\si{\micro\volt}. No sustained oscillation was observed in those traces. At nominal 2/4\,pF the 300\,mV average rising/falling slew was 0.156/0.254 and 0.162/0.250\,V/\si{\micro\second}. Input-referred noise integrated from 1\,Hz to 1\,MHz was 156.44/156.64\,\si{\micro\volt} RMS. For the ideal bias sink, nominal 4\,pF PSRR improved from 98.83 to 101.47\,dB at 1\,kHz and fell from 82.83 to 69.03\,dB at 100\,kHz. At 1\,MHz it fell from 44.89 to 37.31\,dB. The matched supply-injection measurements use $-20\log_{10}|V_\mathrm{out}/V_{DD}|$. The extracted bandwidth and rejection losses matter for integration.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.83\linewidth]{figures/closure/selected-rc-nominal-psrr.pdf}
+\caption{Nominal unity-follower PSRR with the ideal 500\,nA reference sink. Open markers are matched historical Reference C points. The comparison excludes a physical bias generator.}
+\end{figure}
+
+\FloatBarrier
+
+\begin{table}[htbp]\centering\small
+\caption{Nominal OTA08-RB follower measurements at 2 and 4 pF.}
+\begin{tabular}{lrr}\toprule
+Measurement & 2 pF & 4 pF\\\midrule
+Input / output noise, 1 Hz--1 MHz (µV RMS) & 156.44 / 118.08 & 156.64 / 122.58\\
+Rise / fall slew, 300 mV (V/µs) & 0.156 / 0.254 & 0.162 / 0.250\\
+Rise / fall settling, 10 mV to $\pm$10 µV (µs) & 2.329 / 2.340 & 3.199 / 3.200\\
+\bottomrule\end{tabular}
+\end{table}
+
+At the matched nominal OTA08-RB 2 pF fixture, PSRR at 1 / 100 / 1000 kHz
+was 101.47 / 69.08 / 36.43 dB. The corresponding 4 pF values were
+101.47 / 69.03 / 37.31 dB. Relative to Reference C, nominal 2/4 pF UGF
+fell from 803/764 to 443/433 kHz at this stage.
+\FloatBarrier
+
+\subsection{Reference C statistical characterization}\label{app:g-reference-stat}
+\paragraph{Historical Reference C statistical characterization}
+\label{sec:stat-c}
+\engquestion{Does the extracted OTA retain its stability margins under process and mismatch variation?}
+
+Deterministic corners check prescribed combinations of model
+parameters, supply and temperature. They do not sample the spread
+of fabricated devices. The combined statistical library supplies
+random global and local model perturbations. The comparison below
+tests the extracted circuit within that library's scope.
+
+The qualified combined process and mismatch campaign used 300 draws
+per combination of 1.62, 1.80 and 1.98\,V and $-40$, 27 and
+125\,\si{\degreeCelsius} for each of C-schematic and unmodified
+C-RC. Each realization evaluated both 2 and 4\,pF. The archive has
+2700 draws per view and 10800 load measurements with zero simulation
+failures. The extracted view includes all 52 connected dummies.
+The pilot checked seed reproducibility and statistical treatment of
+expanded units. Cross-view distributions use independent seeds because
+the instance-level random assignments have no established one-to-one
+mapping. Interconnect parasitics remain nominal and fixed. In the
+installed ngspice/PDK configuration, relative \texttt{GAUSS}
+perturbations around zero leave the MIM area-density and xhigh-poly
+sheet process terms fixed. Other enabled variation terms still apply.
+The model does not add a measured spatial gradient or interconnect
+process distribution \cite{ngspice47statistical,skywater_sky130}.
+
+\begin{table}[htbp]\centering
+\caption{Nominal 4\,pF statistical comparison, 300 draws at 1.8\,V and 27\,\si{\degreeCelsius}. Complete condition-level distributions are retained in the data archive.}
+\begin{tabular}{lrr}\toprule
+Metric & C-schematic mean $\pm$ SD & C-RC mean $\pm$ SD\\\midrule
+Input-referred offset (\si{\micro\volt}) & $105\pm1233$ & $-67\pm1134$\\
+Gain (dB) & $90.045\pm0.078$ & $90.398\pm0.084$\\
+UGF (MHz) & $0.876\pm0.093$ & $0.832\pm0.082$\\
+PM (degrees) & $77.59\pm1.20$ & $76.64\pm1.20$\\
+GM (dB) & $20.23\pm0.70$ & $17.79\pm0.59$\\
+Quiescent current (\si{\micro\ampere}) & $4.004\pm0.246$ & $4.034\pm0.231$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\finalfigure{editorial-histograms.pdf}{Nominal 1.80 V and 27 degrees Celsius, 4 pF, using the combined statistical library. Each plotted view uses 300 combined process and mismatch draws with its own seed stream.}{fig:mc-c}
+
+Each histogram counts draws in an interval. Three times the sample
+standard deviation describes spread around the mean. It is not a
+hard error bound or even a fixed population percentile without
+distribution assumptions.
+
+There were no gain or PM misses in either historical view. C-schematic
+minimum GM was 10.738\,dB. C-RC minimum GM was 8.850\,dB, and
+133 measurements missed 10\,dB. Every miss occurred at
+$-40$\,\si{\degreeCelsius} and 2\,pF, with 36, 43 and 54 misses
+out of 300 at 1.62, 1.80 and 1.98\,V. Thresholds of 6, 8, 9 and
+10\,dB give 0, 0, 7 and 133 misses, respectively. A per-cell
+two-sided 95\% Wilson interval for zero misses in 300 has an upper
+bound of about 1.26\%. This follows from the Wilson score equation
+with zero observed failures and independent draws within the cell
+\cite{wilson1927,nistWilsonProportions}. Paired loads are not independent.
+An empirical zero count provides no guaranteed yield. The combined
+library with statistical switches off gives 12.73\,dB nominal
+2\,pF RC gain margin, compared with 15.10\,dB in the discrete
+typical-corner bench. Both the library baseline and the statistical
+spread contribute to differences between the campaigns.
+
+Higher transconductance and crossover frequency can leave more
+gain at a high-frequency phase crossing. In the exact replay of
+worst draw 812018, the output-stage
+NMOS had $g_m=74.65$\,\si{\micro\siemens}, compared with
+63.32\,\si{\micro\siemens} for the same-condition passing
+control. Positive-bank input $g_m$ was 6.41 versus
+5.46\,\si{\micro\siemens} and UGF was 1.398 versus 1.046\,MHz.
+As a secondary diagnostic, the archived fit moved from
+$-1.99/+8.98$\,MHz to $-2.30/+7.81$\,MHz. The fast fitted
+roots cannot be assigned uniquely to individual devices.
+
+\input{sections/editorial_stat_table}
+
+\clearpage
+\FloatBarrier
+
+\subsection{Historical decisions and follower counterexample}\label{app:g-historical-accept}
+\paragraph{Historical OTA08-RB decision}
+\textbf{OTA08-RB passes every mandatory gate.} This decision covers the
+frozen 6 by 16 layout, the tested PVT and load envelope and the paired-load
+combined statistical campaign. The earlier 8 dB GM allowance and approximately
+750 kHz bandwidth objective belong to historical v0.7 Reference C.
+
+\begin{table}[htbp]\centering\small
+\caption{Final OTA08-RB compliance. The 2 pF nominal reference is TT,
+27\,$^\circ$C and 1.80 V. Statistical minima use 2,700 distinct draws.}
+\label{tab:ota08-rb-compliance}
+\begin{tabularx}{\linewidth}{@{}lXXl@{}}\toprule
+Measure & Criterion & Measured & Decision\\\midrule
+Gain & $\ge 80$ dB & 85.629 dB PVT / 86.804 dB MC min. & Pass\\
+Nominal PM & $\ge 60^\circ$ & $66.709^\circ$ at 2 pF & Pass\\
+Envelope PM & $\ge 54^\circ$ & $54.537^\circ$ PVT / $55.957^\circ$ MC min. & Pass\\
+Gain margin & $\ge 10$ dB & 15.796 dB PVT / 13.553 dB MC min. & Pass\\
+Historical per-cell offset & $|\mu|+3\sigma\le5$ mV & 2.962 mV worst condition & Pass\\
+Physical headroom & $\ge100$ mV & 109.418 mV PVT / 144.535 mV MC min. & Pass\\
+Model saturation & $|V_{DS}|-|V_{DSAT}|>0$ & +18.656 mV PVT / +46.207 mV MC min. & Pass\\
+Nominal UGF & 500--750 kHz preferred & 442.63 / 432.55 kHz at 2 / 4 pF & Preference unmet\\
+\bottomrule\end{tabularx}
+\end{table}
+The scoped 75 mV tail exception was unused. The original 60-degree envelope
+missed 90 of 405 extracted cases. \Cref{sec:final-segmented-qualification}
+retains those misses and the measured bandwidth, rejection and transient trade-offs.
+
+\subsection{Historical Reference C acceptance context}
+\paragraph{Historical offset objective.}
+The original approximately 3\,mV objective at $3\sigma$ was not
+fully achieved. For the nominal 4\,pF populations,
+C-schematic has mean $+0.105$\,mV and $3\sigma=3.699$\,mV;
+C-RC has mean $-0.067$\,mV and $3\sigma=3.403$\,mV.
+The largest observed C-RC condition-level spread is about
+3.766\,mV at $-40^\circ$C and 1.80\,V. The largest C-schematic
+condition-level spread is 3.809\,mV at 27\,\si{\degreeCelsius}
+and 1.98\,V. These spreads describe the sampled distributions.
+They are distinct from the means and from the observed extrema.
+The designer's GM and bandwidth allowances leave the offset
+objective visible. Further area and matching improvements may
+reduce random offset, at a cost in gate capacitance and bandwidth.
+Calibration or chopping could address offset in an application with
+room for extra circuitry and switching artifacts. Those options were
+outside the evaluated circuit.
+
+\subsection{Historical follower replay and feedback counterexample}
+\label{sec:follower-replay}
+\engquestion{Do the samples that miss the 10 dB gain-margin target cause unacceptable follower behavior?}
+
+Replay measures the follower transient directly. A small reduction
+in archived differential-drive GM alone does not establish how much
+the output will ring or overshoot in the connected circuit.
+The tested configurations included low-margin draws and passing controls.
+
+The archive contains 61 primary follower configurations on 15 saved
+realizations, including every sub-9\,dB draw, plus 12 auxiliary
+runs. Replays exercised 2, 3 and 4\,pF, source resistances from
+100\,$\Omega$ to 100\,k$\Omega$, matched feedback-source resistance
+and finite 100\,k$\Omega$/1\,M$\Omega$ bias-source impedances in
+selected cases. Among replayed failing draws, the largest small- and
+large-step overshoots were 1.53\% and 3.94\%. Maximum corresponding
+10\,\si{\micro\volt} settling times were 1.557 and
+8.506\,\si{\micro\second}. Passing controls reached 6.49\% and
+4.68\%, with 1.536 and 8.600\,\si{\micro\second} settling.
+Overshoot is measured beyond the estimated final level relative to
+the completed step. Settling uses the last threshold departure,
+interpolating departures between recorded samples. This measures
+settling relative to final output and excludes static offset.
+No sustained oscillation was observed in the simulated dwell.
+
+A separate external feedback stress fixture with factor about 3.984
+gave a series-injection voltage-return estimate near 8\,dB, PM about
+$39.3^\circ$, 13.61\,dB closed-loop peaking and roughly 72\%
+small-step overshoot. Series voltage injection estimates loop gain
+under impedance conditions discussed by Middlebrook
+\cite{middlebrook1975loop}. The return measurement in that fixture
+differs from archived OTA differential-drive GM. The example rules
+out transferring the waiver to arbitrary feedback or bias networks.
+
+\input{sections/measurement_variants}
+\finalfigure{editorial-replays-normalized.pdf}{Separate responses from saved worst-GM draw 812018 at 2 pF. Left is the unity follower with a 100 $\Omega$ input source. Right is the separate external feedback stress, with $\beta\simeq3.984$. The same 10 mV input step produces completed output steps of 10.00 mV and 2.51 mV, respectively. Both panels use the same normalized axis, with initial output at 0 percent and final output at 100 percent.}{fig:follower}
+\FloatBarrier
+
+\subsection{OTA08-RB combined Monte Carlo evidence}\label{app:g-rb-mc}
+\paragraph{Archived OTA08-RB Monte Carlo coverage}
+The combined process and mismatch study used 300 draws at each of nine voltage and temperature conditions.
+Each draw was evaluated at both load endpoints. The extracted and schematic seed streams are separate.
+The result is a finite-sample model check. Interconnect parasitics were fixed across draws.
+
+\begin{table}[htbp]\centering\small
+\caption{Extracted offset statistics in mV. Each load uses the same matched 300 draws per condition.
+The displayed signed mean and sample standard deviation are at 2\,pF.}
+\begin{tabular}{rrrrr}\toprule
+$T$ ($^\circ$C) & $V_{DD}$ (V) & Mean & $\sigma$ & $|\mu|+3\sigma$ at 2 / 4\,pF\\\midrule
+-40 & 1.62 & +0.182 & 0.875 & 2.808 / 2.808\\
+-40 & 1.80 & +0.151 & 0.937 & 2.962 / 2.962\\
+-40 & 1.98 & +0.170 & 0.910 & 2.901 / 2.901\\
+27 & 1.62 & +0.142 & 0.813 & 2.581 / 2.581\\
+27 & 1.80 & +0.164 & 0.840 & 2.684 / 2.684\\
+27 & 1.98 & +0.108 & 0.847 & 2.648 / 2.648\\
+125 & 1.62 & +0.225 & 0.819 & 2.681 / 2.681\\
+125 & 1.80 & +0.024 & 0.823 & 2.492 / 2.492\\
+125 & 1.98 & +0.119 & 0.867 & 2.719 / 2.719\\
+\bottomrule\end{tabular}
+\end{table}
+
+There were zero missing draws and zero mandatory misses. The largest offset bound is 2.962\,mV at -40~$^\circ$C, 1.80\,V and 4\,pF. The minimum statistical phase margin was 55.957 degrees (125~$^\circ$C, 1.62~V, seed 816028, 4\,pF). The minimum statistical gain margin was 13.553\,dB (-40~$^\circ$C, 1.62~V, seed 810175, 2\,pF). The minimum statistical gain was 86.804\,dB (125~$^\circ$C, 1.62~V, seed 816145, 4\,pF).
+
+The minimum physical headroom was 144.535\,mV on \texttt{x87} (-40~$^\circ$C, 1.62~V, seed 810175). The minimum model saturation margin was 46.207\,mV on \texttt{x87} (-40~$^\circ$C, 1.62~V, seed 810175). Full simultaneous device rows and seeds are retained in the evidence. The deterministic cold SNFP tail also passed the ordinary 100\,mV floor, with 109.418\,mV physical headroom and 18.656\,mV model saturation margin. The authorized tail-only 75\,mV exception was available at that one corner. No tested device required it.
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{figures/closure/mc-distributions.pdf}
+\caption{Historical OTA08-RB extracted process and mismatch distributions.
+Each load evaluates the same 2,700 draws across nine voltage/temperature
+cells. The historical envelope limits were gain $\ge80$ dB, PM $\ge54^\circ$
+and GM $\ge10$ dB, with conditional offset $|\mu|+3\sigma\le5$ mV.
+Selected Candidate 3 instead uses pooled signed offsets from 2,700
+distinct draws per paired load with strict $|\mu|+3\sigma<5$ mV
+(\cref{sec:compact-pooled-mc,tab:ota08-compliance}).
+Fixed extracted interconnect and ideal bias limit transfer to hardware.}
+\end{figure}
+\FloatBarrier
+
+\subsection{Candidate 3 condition-level offset diagnostics}\label{app:g-compact-offset}
+\begin{table}[htbp]\centering\small
+\caption{Conditional offset diagnostics in mV, 300 paired draws per cell.
+The largest bound is about 2.9184 mV. These cells do not define acceptance.}
+\label{tab:g-compact-offset}\input{generated/compact-offset}
+\end{table}
+\FloatBarrier
+
+\subsection{Candidate 3 electrical distributions}\label{app:g-compact-mc}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.88\linewidth]{figures/closure/compact-mc.pdf}
+\caption{Candidate 3 electrical distributions over all 2,700 paired draws.
+Each curve contains the full pool at its load.}
+\label{fig:g-compact-mc}
+\end{figure}
+\FloatBarrier
+
+\subsection{Candidate 3 follower replay metrics}\label{app:g-compact-follower}
+\begin{table}[htbp]\centering
+\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Rising/falling results from the four follower configurations.
+Settling uses the last exit from the $\pm10$ µV band around measured
+output plateau. Tracking compares plateau with input. Tail p-p uses 500 ns.}
+\label{tab:g-compact-follower}\input{generated/compact-follower}
+\end{table}
+\FloatBarrier
+
