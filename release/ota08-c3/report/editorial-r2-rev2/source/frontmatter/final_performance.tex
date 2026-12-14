@@ -1,0 +1,36 @@
+\section*{Selected implementation at a glance}
+\phantomsection
+\addcontentsline{toc}{section}{Selected implementation at a glance}
+Revision A sizing led to the Revision B layout and Reference C refinement, followed by a headroom redesign (OTA08-RB) and routing compaction (OTA08-C3).
+
+\begin{table}[!ht]\centering\small
+\caption{Selected C3-RC. Nominal TT, 27 °C, 1.80 V, 0.60 V input bias and ideal 500 nA sink. Paired nominal values are at 2/4 pF.}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Metric & Target or scope & Nominal & Det. min. & MC min.\\\midrule
+Gain (dB) & $\ge80$ & 89.131 / 89.131 & 85.647 & 86.781\\
+UGF (kHz) & 500--750 preferred & 451.264 / 441.621 & 363.590 & 308.950\\
+PM ($^\circ$) & 45 min.; 60 target and nom. 2 pF & 69.418 / 62.902 & 57.293 & 58.665\\
+GM (dB) & $\ge10$ & 20.129 / 21.747 & 16.861 & 14.097\\
+Drain headroom (mV) & $\ge100$ & 492.069 & 109.586 & 146.162\\
+Model margin (mV) & $>0$ & 391.824 & 18.779 & 48.273\\
+Current ($\mu$A) & Supply & 4.004 & -- & --\\
+\midrule
+Offset ($\mu+3\sigma$) & $<5$ mV & \multicolumn{3}{r}{2.729228 mV, 2,700 draws}\\
+Footprint & Routed GDS & \multicolumn{3}{r}{104.40 $\times$ 78.17 $\mu$m; 8,160.95 $\mu$m$^2$}\\
+Area change & vs.\ OTA08-RB & \multicolumn{3}{r}{$-20.13\%$}\\
+Nominal slew (V/$\mu$s) & 4 pF, finite-impedance follower$^\dagger$ & \multicolumn{3}{r}{0.172 rise / 0.268 fall}\\
+Nominal PSRR+ at 1 kHz & 4 pF, finite-impedance follower$^\dagger$ & \multicolumn{3}{r}{101.65 dB}\\
+Input noise ($\mu$V RMS) & 1 Hz--1 MHz, 2/4 pF & \multicolumn{3}{r}{150.573/150.732}\\
+\bottomrule
+\end{tabular}
+
+\smallskip\footnotesize $^\dagger$Post-layout unity-gain follower with a 100 k$\Omega$ input-source resistance and a 100 $\Omega$ feedback-path resistance (see \cref{sec:finite-follower}).
+\end{table}
+
+Electrical qualification passed 45 DC conditions, 405 deterministic AC cases and 2,700 Monte Carlo draws evaluated at both loads.
+
+\textbf{Released for public engineering review. Physical release remains on hold pending disposition of two supplemental MIM DRC markers.}
+
+See the \hyperref[fig:closure-schematic]{selected schematic}, \hyperref[fig:compact-c3-full]{annotated GDS}, and \cref{tab:ota08-compliance} for the electrical decision and scope.
+\clearpage

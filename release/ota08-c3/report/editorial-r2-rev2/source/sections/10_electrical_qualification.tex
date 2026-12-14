@@ -1,0 +1,102 @@
+\section{Post-Layout Characterization}\label{sec:compact-electrical}
+\subsection{Coverage and revision boundaries}
+
+The deterministic domain combines five process corners, three supplies and three temperatures for 45 DC conditions. Nine loads from 2 to 4 pF in 0.25 pF steps give 405 AC cases. Combined process-and-mismatch Monte Carlo uses 300 independent draws in each of nine supply/temperature cells. Each of the 2,700 distinct draws is evaluated at 2 and 4 pF, giving 5,400 paired endpoints. The extracted parasitics are fixed and bias uses the ideal sink. The MC analyses cover DC and AC, including offset; noise, slew and PSRR use separate fixtures.
+
+\begin{table}[!ht]\centering
+\caption{Selected OTA08-C3 corrected-RC post-layout coverage. Full coverage refers to the sampled domain above.}\label{tab:coverage-matrix}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Analysis & Coverage\\\midrule
+DC operating point, gain, supply current & Full tested PVT and MC\\
+UGF, PM and GM & Full tested PVT/load and paired MC endpoints\\
+Input-referred offset & 2,700 distinct MC draws at paired 2/4 pF; one reported statistic\\
+Slew rate & Selected finite-impedance and targeted conditions; nominal ideal-drive matrix unavailable\\
+Settling and overshoot & Selected critical PVT and MC follower replays\\
+PSRR+ & Selected cases; full PVT/MC PSRR unavailable\\
+Noise & Corrected RC, nominal 2 and 4 pF; no PVT or MC noise\\\bottomrule
+\end{tabularx}
+\end{table}
+Automatic-RC Stage 2C focused measurements use an earlier extraction, including nominal 2/4 pF input noise of 150.554/150.714 $\mu$V RMS and output noise of 112.267/116.968 $\mu$V RMS. The corrected-RC follower gives 150.573/150.732 $\mu$V RMS input-referred and 112.251/116.953 $\mu$V RMS output-referred at 2/4 pF over 1 Hz--1 MHz. The fixture uses an ideal input drive and direct feedback (0 $\Omega$ external series resistance in each path), with noise referred to \texttt{Vsignal}. The \href{https://github.com/GuillaumeMONTI/project_2stage_OTA/tree/main/release/ota08-c3/results/supplemental-nominal-noise}{supplemental noise evidence} includes both spectra and the replay fixture. The \href{\baselinepdf}{original v0.8.0 report} describes the historical campaigns.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.90\linewidth,height=.29\textheight,keepaspectratio]{figures/closure/c3-nominal-noise.pdf}
+\captionof{figure}{Selected C3-RC input- and output-referred noise density at nominal bias. Both curves in each panel use the ideal-drive follower.}\label{fig:c3-nominal-noise}
+\end{minipage}\par\medskip
+\subsection{DC, AC and stability}
+The nominal grouped operating points and limiting cases are in \cref{tab:c3-op,tab:c3-extrema}. The selected RC deck uses a 1.8 pF Miller capacitor and 35 k$\Omega$ series resistor. The cold SNFP point in \cref{tab:cold-recovery} defines the deterministic physical and model margins.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{figures/closure/qualified-schematic.png}
+\captionof{figure}{Frozen OTA08 schematic used for C3; physical segmentation is mapped in the design evidence.}\label{fig:closure-schematic}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.94\linewidth,height=.32\textheight,keepaspectratio]{figures/closure/compact-bode.pdf}
+\captionof{figure}{Saved nominal C3 open-loop response at 2 and 4 pF.}\label{fig:c3-bode}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.94\linewidth,height=.38\textheight,keepaspectratio]{figures/closure/compact-pm.pdf}
+\captionof{figure}{C3 distributed-RC phase margin over the deterministic capacitive load sweep. The 45° line is the design minimum. The 60° line is the preferred target and nominal 2 pF criterion; see \cref{tab:ota08-compliance}.}\label{fig:c3-pm}
+\end{minipage}\par\medskip
+
+
+\subsection{Follower response and slew}
+Four targeted replays cover the deterministic PM/GM limits and two statistical seeds. The 10 and 300 mV follower steps were evaluated in both directions. Settling is measured within $\pm10~\mu$V of the plateau; tracking error uses the driven voltage. No sustained oscillation was observed in the saved windows.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}\centering
+\captionof{table}{Targeted C3 follower replay. Each triplet reports maximum plateau-relative settling, overshoot and magnitude of plateau tracking error separately across both edges. Settling uses the $\pm10~\mu$V plateau band; tracking error uses the driven voltage.}\label{tab:r2-follower}
+\input{generated/editorial-follower}
+\end{minipage}\par\medskip
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/closure/compact-follower.pdf}
+\captionof{figure}{Selected C3 closed-loop replay traces at limiting conditions.}\label{fig:c3-follower}
+\end{minipage}\par\medskip
+
+
+Stage 2C nominal automatic-RC 300 mV slew was 0.158/0.252 V/$\mu$s rise/fall at 2 pF and 0.163/0.248 V/$\mu$s at 4 pF. The selected RC gives nominal 4 pF rise/fall slew of 0.172/0.268 V/$\mu$s with 100 k$\Omega$ drive and 100 $\Omega$ feedback. A nominal ideal-drive endpoint slew matrix was not characterized on this deck.
+
+
+\subsubsection{Finite-impedance follower}\label{sec:finite-follower}
+To investigate extracted input loading and routing asymmetry, the follower was tested with a 100 k$\Omega$ source resistance to the non-inverting input and a 100 $\Omega$ feedback-path resistance from Vout to the inverting input. These external testbench resistances set finite input impedances for the stability, transient and supply-rejection sensitivity tests. The output carries $C_L$. The resistances are separate from the OTA's Miller network and the bias-source diagnostic in \cref{sec:final-psrr}.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{circuitikz}[font=\small]
+\node[op amp, noinv input up] (ota) at (5,1.3) {};
+\draw (0,0) node[ground]{} to[V,l=$V_{\mathrm{sig}}$] (0,2.1)
+  to[R,l=$100~\mathrm{k}\Omega$] (3.4,2.1) -| (ota.+);
+\draw (ota.out) -- ++(1.5,0) coordinate (out) node[above] {$V_{\mathrm{out}}$};
+\draw (out) to[C,l=$C_L$] ++(0,-1.7) node[ground]{};
+\draw (out) -- ++(1,0) |- (6,-1.05) to[R,l_=$100~\Omega$]
+  (3.3,-1.05) |- (ota.-);
+\end{circuitikz}
+\par\smallskip{\small External finite-impedance follower testbench. The ideal 500 nA sink is omitted from the drawing.}
+\end{minipage}\par\medskip
+
+\FloatBarrier
+\subsection{Supply Rejection and Bias-Source Sensitivity}\label{sec:final-psrr}
+The unity-follower measurement reports output supply rejection, $PSRR_+=-20\log_{10}|v_{\mathrm{out,ac}}/v_{\mathrm{DD,ac}}|$. The ideal 500 nA sink has infinite small-signal output resistance, while supply noise can still couple through the OTA. A practical bias source can provide another path for supply disturbances to modulate bias voltage and currents.
+
+A Reference C diagnostic placed 1 M$\Omega$ in parallel with the sink through a voltage reference matched to the solved DC bias-pin voltage. The fixed reference is AC quiet; the tracking reference follows the AC supply. Tracking can reduce PMOS mirror $V_{SG}$ modulation as its source follows VDD. Output resistance, reference tracking and other coupling paths together affect rejection. The diagnostic models do not represent a physical bias generator.
+
+The selected-RC results in \cref{tab:c3-psrr,fig:c3-psrr} use the ideal sink and the external 100 k$\Omega$/100 $\Omega$ follower paths in \cref{sec:finite-follower}. The 1 M$\Omega$ path is absent. The retrospective 40 dB objective at 1 kHz was met in the tested cases; full PVT/MC PSRR was not established. The eight earlier automatic-RC Candidate 3 cases reached a 70.280 dB minimum at 1 kHz.
+
+\input{sections/psrr_bias_fixture}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}\centering\small
+\captionof{table}{Selected-RC PSRR+ at 4 pF in the matched 100 k$\Omega$ drive, 100 $\Omega$ feedback fixture with ideal 500 nA sink.}\label{tab:c3-psrr}
+\input{generated/editorial-psrr}
+\end{minipage}\par\medskip
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/closure/compact-psrr.pdf}
+\captionof{figure}{Matched 4 pF C3 and rollback PSRR+ at nominal bias, with finite drive and feedback impedances.}\label{fig:c3-psrr}
+\end{minipage}\par\medskip
+
+
+\clearpage
+\FloatBarrier
+\subsection{Monte Carlo}
+All 2,700 Monte Carlo samples across voltage and temperature are combined; the largest $\mu+3\sigma$ result over the two load conditions is reported. The same draw identities are evaluated at 2 and 4 pF. The saved statistical campaign covers operating points, AC, current and signed input-referred DC offset.
+\panel{figures/closure/editorial-offset.pdf}{Selected C3 signed offsets at the load giving the larger statistical result.}{fig:c3-offset}
+
+\panel{figures/closure/r2-mc-ac.pdf}{Selected-C3 gain, phase-margin and gain-margin distributions over the same 2,700 draws at each load. Each panel overlays endpoint populations; the loads are paired, not independent samples. The phase-margin guide marks the 45° design minimum; the other guides mark the gain and gain-margin criteria. Each bin counts samples.}{fig:r2-mc-ac}

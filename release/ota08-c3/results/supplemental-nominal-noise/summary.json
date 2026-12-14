@@ -1,0 +1,26 @@
+[
+  {
+    "load_pF": 2,
+    "input_uV_RMS": 150.57287630140002,
+    "output_uV_RMS": 112.2511103633,
+    "earlier_input_uV_RMS": 150.554,
+    "earlier_output_uV_RMS": 112.267,
+    "grid_psd_input_uV_RMS": 149.86956191830478,
+    "grid_psd_output_uV_RMS": 112.25201020799686,
+    "dc_output_V": 0.6001241285651,
+    "dc_supply_A": 4.004077637426e-06,
+    "spectral_points": 1201
+  },
+  {
+    "load_pF": 4,
+    "input_uV_RMS": 150.73244029260002,
+    "output_uV_RMS": 116.9527278907,
+    "earlier_input_uV_RMS": 150.714,
+    "earlier_output_uV_RMS": 116.968,
+    "grid_psd_input_uV_RMS": 149.86956191839897,
+    "grid_psd_output_uV_RMS": 116.95408861681985,
+    "dc_output_V": 0.6001241285651,
+    "dc_supply_A": 4.004077637426e-06,
+    "spectral_points": 1201
+  }
+]

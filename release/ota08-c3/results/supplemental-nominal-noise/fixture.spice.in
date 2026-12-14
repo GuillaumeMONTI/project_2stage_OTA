@@ -1,0 +1,41 @@
+OTA08-C3 nominal corrected-RC noise
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+.include "@MODEL1@"
+.include "@MODEL2@"
+.include "@MODEL3@"
+.include "@MODEL4@"
+.include "@MODEL5@"
+.include "@MODEL6@"
+.include "@MODEL7@"
+.temp 27
+
+.include "@RC@"
+
+
+Vdd VDD 0 dc 1.80 ac 0
+Ibias ibias_500nA 0 500n
+CL Vout 0 @LOAD@p
+X1 VDD ibias_500nA Vout Vin_P Vout 0 ota_2stage_transistor
+Vsignal src 0 dc .6 ac 1
+Vstep large 0 pulse(0 .3 5u 1n 1n 10u 20u)
+Vsmall small 0 pulse(0 .01 5u 1n 1n 10u 20u)
+Vbigsel bigsel 0 0
+Vsmallsel smallsel 0 0
+Bdrive Vin_P 0 v=v(src)+v(bigsel)*v(large)+v(smallsel)*v(small)
+
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+op
+print v(Vout)
+print -i(Vdd)
+noise v(Vout) Vsignal dec 200 1 1Meg
+setplot noise2
+print onoise_total inoise_total
+setplot noise1
+wrdata noise.dat onoise_spectrum inoise_spectrum
+quit
+.endc
+.end

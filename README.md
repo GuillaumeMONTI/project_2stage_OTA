@@ -4,13 +4,13 @@
 
 ## PDF Report
 
-### [Open the interactive PDF report](https://guillaumemonti.github.io/project_2stage_OTA/release/ota08-c3/report/OTA08-C3_editorial-r2-rev1.pdf)
+### [Open the interactive PDF report](https://guillaumemonti.github.io/project_2stage_OTA/release/ota08-c3/report/OTA08-C3_editorial-r2-rev2.pdf)
 
-[View the PDF file on GitHub](release/ota08-c3/report/OTA08-C3_editorial-r2-rev1.pdf)
+[View the PDF file on GitHub](release/ota08-c3/report/OTA08-C3_editorial-r2-rev2.pdf)
 
 The interactive version is recommended because internal section, figure, table, and reference links remain clickable.
 
-[Original v0.8.0 report](release/ota08-c3/report/OTA08-C3_public.pdf) · [Frozen Stage 2H checkpoint](release/ota08-c3/report/report_project_2stage_OTA.pdf) · [Design and qualification package](release/ota08-c3/README.md) · [Saved-data replay](release/ota08-c3/release/REPRODUCIBILITY.md)
+[Editorial R2 rev1](release/ota08-c3/report/OTA08-C3_editorial-r2-rev1.pdf) · [Original v0.8.0 report](release/ota08-c3/report/OTA08-C3_public.pdf) · [Frozen Stage 2H checkpoint](release/ota08-c3/report/report_project_2stage_OTA.pdf) · [Design and qualification package](release/ota08-c3/README.md) · [Saved-data replay](release/ota08-c3/release/REPRODUCIBILITY.md)
 
 | Frozen OTA08-C3 schematic | Selected Candidate 3 GDS |
 |---|---|
@@ -28,6 +28,7 @@ Nominal results use TT, 27 °C, 1.8 V, 0.60 V input DC and an ideal 500 nA sink.
 | Phase margin | 69.418° | 57.293° | 58.665° |
 | Gain margin | — | 16.861 dB | 14.097 dB |
 | Unity-gain frequency | 451.264 kHz | — | — |
+| Nominal input noise, 2/4 pF (1 Hz–1 MHz) | 150.573 / 150.732 µV RMS | — | — |
 | Quiescent current | 4.004 µA | — | — |
 | Pooled signed offset bound, abs(mean) + 3σ | — | — | 2.729228 mV at each load |
 
