@@ -1,0 +1,152 @@
+\section{First-Order Design}\label{sec:first-order}
+\subsection{Bias-current budget}
+The diode-connected reference fixes the PMOS mirror bias. At balanced input, equal first-stage branch currents share the tail current. The output mirror ratio $N$ is set by the output-stage transconductance requirement.
+\begin{align*}
+I_{\mathrm{ref}} &=500~\mathrm{nA}, &
+I_{\mathrm{PTAIL1}}&\approx I_{\mathrm{ref}},\\
+|I_{\mathrm{PDIFF,N/P}}| &\approx I_{\mathrm{ref}}/2=250~\mathrm{nA}
+  \quad\text{per side},&
+I_{\mathrm{PTAIL2}}&\approx NI_{\mathrm{ref}} .
+\end{align*}
+
+\subsection{Input transconductance}
+The input pair targets $g_m/|I_D|=20$ V$^{-1}$ to obtain the required transconductance at low branch current. The nominal sizing lookup confirms a nearby device operating point \cite{silveira1996gmid}.
+\[
+\boxed{g_{m1}\approx (g_m/|I_D|)\,|I_{\mathrm{PDIFF}}|
+ =(20~\mathrm V^{-1})(250~\mathrm{nA})=5.0~\mu\mathrm S}
+\]
+
+\subsection{Miller capacitor}
+With separated poles and a dominant-pole unity crossing, \(f_u\approx g_{m1}/(2\pi C_M)\) \cite[lecture 23]{allen2016twostage}. The initial target is 1 MHz.
+\[
+C_M\approx\frac{g_{m1}}{2\pi f_u}
+=\frac{5.0~\mu\mathrm S}{2\pi(1.0~\mathrm{MHz})}
+=0.796~\mathrm{pF},
+\qquad \boxed{C_{M,\mathrm{ideal}}=0.8~\mathrm{pF}}.
+\]
+The SKY130 MIM uses metal electrodes separated by an intentional dielectric. It was selected to avoid using a MOS capacitor structure at the compensation node, where bias-dependent semiconductor capacitance and junction parasitics can affect extracted loading. This is a design motivation, with no measured NCAP comparison; MIM substrate and interconnect parasitics remain. The Xschem symbol displays a nominal geometry calculation, while simulation uses the SKY130 PDK model. The Revision A square capacitor is dimensioned in \cref{sec:revision-a-passives}. \cite{sky130_device_details_editorial}
+
+\subsection{Output transconductance and phase margin}
+Before including the feedforward zero and other lags, the two-pole approximation gives
+\[
+PM\approx90^\circ-\arctan\!\left(\frac{\omega_u}{\omega_{p2}}\right),
+\qquad \omega_u\approx\frac{g_{m1}}{C_M},\qquad
+\omega_{p2}\approx\frac{g_{m2}}{C_L}.
+\]
+Thus $PM\ge60^\circ$ requires $\omega_{p2}/\omega_u\ge1/\tan30^\circ=\sqrt3$ within this approximation. A separation of 2.2, consistent with Allen's separated-root sizing guidance, gives about $65.6^\circ$ before other phase lags. At the maximum load,
+\[
+g_{m2}\gtrsim 2.2g_{m1}\frac{C_L}{C_M}
+  =2.2(5.0~\mu\mathrm S)\frac{4.0~\mathrm{pF}}{0.8~\mathrm{pF}}
+  =55~\mu\mathrm S .
+\]
+The approximate design range is 55--60 $\mu$S. The reconstructed lookup gives 54.395 $\mu$S; the archived ideal model uses 54.4 $\mu$S. \cite[lecture 23, pp.~23-7--23-10]{allen2016twostage}
+
+\subsection{Output bias ratio and slew estimate}
+A 4-unit output mirror would require higher transconductance efficiency at the same $g_{m2}$. The 6-unit choice trades 1 $\mu$A of additional output bias for lower required efficiency and fits the nominal lookup.
+\begin{align*}
+N=4:\quad I_{\mathrm{PTAIL2}}&=2.0~\mu\mathrm A,&
+g_{m2}/|I_D|&\approx55~\mu\mathrm S/(2.0~\mu\mathrm A)=27.5~\mathrm V^{-1},\\
+N=6:\quad I_{\mathrm{PTAIL2}}&=3.0~\mu\mathrm A,&
+g_{m2}/|I_D|&\approx55~\mu\mathrm S/(3.0~\mu\mathrm A)=18.3~\mathrm V^{-1}.
+\end{align*}
+\[
+\boxed{\mathrm{PTAIL}_{0:1:2}=1:1:6},
+\qquad
+\boxed{SR_{C_M}\approx\frac{I_{\mathrm{PTAIL1}}}{C_M}
+=\frac{0.500~\mu\mathrm A}{0.800~\mathrm{pF}}
+=0.625~\mathrm{V}/\mu\mathrm s}.
+\]
+\[
+I_{\mathrm{total,ideal}}=I_{\mathrm{ref}}+I_{\mathrm{PTAIL1}}+I_{\mathrm{PTAIL2}}
+=0.5+0.5+3.0=4.0~\mu\mathrm A.
+\]
+This is the nominal mirror-ratio estimate. The slew estimate assumes the full tail current charges $C_M$. Current steering, output-stage current, $C_L$ and step direction also affect the measured slew.
+
+\subsection{Device lookup and unit dimensions}
+The starting $g_m/|I_D|$, $|I_D|/W$ and intrinsic-gain data come from the preceding \href{https://github.com/GuillaumeMONTI/project_carac_sky130A}{project\_carac\_sky130A characterization}. The TT, 27 °C gate sweeps use a 10 $\mu$m reference width, with $V_{DS}=+0.9$ V for NMOS and $V_{SD}=+0.9$ V for PMOS. At the chosen length and efficiency, the current-density estimate is $J=|I_D|/W$ and $W=|I_D|/J$. Narrow-device effects and actual circuit drain bias are checked in the transistor-level design. \cite{silveira1996gmid}
+
+\subsubsection{PMOS input pair}
+\begin{align*}
+|I_D|&=250~\mathrm{nA},\quad L=1~\mu\mathrm m,\quad
+g_m/|I_D|=19.91~\mathrm V^{-1},\quad J=2.8096~\mathrm{nA}/\mu\mathrm m,\\
+W_{\mathrm{calc}}&=\frac{250~\mathrm{nA}}{2.8096~\mathrm{nA}/\mu\mathrm m}
+=88.98~\mu\mathrm m,\qquad
+\boxed{(W,L,m)=(7.4~\mu\mathrm m,\ 1~\mu\mathrm m,\ 12)\ \text{per side}}.
+\end{align*}
+The implemented total width is 88.8 $\mu$m per side. At comparable efficiency, $L=2~\mu$m gives $J=0.956$ nA/$\mu$m and requires about 262 $\mu$m. The intrinsic gain would rise from 478 to 924 in the lookup, at the cost of much greater area.
+
+\subsubsection{Precision NMOS load}
+\begin{align*}
+|I_D|&=0.250~\mu\mathrm A,\quad L=1~\mu\mathrm m,\quad
+g_m/|I_D|\approx15~\mathrm V^{-1},\quad J=1.764~\mu\mathrm A/\mu\mathrm m,\\
+W_{\mathrm{calc}}&=\frac{0.250~\mu\mathrm A}{1.764~\mu\mathrm A/\mu\mathrm m}
+=0.142~\mu\mathrm m,\qquad
+\boxed{(W,L,m)_{\mathrm{initial}}=(0.42~\mu\mathrm m,\ 1~\mu\mathrm m,\ 1)},\\
+J_{\mathrm{floor}}&=\frac{0.250~\mu\mathrm A}{0.42~\mu\mathrm m}
+\approx0.595~\mu\mathrm A/\mu\mathrm m,\qquad
+(g_m/|I_D|)_{\mathrm{interp}}\approx19.35~\mathrm V^{-1}.
+\end{align*}
+The installed NMOS generator sets a 0.42 $\mu$m minimum width. The revised current density therefore sets the starting efficiency rather than the original 15 V$^{-1}$ aim.
+
+\begin{table}[!htbp]\centering
+\caption{First-order sizing summary. Width is per unit; current is per listed group or input side.}\label{tab:r2-initial-sizing}
+\begin{tabular}{lrrrrr}\toprule
+Group & $|I_D|$ ($\mu$A) & $g_m/|I_D|$ (V$^{-1}$) & $W$ ($\mu$m) & $L$ ($\mu$m) & $m$\\\midrule
+PDIFF, each side&0.250&19.91&7.4&1&12\\
+NLOAD\_0/1, each&0.250&19.35&0.42&1&1\\
+NLOAD\_2&3.000&18.15&3.58&1&1\\
+PTAIL\_0/1, each&0.500&14.93&1.76&1&1\\
+PTAIL\_2&3.000&14.93&1.76&1&6\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Output NMOS}
+\begin{align*}
+|I_D|&=3.0~\mu\mathrm A,\quad L=1~\mu\mathrm m,\quad
+g_m/|I_D|=18.15~\mathrm V^{-1},\quad J=0.83721~\mu\mathrm A/\mu\mathrm m,\\
+W_{\mathrm{calc}}&=\frac{3.0~\mu\mathrm A}{0.83721~\mu\mathrm A/\mu\mathrm m}
+=3.583~\mu\mathrm m,\qquad
+\boxed{(W,L,m)_{\mathrm{initial}}\approx(3.58~\mu\mathrm m,\ 1~\mu\mathrm m,\ 1)},\\
+W_{L=2\,\mu\mathrm m}&\approx\frac{3.0~\mu\mathrm A}
+{0.41684~\mu\mathrm A/\mu\mathrm m}=7.20~\mu\mathrm m
+\quad(g_m/|I_D|=18.38~\mathrm V^{-1}).
+\end{align*}
+Intrinsic gains of 213.5 and 217.8 are close at the two lookup points. The circuit-level choice also depends on the capacitance presented to the first stage.
+
+\subsubsection{PMOS bias mirror}
+\begin{align*}
+|I_D|&=0.500~\mu\mathrm A\ \text{per unit},\quad L=1~\mu\mathrm m,\quad
+g_m/|I_D|=14.93~\mathrm V^{-1},\quad J=0.28450~\mu\mathrm A/\mu\mathrm m,\\
+W_{\mathrm{calc}}&=\frac{0.500~\mu\mathrm A}{0.28450~\mu\mathrm A/\mu\mathrm m}
+=1.757~\mu\mathrm m,\qquad
+\boxed{(W,L)=(1.76,\ 1)~\mu\mathrm m,\quad m_{0,1,2}=1,1,6}.
+\end{align*}
+The six output units provide 10.56 $\mu$m total width. \Cref{tab:r2-initial-sizing} separates first-order choices from the later circuit sizing in \cref{tab:final_transistor_sizing}.
+
+
+\subsection{Stage gain and ideal model resistances}
+For each stage, $r_o=1/g_{ds}$ and $R_{\mathrm{out}}=r_{o,p}\parallel r_{o,n}$. Width-scaled lookup conductances reconstruct the first-order estimate. Exact historical scratch calculations were unavailable.
+\begin{align*}
+g_{ds}(W)&=g_{ds,\mathrm{lookup}}\frac{W}{W_{\mathrm{ref}}},\qquad W_{\mathrm{ref}}=10~\mu\mathrm m,\\
+|A_{v1}|&\approx\frac{g_{m1}}{g_{ds,\mathrm{PDIFF}}+g_{ds,\mathrm{NLOAD1}}}
+=\frac{4{,}980~\mathrm{nS}}{(10.412+23.017)~\mathrm{nS}}\approx149.0,\\
+|A_{v2}|&\approx\frac{g_{m2}}{g_{ds,\mathrm{NLOAD2}}+g_{ds,\mathrm{PTAIL2}}}
+=\frac{54{,}395~\mathrm{nS}}{(254.789+100.837)~\mathrm{nS}}\approx153.0 .
+\end{align*}
+\[
+\boxed{20\log_{10}|A_{v1}A_{v2}|\approx43.46+43.69=87.15~\mathrm{dB}}.
+\]
+The equivalent stage resistances are $149/(4.980~\mu\mathrm S)\approx29.9$ M$\Omega$ and $153/(54.395~\mu\mathrm S)\approx2.81$ M$\Omega$. The archived model in \cref{sec:ideal-model} implements 29.7 and 2.81 M$\Omega$ with transconductances 5.0 and 54.4 $\mu$S.
+
+\begin{table}[htbp]\centering\small
+\caption{Reconstructed first-order gain inputs. PDIFF, NLOAD\_2 and PTAIL\_2 use the saved gate-sweep samples above. NLOAD\_1 uses interpolation in current at 0.5952\,$\mu$A/$\mu$m.}
+\label{tab:initial-gain-lookup}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrr}\toprule
+Device & $W$ ($\mu$m) & Lookup $g_{ds}$ (nS) & Scaled $g_{ds}$ (nS) & $r_o$ (M$\Omega$)\\\midrule
+PDIFF & 89.00 & 1.170 & 10.412 & 96.05\\
+NLOAD\_1 & 0.42 & 548.031 & 23.017 & 43.45\\
+NLOAD\_2 & 3.58 & 711.701 & 254.789 & 3.925\\
+PTAIL\_2 & 10.56 & 95.489 & 100.837 & 9.917\\
+\bottomrule\end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+\section{Physical Verification and Extraction}\label{sec:extraction}
+\subsection{Impact of Layout Parasitics}
+Extracted device geometry, capacitance and resistance were introduced progressively to isolate their effects. At hot SS, 1.98 V and 4 pF, rollback phase margin fell from 60.144° (device) to 54.556° (cap) and 54.537° (RC). Added capacitance accounts for most of the degradation in this comparison.
+
+Routing optimization reduced incident capacitance at the main internal nodes and mutual capacitance between the inputs (\cref{tab:r2-pex}). Input incident capacitance still differs by 14.0\% against a 10\% review objective. Corrected pin-to-gate resistance medians are close. Effective driven capacitance depends on the circuit and drive impedance (\cref{sec:finite-follower}).
+
+The selected corrected C3 RC view recovered distributed resistance on Vout and bias and corrected three anomalously low input gate resistances from the earlier automatic extraction. Distributed resistance on \texttt{net1} remains incomplete. A separate 100 $\Omega$ perturbation on that net changed closed-loop peaking by less than 0.005 dB over the tested fixtures.
+
+\noindent\textit{View suffixes.} \texttt{-schematic} uses design devices; \texttt{-device} uses extracted device geometry. \texttt{-cap} adds shunt and coupling capacitance; \texttt{-RC} adds available distributed resistance. \texttt{-diagnostic} marks a deliberate sensitivity modification.
+
+\begin{table}[!htbp]\centering
+\caption{Matched interconnect inventory. Capacitance counts each shunt or coupling element touching the named node once. Mutual capacitance is a separate pair measurement. Input resistance is the median solved pin-to-gate path across 48 gates in each branch.}\label{tab:r2-pex}
+\input{generated/r2-pex}
+\end{table}
+
+\FloatBarrier
+\subsection{Physical verification scope}
+Magic and the original KLayout qualification deck reported zero findings in scope. Netgen LVS matched uniquely. Supplemental KLayout markers \texttt{m3.3ab} and \texttt{m4.5ab} remain open; physical release remains on HOLD. The \href{\releasepath/verification/drc}{physical evidence and reproducer} document the access geometry and deck scope. Receiving-chip integration, fill and reliability remain outside the verified scope.

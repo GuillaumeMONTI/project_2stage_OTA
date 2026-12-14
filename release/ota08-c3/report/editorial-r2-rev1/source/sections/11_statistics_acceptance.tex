@@ -1,0 +1,21 @@
+\section{Final Electrical Acceptance}\label{sec:accept-final}
+\begin{table}[!ht]\centering
+\caption{Selected C3-RC compliance. Entries are independently limiting deterministic and statistical values where applicable.}\label{tab:ota08-compliance}
+\begin{tabular}{@{}llrl@{}}
+\toprule Metric & Criterion & Result & Decision\\\midrule
+Gain & $\ge80$ dB & 85.647 / 86.781 dB & Pass\\
+Nominal PM, 2 pF & $\ge60^\circ$ & $69.418^\circ$ & Pass\\
+Envelope PM (design) & $\ge45^\circ$ & 57.293° / 58.665° & Pass\\
+Gain margin & $\ge10$ dB & 16.861 / 14.097 dB & Pass\\
+Offset ($\mu+3\sigma$) & $<5$ mV & 2.729228 mV & Pass\\
+Signed drain headroom & $\ge100$ mV & 109.586 / 146.162 mV & Pass\\
+Model saturation margin & $>0$ mV & $+18.779$ / $+48.273$ mV & Pass\\
+Nominal UGF, 2 pF & 500--750 kHz preferred & 451.264 kHz & Below preference\\
+PSRR+, 1 kHz & 40 dB review objective & See \cref{tab:c3-psrr} & Tested cases only\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The archived electrical campaign used a 54° envelope gate and a 60° nominal 2 pF gate. All saved cases passed those gates and meet the 45° design minimum. Relative to the preferred 60° envelope target, 33 deterministic cases and 14 statistical endpoints fall below 60°. The 75 mV headroom exception was unused.
+
+The archived two-sided offset check remains $|\mu|+3s<5$ mV. Both signed means are positive, so the displayed $\mu+3s$ gives the same value. The statistic does not establish a guaranteed tail probability for this population.

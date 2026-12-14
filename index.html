@@ -21,7 +21,8 @@ table {border-collapse:collapse; width:100%;} th,td {padding:.45rem .55rem;borde
 <h1>Two-stage OTA in SKY130A</h1>
 <p><strong>Revision 0.8 · Compact Candidate 3</strong> passed the recorded electrical qualification. Released for public engineering review. Physical release remains on hold pending disposition of two supplemental MIM DRC markers.</p>
 <nav aria-label="Project evidence">
-<a href="release/ota08-c3/report/OTA08-C3_public.pdf">Engineering report</a>
+<a href="release/ota08-c3/report/OTA08-C3_editorial-r2-rev1.pdf">Engineering report</a>
+<a href="release/ota08-c3/report/OTA08-C3_public.pdf">Original v0.8.0 report</a>
 <a href="release/ota08-c3/report/report_project_2stage_OTA.pdf">Frozen Stage 2H checkpoint</a>
 <a href="release/ota08-c3/index.html">Design and results</a>
 <a href="release/ota08-c3/release/REPRODUCIBILITY.md">Saved-data replay</a>
@@ -41,7 +42,7 @@ table {border-collapse:collapse; width:100%;} th,td {padding:.45rem .55rem;borde
 <tr><td>Gain margin</td><td>—</td><td>16.861 dB</td><td>14.097 dB</td></tr>
 <tr><td>Pooled signed offset bound</td><td>—</td><td>—</td><td>2.729228 mV at each load</td></tr>
 <tr><td>UGF / quiescent current</td><td>451.264 kHz at 2 pF / 4.004 µA</td><td>—</td><td>—</td></tr></tbody></table>
-<p>45 DC conditions, 405 AC cases and 2,700 distinct paired Monte Carlo draws (5,400 endpoints) produced zero mandatory failures. The 54° envelope retains the 60° nominal 2 pF requirement. The original 60° comparison counts 33 deterministic and 14 MC misses. Nominal UGF is below the 500–750 kHz preference.</p>
+<p>45 DC conditions, 405 AC cases and 2,700 distinct paired Monte Carlo draws (5,400 endpoints) produced zero mandatory failures. The design minimum is 45°, with 60° preferred and required at nominal 2 pF. The archived campaign passed its 54° envelope gate. Relative to the 60° target, 33 deterministic cases and 14 MC endpoints fell below 60°. Nominal UGF is below the 500–750 kHz preference.</p>
 </section>
 <section aria-labelledby="scope"><h2 id="scope">Physical scope</h2>
 <p>Magic and the original KLayout qualification deck reported zero findings in scope, and LVS matched uniquely. Two supplemental MIM markers remain open. Distributed net1 resistance is incomplete. A 100 Ω added-resistance sensitivity is limited to the tested fixtures. Input incident capacitance differs by 14.0% against a 10% objective. Fixed extracted parasitics and ideal bias limit inference outside these tests. Integration, fill, reliability, foundry-qualified tape-out and silicon validation are outside this evidence. <a href="release/ota08-c3/verification/drc/OPEN-MIM.md">Read the open marker record</a>.</p>

@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\pdfminorversion=7
+
+
+% ============================================================
+% CONFIGURATION
+% ============================================================
+
+\input{config/project_info}
+\input{config/packages}
+\input{config/colors}
+\input{config/typography}
+\input{config/engineering_visuals}
+\input{figures/circuits/headroom}
+\input{figures/circuits/sizing}
+\input{config/layout}
+\input{config/toc_style}
+\input{config/boxes}
+\renewcommand{\boxed}[1]{\begingroup\setlength{\fboxrule}{.45pt}\textcolor{AccentColor}{\fbox{\textcolor{TextColor}{$\displaystyle #1$}}}\endgroup}
+\newcommand{\releasepath}{https://github.com/GuillaumeMONTI/project_2stage_OTA/tree/v0.8.0/release/ota08-c3}
+\newcommand{\baselinepdf}{https://guillaumemonti.github.io/project_2stage_OTA/release/ota08-c3/report/OTA08-C3_public.pdf}
+\newcommand{\panel}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=.94\linewidth,height=.53\textheight,keepaspectratio]{#1}\caption{#2}\label{#3}\end{figure}}
+\input{config/captions}
+\input{config/code_style}
+\input{config/bibliography}
+
+
+% ============================================================
+% PDF METADATA
+% ============================================================
+
+\hypersetup{
+    pdftitle={\projecttitle},
+    pdfauthor={\projectauthor},
+    pdfsubject={Analog IC Design},
+    pdfkeywords={Analog IC Design, SKY130A, Xschem, ngspice},
+    colorlinks=true,
+    linkcolor=AccentColor,
+    urlcolor=AccentColor,
+    citecolor=AccentColor
+}
+
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+
+\newcommand{\finalfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{figures/final/#1}
+    \caption{#2}\label{#3}
+  \end{figure}
+}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+
+\pagecolor{PageBackground}
+\color{TextColor}
+
+
+% ============================================================
+% FRONT MATTER
+% ============================================================
+
+\hypersetup{pageanchor=false}
+
+\input{frontmatter/titlepage}
+
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+
+\input{frontmatter/toc}
+
+% Optional for large reports:
+% \input{frontmatter/lists}
+
+
+% ============================================================
+% MAIN CONTENT
+% ============================================================
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{portfolio}
+\setlength{\parindent}{.65em}
+\setlength{\parskip}{.16em plus .06em minus .04em}
+
+\input{frontmatter/final_performance}
+\input{sections/01_project_overview}
+
+\clearpage
+\input{sections/02_specifications_and_architecture}
+
+\clearpage
+\input{sections/03_first_order_design}
+
+\clearpage
+\input{sections/04_ideal_model}
+\input{sections/measurement_fixtures}
+
+\clearpage
+\input{sections/05_transistor_design}
+
+\clearpage
+\input{sections/06_characterization}
+
+\clearpage
+\input{sections/08_physical_design}
+\clearpage
+\input{sections/09_verification_extraction}
+\clearpage
+\input{sections/10_electrical_qualification}
+\clearpage
+\input{sections/editorial_progression}
+\clearpage
+\input{sections/11_statistics_acceptance}
+\clearpage
+\input{sections/project_methodology}
+\clearpage
+\input{sections/07_conclusion}
+
+% ============================================================
+% BACK MATTER
+% ============================================================
+
+% Optional:
+\clearpage
+\input{backmatter/evidence}
+\clearpage
+
+
+
+\input{backmatter/references}
+
+
+\end{document}

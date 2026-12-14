@@ -1,0 +1,36 @@
+\subsection{Measurement fixtures}\label{sec:measurement-fixtures}
+The open-loop fixture establishes the DC operating point before measuring small-signal gain. Applicable unity and odd-$180^\circ$ crossings determine the reported limiting margins. The unity follower measures steps, noise and supply rejection with the stated input and bias impedances.
+
+% Common symbol and load for the archived fixtures.
+\newcommand{\fixtureOTA}{%
+  \node[op amp, noinv input up] (ota) at (3.4,1.3) {};
+  \draw (ota.out) -- ++(1.05,0) coordinate (out) node[above] {$V_o$};
+  \draw (out) node[circ]{} to[C,l=$C_L$] ++(0,-1.55) node[ground]{};
+  \coordinate (fb) at ([xshift=.95cm]out);
+  \draw (out) -- (fb);
+}
+\newcommand{\fixtureAC}{%
+  \fixtureOTA
+  \draw (ota.+) -- (.50,0 |- ota.+) to[V,l_=$V_{in}$] ++(0,-1.60) node[ground]{};
+  \draw (ota.-) -- (2,0 |- ota.-) coordinate (minus)
+    -- (2,-1.42) to[L,l_=$1\,\mathrm{GH}$] (4.4,-1.42) -| (fb);
+  \draw (minus) node[circ]{} -- ++(-.5,0)
+    to[C,l_=$1\,\mathrm{F}$] ++(0,-.96) node[ground]{};
+}
+\newcommand{\fixtureFollower}{%
+  \fixtureOTA
+  \draw (ota.+) -- (1,0 |- ota.+) to[V,l_=$V_{sig}$] ++(0,-1.85) node[ground]{};
+  \draw (ota.-) -- (2,0 |- ota.-) |- (4.4,-1.42) -| (fb);
+}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}{.48\linewidth}\centering
+\begin{circuitikz}[scale=.85,font=\small]\fixtureAC\end{circuitikz}
+\par Open-loop AC, with DC feedback
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\begin{circuitikz}[scale=.85,font=\small]\fixtureFollower\end{circuitikz}
+\par Unity follower for step and noise
+\end{minipage}
+\caption{Nominal fixtures. The 1 GH inductor closes DC feedback and the 1 F capacitor sets the negative input near AC ground. The follower has direct feedback. Both fixtures use a 0.60 V nominal input and the ideal 500 nA sink.}\label{fig:r2-fixtures}
+\end{figure}

@@ -1,0 +1,29 @@
+\section{Revision A Schematic Characterization}\label{sec:schematic-a}
+\subsection{Transient and operating point}
+The 300 mV unity-follower step evaluates 20--80\% average slew at 4 pF. Saturation is checked independently of inversion level using signed drain headroom and the model $|V_{DSAT}|$ boundary.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.74\linewidth]{figures/final/revision-a-slew.pdf}
+\caption{Archived Revision A follower at TT, 1.8\,V, 27\,$^\circ$C and 4\,pF. Both axes show the same voltage range. The 10\,ns reporting trace gives 0.550/0.469\,V/$\mu$s. The original 2\,ns run gives 0.549/0.469\,V/$\mu$s.}
+\label{fig:revision-a-slew}
+\end{figure}
+\subsection{Noise and supply rejection}
+At nominal 2 pF, input/output noise is 134.66/120.27 $\mu$V RMS over 1 Hz--1 MHz. The precision NMOS mirror contributes 72.76\% of output noise variance. Nominal supply rejection at 1 kHz, 100 kHz and 1 MHz is 99.86, 84.73 and 59.02 dB in the archived follower.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.73\linewidth]{figures/final/revision-a-noise.pdf}
+\caption{Revision A nominal follower noise density at 2 pF.}\label{fig:revision-a-noise}
+\end{figure}
+
+\subsection{PVT and offset-driven sizing}
+The 45-case schematic sweep at 4 pF gives minima of 87.63 dB gain, 64.69° PM and 13.76 dB GM. The length and mirror-area comparisons in \cref{tab:r2-nmos-length,tab:final_transistor_sizing} explain the sizing changes.
+\href{\baselinepdf}{The v0.8.0 report, Revision A characterization}, preserves the historical statistical definitions and detailed iterations.
+
+\FloatBarrier
+\input{generated/pvt_summary_table}
+
+\subsection{Illustrative common-mode boundary}
+With a diode-connected NMOS defining the input-pair drain voltage, a simple lower input bound uses the pair's required drain headroom $\Delta V_{SD,\mathrm{pair}}$:
+\[
+V_{\mathrm{ICM,min}}\approx V_{GS,\mathrm{load}}+
+\Delta V_{SD,\mathrm{pair}}-V_{SG,\mathrm{pair}}.
+\]
+At higher common mode the pair source rises, reducing headroom on the PMOS tail. These bias relations support headroom reasoning; qualification uses the fixed 0.60 V input and checks drain voltage and the compact-model saturation boundary independently.

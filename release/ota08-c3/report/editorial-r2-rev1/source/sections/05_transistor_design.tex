@@ -1,0 +1,96 @@
+\section{Revision A Transistor-Level Design}\label{sec:transistor-a}
+The SKY130A circuit uses the lookup as a starting point for joint sizing and compensation. Figure~\ref{fig:transistor_ota} identifies the devices.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth,trim=28bp 58bp 30bp 76bp,clip]{figures/transistor/schematics/ota_2stage_transistor.pdf}
+\caption{Archived Revision A Xschem export showing the target two-stage topology. The displayed sizes are the later Revision A realization (\cref{sec:transistor-a}).}
+\label{fig:ota-target-transistors}
+\label{fig:transistor_ota}
+\end{figure}
+\subsection{Unit-device implementation}
+The precision \texttt{NLOAD\_0/1} pair remains geometrically matched. The output NMOS uses shorter units to limit \texttt{out\_s1} capacitive loading. The effective $mW/L$ ratio remains $1{:}1{:}12$; small mirroring inaccuracy is accepted to balance current scaling, matching and loading. Actual currents depend on terminal conditions and the compact models.
+\begin{table}[ht]
+    \centering
+    \caption{Selected Revision A transistor sizing. Effective width is
+    $mW$ and is not a replacement for the explicit $(W,L,m)$ used in
+    the PDK netlist.}
+    \label{tab:final_transistor_sizing}
+    \begin{tabular}{lccc}
+        \hline
+        Device & Unit $W/L$ ($\mu$m/$\mu$m) & $m$ & Effective $W$ ($\mu$m) \\
+        \hline
+        \texttt{PTAIL\_0} & 1.76 / 1 & 1 & 1.76 \\
+        \texttt{PTAIL\_1} & 1.76 / 1 & 1 & 1.76 \\
+        \texttt{PTAIL\_2} & 1.76 / 1 & 6 & 10.56 \\
+        \texttt{PDIFF\_N} & 7.4 / 1 & 12 & 88.8 \\
+        \texttt{PDIFF\_P} & 7.4 / 1 & 12 & 88.8 \\
+        \texttt{NLOAD\_0} & 3.6 / 12 & 1 & 3.6 \\
+        \texttt{NLOAD\_1} & 3.6 / 12 & 1 & 3.6 \\
+        \texttt{NLOAD\_2} & 3.6 / 2 & 2 & 7.2 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{NMOS length and mirror sizing}
+The same 12-unit scaling was applied in the recovered TT comparison at 1.8 V, 27 °C and 4 pF. Longer units reduced drain conductance and raised gain. The 0.90/2 entry is a separate constant-$W/L$ control.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}\centering
+\captionof{table}{NMOS length reconstruction. NLOAD\_2 conductance sums 12 units; $r_o$ is the reciprocal of device $g_{ds}$.}\label{tab:r2-nmos-length}
+\begin{tabular}{lrrrrr}\toprule
+$W/L$ ($\mu$m/$\mu$m) & Unit ratio & $r_{o,1}$ (M$\Omega$) & $r_{o,2}$ (M$\Omega$) & Gain (dB)\\\midrule
+0.42/1 & 0.42 & 24.30 & 1.94 & 78.63\\
+0.45/1 & 0.45 & 25.32 & 2.02 & 79.22\\
+0.60/2 & 0.30 & 31.17 & 2.51 & 81.81\\
+0.90/2, control & 0.45 & 33.98 & 2.75 & 83.53\\\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip
+Codex carried out bounded mirror sizing with designer review. The precision pair kept $W/L=0.30$ as the unit grew from 0.60/2 to 2.4/8 and then 3.6/12 $\mu$m. The selected Revision A sizing reduced historical nominal offset dispersion by 81.9\% from initial sizing. Separate 300-sample populations and changes to compensation preclude assigning the full reduction to mirror enlargement.
+
+\subsection{Output-device loading}
+A large output-device option ($3.6/6~\mu$m, $m=6$) preserved effective $W/L$ but loaded \texttt{out\_s1}. With about 800 fF, 110 k$\Omega$ and 4 pF load, switching to the shorter $3.6/2~\mu$m device with two units improved nominal phase margin from 49.9° to 67.7°. Total gate area fell from 129.6 to 14.4 $\mu$m$^2$, a geometry indicator of loading. The precision pair remains matched while actual current scaling depends on the compact model and operating point.
+\[
+(mW/L)_{0,1,2}=1(3.6/12):1(3.6/12):2(3.6/2)=0.30:0.30:3.60
+=\boxed{1:1:12}.
+\]
+\begin{figure}[htbp]\centering
+\loadcrop
+\caption{Intrinsic gate capacitances of \texttt{NLOAD\_2}. The contribution of $C_{gd}$ to the load at \texttt{out\_s1} depends on the gain and phase across the capacitor.}
+\label{fig:nload-intrinsic}
+\end{figure}
+
+\subsection{Physical Miller components}\label{sec:revision-a-passives}
+For the SKY130A MIM symbol, $W,L$ are expressed in $\mu$m and $MF$ counts parallel units. The displayed nominal value uses an area term of 2 fF/$\mu$m$^2$ and a dimension-sum term of 0.38 fF/$\mu$m; the model accounts separately for device behavior.
+\[
+C_M=MF[2WL+0.38(W+L)]~\mathrm{fF}
+=1[2(19)(19)+0.38(19+19)]~\mathrm{fF}
+=\boxed{736.44~\mathrm{fF}} .
+\]
+For the high-poly resistor, the first-order sheet-resistance estimate sets geometry. Native end/contact terms and compact-model corrections govern the realized value.
+\[
+R_M\approx R_{\mathrm{sheet}}\frac{L}{Wm}
+=(2~\mathrm{k}\Omega/\square)\frac{31.5~\mu\mathrm m}{(0.35~\mu\mathrm m)(1)}
+=\boxed{180~\mathrm{k}\Omega}.
+\]
+\subsection{Nominal open-loop response}
+The selected schematic uses 736.4 fF and 180 k$\Omega$. At 2/4 pF, gain is 89.7 dB, UGF is 1,184/1,068 kHz, and phase margin is 89.0°/75.0°.  The saved load comparison uses the selected 180 k$\Omega$ compensation. The archived 4 pF sweep supports the 180 k$\Omega$ choice. With that resistance the 45-case schematic minimum remains 64.7° at 4 pF (\cref{tab:pvt_summary}).
+\panel{figures/transistor/ac/transistor_ac_load_comparison.pdf}{Revision A selected nominal open-loop response at 2 and 4 pF, from the saved 180 k$\Omega$ traces.}{fig:revision-a-bode}
+
+\FloatBarrier
+\noindent\begin{minipage}{\linewidth}
+\subsection{Miller resistor selection}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}\centering
+\captionof{table}{Revision A nominal 4 pF resistor sweep at fixed 736.44 fF. Gain remains about 89.7 dB.}\label{tab:r2-a-sweep}
+\begin{tabular}{lrr}\toprule
+$R_M$ (k$\Omega$) & UGF (kHz) & PM (deg)\\\midrule
+Short reference & 863.2 &42.5\\
+19&863.9&46.8\\
+110&925.4&64.7\\
+180&1067.6&75.0\\\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.94\linewidth,height=.42\textheight,keepaspectratio]{figures/transistor/ac/r2-resistor-sweep.pdf}
+\captionof{figure}{Saved Revision A 4 pF sweep. Vertical guides mark the first descending unity crossing for each trace.}\label{fig:r2-a-sweep}
+\end{minipage}\par\medskip
+
+\end{minipage}

@@ -1,0 +1,139 @@
+\section{Physical Design and Revision History}\label{sec:physical-final}
+\subsection{Revision B: first physical implementation}
+The first routed OTA used a 21.00 by 17.19 $\mu$m MIM and a native two-leg 0.35/31.49 $\mu$m high-poly resistor to fit the floorplan while retaining approximately 736 fF and 180 k$\Omega$. Matched devices were aligned with perimeter dummies and separate guard domains. The archived \href{https://github.com/GuillaumeMONTI/project_2stage_OTA/tree/v0.8.0/release/targeted-review}{preflight} identifies the Revision B investigation. The original visual-review material remains local.
+
+\subsection{Reference C / v0.7: extracted refinement}
+The Revision B extracted endpoint matrix reached 7.053 dB minimum GM. The selected Reference C revision changed compensation to about 885 fF and 115 k$\Omega$ and refined selected routing. Fresh extraction raised deterministic minimum GM to 11.455 dB, with 764 kHz nominal 4 pF UGF. The historical statistical disposition is retained in the \href{https://github.com/GuillaumeMONTI/project_2stage_OTA/blob/v0.8.0/FINAL_ACCEPTANCE.md}{Reference C acceptance record}.
+\begin{table}[htbp]\centering\small
+\caption{Representative compensation iterations. Fixed-parasitic treatments were simulations on diagnostic decks. The independent small-sample screens do not qualify production yield.}
+\label{tab:comp-iterations}
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X}
+\toprule
+Miller C / R (fF/k$\Omega$) & Outcome and disposition\\\midrule
+736 / 180 & B-RC baseline. Nominal 4\,pF UGF 999\,kHz, minimum GM 7.053\,dB in the archived endpoint matrix.\\
+885 / 115 & Selected C. Fresh extraction achieved 11.455\,dB deterministic minimum GM and 764\,kHz nominal 4\,pF UGF. The original 10\,dB target still had statistical misses.\\
+1000 / 100 & Diagnostic candidate. Two independent statistical failures in the bounded screen.\\
+1100 / 95 & Diagnostic candidate. No failures in the bounded screen, sampled minimum GM 10.087\,dB, nominal UGF about 632\,kHz and larger passive area.\\
+\bottomrule\end{tabularx}
+\end{table}
+\subsection{Cold headroom finding and OTA08-RB}\label{sec:final-headroom-refinement}
+Extended characterization found PTAIL\_1 below both the physical floor and the model saturation boundary in Reference C schematic SS, SNFP and TT at $-40$ °C and 1.62 V. The SNFP schematic result was 42.898 mV against 90.795 mV model $|V_{DSAT}|$. The extracted result reproduced the loss. Below the model boundary the tail current is more drain-voltage dependent, reducing its effectiveness as a current source.
+\[
+V_{SD,\mathrm{tail}}=V_{DD}-V_{G,\mathrm{in}}-V_{SG,\mathrm{pair}}.
+\]
+At 0.60 V input and 1.62 V supply the 100 mV floor leaves 0.920 V for input $V_{SG}$. The 0.999 V cold lookup targeted 250 nA per input branch. The measured Reference C operating point supplied only about 301 nA total. Increasing NMOS load width by 10\% improved the PVT minimum drain headroom of the input devices by about 7.8 mV. Even doubling load width increased the cold tail headroom by only about 27 $\mu$V. A wider, shorter PMOS input pair lowered required $V_{SG}$ and internal VCM, recovering tail headroom with unchanged tail geometry.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}\centering
+\captionof{table}{Matched RC cold SNFP, $-40$ °C, 1.62 V and 0.60 V input. Model margin is $|V_{DS}|-|V_{DSAT}|$.}\label{tab:cold-recovery}
+\begin{tabular}{lrrrr}\toprule
+View & Tail $V_{SD}$ (mV) & $|V_{DSAT}|$ (mV) & Margin (mV) & Current (nA)\\\midrule
+Reference C & 42.795 & 90.789 & $-47.994$ & 300.76\\
+OTA08-RB & 109.418 & 90.762 & $+18.656$ & 452.55\\
+OTA08-C3 & 109.586 & 90.807 & $+18.779$ & 453.212\\\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip
+
+Tail doubling reduced the required model drop without recovering the independent floor in the matched control. Cold statistical GM misses at 9.734 and 9.820 dB with 1.4 pF/70 k$\Omega$ motivated 1.8 pF/35 k$\Omega$. The redesigned schematic and routed OTA08-RB were qualified. See the \href{\baselinepdf}{v0.8.0 report, PVT-driven sizing refinement}, for quantitative sizing screens.
+
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,x=1mm,y=1mm,>=latex]
+\node[anchor=east] at (0,22) {$V_{DD}=1.62$ V};
+\node[anchor=east] at (0,9) {Internal VCM};
+\node[anchor=east] at (0,-4) {$V_{G,\mathrm{in}}=0.60$ V};
+\draw[thick,AccentColor] (3,22)--(94,22) (3,9)--(94,9) (3,-4)--(94,-4);
+\draw[<->] (14,22)--node[right,align=left] {Tail $V_{SD}$, minimum 100 mV}(14,9);
+\draw[<->] (14,9)--node[right,align=left] {Pair $V_{SG}$, allowed 0.920 V\\Forced-current lookup 0.999 V}(14,-4);
+\end{tikzpicture}
+\caption{Cold SNFP voltage budget. Separations are conceptual. The lookup targets 250 nA per side; the measured Reference C tail was current-starved.}\label{fig:r2-budget}
+\end{figure}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}\centering
+\captionof{table}{Three Reference C schematic failures on PTAIL\_1, at $-40$ °C and 1.62 V. Each misses the physical floor and compact-model boundary. The RC comparison in \cref{tab:cold-recovery} is separate.}\label{tab:r2-cold-failures}
+\input{generated/closure-original-floor}
+\end{minipage}\par\medskip
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}\centering
+\captionof{table}{Archived schematic input-pair screen. Each input unit is 7.4 $\mu$m wide. Areas are total MOS channel-area proxies, not routed footprints. Tail results refer to cold SNFP; PSRR+ is the sampled nominal 100 kHz comparison. Compensation differs by row.}\label{tab:r2-options}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$L/m$ each side & $C_M/R_M$ & Tail drop / margin & MOS area & Min.\ gain & Min.\ PM & PSRR+\\
+$\mu$m / units & pF / k$\Omega$ & mV & $\mu$m$^2$ & dB & deg & dB\\\midrule
+0.65 / 42&1.40 / 70&111.7 / 20.9&519&84.5&61.9&80.9\\
+0.70 / 48&1.40 / 70&109.8 / 19.0&612&85.4&60.6&81.1\\
+0.80 / 60&1.65 / 58&106.5 / 15.7&825&86.6&60.6&78.2\\\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip
+\begin{samepage}
+The chosen middle option raised minimum gain relative to 0.65/42 while preserving more headroom and less area than 0.80/60. Nominal sampled midband PSRR was also higher than for the larger option. At the 250 nA target branch current, width increased from 88.8 to 355.2 $\mu$m per side, reducing target $|I_D|/W$ from 2.82 to 0.704 nA/$\mu$m. Combined with shorter length, the change lowered the required $V_{SG}$ sufficiently for the unchanged tail to recover.
+\end{samepage}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}\centering
+\captionof{table}{Per-unit transistor dimensions through the electrical redesign. Entries are $W/L$ in $\mu$m and multiplicity $m$; all functional units have one finger. OTA08-RB and C3 share the same electrical sizing.}\label{tab:r2-final-sizing}
+\begin{tabular}{lrrrr}\toprule
+Group & Ref.\ C $W/L$ & Ref.\ C $m$ & OTA08 $W/L$ & OTA08 $m$\\\midrule
+PDIFF\_N and PDIFF\_P, each&7.4/1&12&7.4/0.70&48\\
+NLOAD\_0 and NLOAD\_1, each&3.6/12&1&1.8/12&2\\
+NLOAD\_2&3.6/2&2&1.8/2&4\\
+PTAIL\_0 / PTAIL\_1 / PTAIL\_2&1.76/1&1 / 1 / 6&1.76/1&1 / 1 / 6\\\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip
+
+\FloatBarrier
+
+\subsection{OTA08-C3: routing-first compaction}
+\begin{itemize}
+\item PDIFF uses a 6-by-16 checkerboard, horizontal row collection, left input pins and right-facing internal ports. Inter-block signals stay clear of the upper and lower input-bank boundaries.
+\item PTAIL retains the $1{:}1{:}6$ assignment, perimeter dummies and separate VDD well. The compact center tracks replace long feedthroughs.
+\item NLOAD uses the \texttt{DDDD/CABC/CBAC/DDDD} pattern. A/B form the equal-geometry centroid, C is the active output device and D is grounded. The Vout join bypasses the protected precision mirror region.
+\item PDIFF uses the VCM well, PTAIL uses the separate VDD well and the NMOS guard is grounded. Signals use M1/M2, supply distribution uses M3/M4, and MIM access has scoped upper-metal exceptions.
+\end{itemize}
+\begin{figure}[htbp]\centering\small
+\begin{tabular}{ccc}
+PDIFF (VCM) & PTAIL (VDD) & NLOAD (GND)\\
+\texttt{NPNPNPNPNPNPNPNP} & \texttt{22} & \texttt{DDDD}\\
+\texttt{PNPNPNPNPNPNPNPN} & \texttt{21} & \texttt{CABC}\\
+\texttt{NPNPNPNPNPNPNPNP} & \texttt{02} & \texttt{CBAC}\\
+\texttt{PNPNPNPNPNPNPNPN} & \texttt{22} & \texttt{DDDD}\\
+\texttt{NPNPNPNPNPNPNPNP} &&\\
+\texttt{PNPNPNPNPNPNPNPN} &&\\
+\end{tabular}
+\caption{OTA08 site order from the placement manifest. N/P are the input
+branches, and 0/1/2 denote the reference, input and output tail devices.
+Each dummy group ties all terminals to the stated domain. The NMOS side
+loads C have separate active drain and gate nets. Site labels show placement
+order; the different channel lengths have different mask geometry.}
+\end{figure}
+The physical audit records 112 functional MOS units, 72 tied dummies and interior VCM taps. Shared guards preserve continuous well bias and a controlled edge environment; isolated VCM and VDD wells preserve distinct bulk potentials. Routing uses the verified keepout constraints. The 30 by 29.670 $\mu$m MIM aspect fits the right-hand stack, and the 0.35 $\mu$m high-poly resistor uses the frozen 6.020 $\mu$m effective model length. The earlier two-leg fold shortened the Revision B resistor footprint while adding contacts and routing; equivalent resistance alone does not establish equivalent parasitics.
+
+\FloatBarrier
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}
+\begin{center}
+\captionof{table}{Local C3 footprints and routed implementation area. Local areas are separate crop measurements.}
+\begin{tabular}{lrrr}\toprule
+Local block & Width ($\mu$m) & Height ($\mu$m) & Local reduction\\\midrule
+PDIFF &57.68&65.16&$\sim23\%$\\
+PTAIL &17.72&19.02&$\sim53\%$\\
+NLOAD &38.36&16.12&$\sim2.6\%$\\\midrule
+Routed C3 &104.40&78.17&20.13\% vs.\ RB\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=.47\linewidth]{figures/closure/selected-layout.png}\hfill
+\includegraphics[width=.50\linewidth]{figures/closure/compact-c3-full.pdf}
+\captionof{figure}{Routed OTA08-RB (left, 119.86 by 85.25 $\mu$m, 10,218.07 $\mu$m$^2$) and OTA08-C3 (right, 104.40 by 78.17 $\mu$m, 8,160.95 $\mu$m$^2$). Axes and image annotations give physical scale. C3 saves 20.13\% versus RB and remains 35.03\% larger than 6,043.98 $\mu$m$^2$ Reference C. The local input bank changed from vertical spines to row collection with right-facing internal ports.}\label{fig:c3-comparison}
+\end{center}
+
+\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.94\linewidth,height=.56\textheight,keepaspectratio]{figures/closure/compact-c3-full.pdf}
+\captionof{figure}{Selected routed C3 GDS with block and pin locations. The remaining geometric pocket has no qualified parent-level reuse claim.}\label{fig:compact-c3-full}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionsetup{hypcap=false}
+\includegraphics[width=.94\linewidth,height=.57\textheight,keepaspectratio]{figures/closure/compact-actual-net-details.png}
+\captionof{figure}{C3 access details, including the input-bank right-facing interface and the output join outside the precision mirror.}\label{fig:c3-routing}
+\end{minipage}\par\medskip
+

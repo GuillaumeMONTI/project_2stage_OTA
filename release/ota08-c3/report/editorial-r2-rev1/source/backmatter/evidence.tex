@@ -1,0 +1,30 @@
+\clearpage
+\appendix
+\section{Operating Points and Limiting Cases}
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{C3-RC nominal OP at TT, 27 °C and 1.8 V. Group currents sum physical units. Voltages and margins show unit ranges. Positive drops denote $V_{DS}$ for NMOS and $V_{SD}$ for PMOS. Threshold uses the printed model convention, and $g_m/I_D$ is in V$^{-1}$.}\label{tab:c3-op}
+\input{generated/editorial-nominal-bias}
+\par\medskip
+\input{generated/editorial-nominal-model}
+\end{table}
+Every nominal functional group is on the saturation side of the compact-model boundary, as shown by its positive minimum margin. This is a model-boundary interpretation rather than a simulator region flag. Transconductance efficiency describes inversion independently.
+\begin{table}[!htbp]\centering
+\caption{Selected AC extrema. PVT condition lists process, temperature in °C, VDD in V and load in pF.}\label{tab:c3-extrema}
+\input{generated/compact-extrema}
+\end{table}
+\begin{table}[!htbp]\centering\small
+\caption{Selected statistical extrema with their actual device or circuit condition.}
+\input{generated/compact-mc-extrema}
+\end{table}
+\clearpage
+\section{Evidence and Reproduction}
+For complete per-unit values and coherent snapshots from the same draw, consult \href{\releasepath/results/qualification}{qualification data}, including \texttt{deterministic-device-op.csv}, \texttt{mc-device-op.csv.gz} and \texttt{mc-critical-coherent-draws.json}.
+
+
+\begin{description}
+\item[Physical] \href{\releasepath/verification}{Verification logs and audits}, including LVS, geometry, DRC scope and the open MIM record.
+\item[Electrical] \href{\releasepath/results/qualification}{Saved deterministic and statistical data}; \href{\releasepath/results/diagnostics}{sensitivity and follower metrics}; \href{\releasepath/results/follower-traces}{raw follower traces}.
+\item[Reproduction] \href{\releasepath/release/REPRODUCIBILITY.md}{Pinned tools, models and saved-data replay}. The external PDK is required for simulator replay. The packaged fixtures document the test approach.
+\item[Historical] \href{\baselinepdf}{Published v0.8.0 technical report}; \href{https://github.com/GuillaumeMONTI/project_2stage_OTA/tree/v0.8.0/release/reference-c}{Reference C archive}.
+\end{description}

@@ -2,7 +2,15 @@
 
 **OTA08-C3 (Compact Candidate 3)** is the selected electrically qualified implementation of this low-power PMOS-input OTA. Released for public engineering review. Physical release remains on hold pending disposition of two supplemental MIM DRC markers.
 
-**[Engineering report](release/ota08-c3/report/OTA08-C3_public.pdf) · [Frozen Stage 2H checkpoint](release/ota08-c3/report/report_project_2stage_OTA.pdf)** · **[Design and qualification package](release/ota08-c3/README.md)** · **[Saved-data replay](release/ota08-c3/release/REPRODUCIBILITY.md)**
+## PDF Report
+
+### [Open the interactive PDF report](https://guillaumemonti.github.io/project_2stage_OTA/release/ota08-c3/report/OTA08-C3_editorial-r2-rev1.pdf)
+
+[View the PDF file on GitHub](release/ota08-c3/report/OTA08-C3_editorial-r2-rev1.pdf)
+
+The interactive version is recommended because internal section, figure, table, and reference links remain clickable.
+
+[Original v0.8.0 report](release/ota08-c3/report/OTA08-C3_public.pdf) · [Frozen Stage 2H checkpoint](release/ota08-c3/report/report_project_2stage_OTA.pdf) · [Design and qualification package](release/ota08-c3/README.md) · [Saved-data replay](release/ota08-c3/release/REPRODUCIBILITY.md)
 
 | Frozen OTA08-C3 schematic | Selected Candidate 3 GDS |
 |---|---|
@@ -23,7 +31,7 @@ Nominal results use TT, 27 °C, 1.8 V, 0.60 V input DC and an ideal 500 nA sink.
 | Quiescent current | 4.004 µA | — | — |
 | Pooled signed offset bound, abs(mean) + 3σ | — | — | 2.729228 mV at each load |
 
-The revised phase-margin floor is **54°** over the tested envelope, with **at least 60° at nominal 2 pF**. A separate comparison against the original 60° envelope records 33 deterministic and 14 MC misses. The 451.264 kHz nominal UGF is below the 500–750 kHz preference.
+The design minimum is **45°** across the envelope, with **60° preferred and required at nominal 2 pF**. The archived campaign passed its **54° envelope gate** and nominal 60° gate. Relative to the preferred 60° target, 33 deterministic cases and 14 MC endpoints fell below 60°. The 451.264 kHz nominal UGF is below the 500–750 kHz preference.
 
 The saved campaign covers 45 DC conditions, 405 deterministic AC cases, and 2,700 distinct Monte Carlo draws with 5,400 paired endpoint evaluations. There were zero mandatory electrical failures under the revised criteria. Each pooled offset calculation uses 2,700 signed draws, and the two loads share draw identities. See the [full-precision evidence and MC data dictionary](release/ota08-c3/results/DATA_DICTIONARY.md).
 

@@ -1,0 +1,52 @@
+\section{Specifications and Architecture}
+\subsection{Initial design targets}
+\begin{table}[!ht]\centering
+\caption{Design objectives and acceptance history. Final results appear in \cref{tab:ota08-compliance}.}\label{tab:initial_specs}
+\begin{tabularx}{\linewidth}{l X}
+\toprule Parameter & Initial design objective or nominal fixture\\\midrule
+Supply and input bias & 1.80 V nominal; fixed 0.60 V input common mode\\
+Load & 2 pF nominal, 4 pF maximum\\
+DC gain and UGF & At least 80 dB; initially 1 MHz nominal at 2 pF\\
+Phase margin & 60° typical design objective, also desired across corners\\
+Supply current and slew & Minimize current; slew rate secondary\\\midrule
+\multicolumn{2}{@{}l}{\textbf{Later qualification and design review}}\\\midrule
+Deterministic envelope & 1.62, 1.80, 1.98 V; $-40$, 27, 125 °C; TT, SS, FF, SNFP, FNSP\\
+Gain and stability criteria & Gain $\ge80$ dB; PM $\ge45^\circ$ design minimum, $60^\circ$ preferred and required at nominal 2 pF; GM $\ge10$ dB\\
+DC headroom & $\ge100$ mV signed drain headroom and strictly positive model saturation margin\\
+Input-referred offset & $\mu+3\sigma <5$ mV, final displayed statistic\\
+UGF and PSRR+ review & 500--750 kHz nominal preference; retrospective 40 dB at 1 kHz, tested cases only\\\bottomrule
+\end{tabularx}
+\end{table}
+
+About 45° is a conventional relative-stability guideline for simple loops \cite{king_capload}. Smaller margins can be stable. Multiple crossings or right-half-plane open-loop poles require analysis beyond a single phase-margin value.
+
+\subsection{Selected topology}
+A PMOS differential pair converts differential voltage into a branch-current difference. Its NMOS mirror produces the single-ended high-impedance node \texttt{out\_s1}. The common-source second stage adds gain and drives the capacitive load. A series Miller network compensates the two-stage response.
+
+\noindent\begin{minipage}[t]{.53\linewidth}
+\subsection{Device naming}
+\texttt{PTAIL\_0/1/2} designate the bias reference, input and output current sources. \texttt{PDIFF\_N/P} form the input pair, \texttt{NLOAD\_0/1} form the mirror, and \texttt{NLOAD\_2} drives the output. \texttt{CMILLER} and \texttt{RMILLER} meet at \texttt{net1}.
+
+\subsection{Bias fixture}\label{sec:bias-architecture}
+An ideal 500 nA sink isolates OTA variability from variability in a physical bias generator. The fixture qualifies the OTA under that bias condition. A real bias circuit requires separate verification.
+\end{minipage}\hfill
+\begin{minipage}[t]{.45\linewidth}\vspace{.8em}
+\centering\captionsetup{hypcap=false}
+    \centering
+    \begin{circuitikz}[font=\small,scale=.58,transform shape]
+      \node[op amp, noinv input up] (first) at (3,1) {};
+      \node[draw, minimum width=2.1cm, minimum height=1.0cm, align=center]
+        (second) at (8,1) {Inverting output\\stage};
+      \draw (first.+) -- ++(-1.3,0) node[left] {$V_{in,N}$};
+      \draw (first.-) -- ++(-1.3,0) node[left] {$V_{in,P}$};
+      \draw (first.out) -- (second.west) coordinate[pos=.45] (internal);
+      \draw (second.east) -- ++(1.4,0) coordinate (output) node[right] {$V_{out}$};
+      \draw (internal) node[circ]{} node[below] {\texttt{out\_s1}}
+        -- ++(0,1.8) coordinate (topLeft);
+      \draw (output) node[circ]{} -- ++(0,1.8) coordinate (topRight);
+      \draw (topLeft) to[C,l=$C_M$] (7,2.8) to[R,l=$R_M$] (topRight);
+      \node[align=center] at (3,-.25) {PMOS differential pair\\with NMOS mirror load};
+    \end{circuitikz}
+    \captionof{figure}{Conceptual two-stage OTA. The first stage converts differential input voltage to a single-ended signal. The series Miller network ($C_M$ is CMILLER and $R_M$ is RMILLER) bridges the two stage outputs.}
+    \label{fig:ota_topology}
+\end{minipage}
